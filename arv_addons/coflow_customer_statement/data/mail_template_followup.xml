@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ─────────────────────────────────────────────────────────────
+         Follow-up Mail Template 1 — Nazik Hatırlatma (7 gün)
+         Model: res.partner
+         ───────────────────────────────────────────────────────────── -->
+    <record id="mail_template_followup_level1" model="mail.template">
+        <field name="name">Follow-up: 1. Nazik Hatırlatma (res.partner)</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="subject">Bakiye Hatırlatması — {{ user.company_id.name }}</field>
+        <field name="email_from">{{ user.company_id.email or user.email }}</field>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="lang">{{ object.lang or 'tr_TR' }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html" type="html">
+            <div style="font-family:Arial,sans-serif;max-width:700px;margin:0 auto;">
+                <div style="background:#2c3e50;color:white;padding:20px;text-align:center;">
+                    <h2 style="margin:0;"><t t-out="user.company_id.name"/></h2>
+                    <p style="margin:5px 0 0 0;font-size:14px;">Bakiye Hatırlatması</p>
+                </div>
+                <div style="padding:25px;">
+                    <p>Sayın <strong><t t-out="object.name"/></strong>,</p>
+                    <p>Hesabınızda vadesi geçmiş bakiye bulunmaktadır. Lütfen ödemenizi en kısa sürede gerçekleştirmenizi rica ederiz.</p>
+                    <p>Herhangi bir sorunuz için bizimle iletişime geçebilirsiniz.</p>
+                    <p>Saygılarımızla,<br/><strong><t t-out="user.company_id.name"/></strong></p>
+                </div>
+            </div>
+        </field>
+    </record>
+
+    <!-- ─────────────────────────────────────────────────────────────
+         Follow-up Mail Template 2 — Uyarı (14 gün)
+         ───────────────────────────────────────────────────────────── -->
+    <record id="mail_template_followup_level2" model="mail.template">
+        <field name="name">Follow-up: 2. Uyarı (res.partner)</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="subject">Önemli: Vadesi Geçmiş Bakiye — {{ user.company_id.name }}</field>
+        <field name="email_from">{{ user.company_id.email or user.email }}</field>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="lang">{{ object.lang or 'tr_TR' }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html" type="html">
+            <div style="font-family:Arial,sans-serif;max-width:700px;margin:0 auto;">
+                <div style="background:#e67e22;color:white;padding:20px;text-align:center;">
+                    <h2 style="margin:0;"><t t-out="user.company_id.name"/></h2>
+                    <p style="margin:5px 0 0 0;font-size:14px;">Vadesi Geçmiş Bakiye — 2. Uyarı</p>
+                </div>
+                <div style="padding:25px;">
+                    <p>Sayın <strong><t t-out="object.name"/></strong>,</p>
+                    <p>Daha önce gönderdiğimiz hatırlatmaya rağmen hesabınızda hâlâ vadesi geçmiş bakiye bulunmaktadır.</p>
+                    <p>Bu konuyu acilen ele almanızı talep ederiz. Ödeme yapmamanız durumunda hesabınız kısıtlanabilir.</p>
+                    <p>Herhangi bir sorunuz için bizimle iletişime geçebilirsiniz.</p>
+                    <p>Saygılarımızla,<br/><strong><t t-out="user.company_id.name"/></strong></p>
+                </div>
+            </div>
+        </field>
+    </record>
+
+    <!-- ─────────────────────────────────────────────────────────────
+         Follow-up Mail Template 3 — Kritik Uyarı (30 gün)
+         ───────────────────────────────────────────────────────────── -->
+    <record id="mail_template_followup_level3" model="mail.template">
+        <field name="name">Follow-up: 3. Kritik Uyarı (res.partner)</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="subject">KRİTİK: Acil Ödeme Talebi — {{ user.company_id.name }}</field>
+        <field name="email_from">{{ user.company_id.email or user.email }}</field>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="lang">{{ object.lang or 'tr_TR' }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html" type="html">
+            <div style="font-family:Arial,sans-serif;max-width:700px;margin:0 auto;">
+                <div style="background:#c0392b;color:white;padding:20px;text-align:center;">
+                    <h2 style="margin:0;"><t t-out="user.company_id.name"/></h2>
+                    <p style="margin:5px 0 0 0;font-size:14px;">ACİL ÖDEME TALEBİ — 3. Uyarı</p>
+                </div>
+                <div style="padding:25px;">
+                    <p>Sayın <strong><t t-out="object.name"/></strong>,</p>
+                    <p><strong>Hesabınızda 30 günü aşkın vadesi geçmiş bakiye bulunmaktadır.</strong></p>
+                    <p>Birden fazla hatırlatmaya rağmen ödeme yapılmamıştır. Bu durum devam ettiği takdirde yasal süreç başlatılacaktır.</p>
+                    <p>Lütfen derhal iletişime geçiniz ve ödemenizi gerçekleştiriniz.</p>
+                    <p>Saygılarımızla,<br/><strong><t t-out="user.company_id.name"/></strong></p>
+                </div>
+            </div>
+        </field>
+    </record>
+</odoo>

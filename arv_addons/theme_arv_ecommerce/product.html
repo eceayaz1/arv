@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ADVION - Over ADVION</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --navy:#1f3d6b;
+      --navy-2:#17345c;
+      --sky:#8fc4d0;
+      --sky-2:#79b7c6;
+      --ink:#0f172a;
+      --muted:#6b7280;
+      --soft:#f3f6f9;
+      --border:#e5e7eb;
+      --btn:#193e6b;
+    }
+    body{ color:var(--ink); background:#fff; }
+
+    /* Top utility bar */
+    .topbar{
+      font-size:.85rem;
+      color:#0b1b33;
+      background:#fff;
+      border-bottom:1px solid var(--border);
+    }
+    .topbar-links{
+      display:flex;
+      justify-content:flex-end;
+      align-items:center;
+      gap:1rem;
+    }
+    .brand{
+      font-weight:900;
+      letter-spacing:.5px;
+      font-size:1.55rem;
+    }
+    .topbar-main .search-wrap{
+      flex:1 1 0;
+      max-width:760px;
+      width:100%;
+      margin:0 auto;
+    }
+    .search-wrap .form-control{
+      height:42px;
+      border-radius:8px;
+      padding-left:44px;
+      border:1px solid var(--border);
+      background:#fff;
+    }
+    .search-wrap .bi-search{
+      position:absolute; left:14px; top:50%; transform:translateY(-50%);
+      color:#64748b;
+    }
+    .icon-btn{
+      width:42px; height:42px; border-radius:10px;
+      display:inline-flex; align-items:center; justify-content:center;
+      border:1px solid var(--border);
+      background:#fff;
+    }
+    .icon-btn:hover{ background:#f8fafc; }
+
+    /* Main nav strip */
+    .navstrip{
+      background: #000;
+      color:#fff;
+      border-bottom:1px solid rgba(255,255,255,.12);
+    }
+    .navstrip .nav-link{
+      color:#fff;
+      font-weight:600;
+      font-size:.92rem;
+      padding:.85rem .95rem;
+      border-radius:10px;
+    }
+    .navstrip .nav-link:hover{ background:rgba(255,255,255,.08); }
+
+    /* Mega dropdown (desktop) */
+    .mega{
+      min-width:820px;
+      border:1px solid var(--border);
+      border-radius:14px;
+      overflow:hidden;
+      box-shadow:0 22px 60px rgba(2, 8, 23, .18);
+    }
+    .mega .mega-col{
+      padding:18px 18px 16px;
+    }
+    .mega h6{
+      font-weight:800;
+      font-size:.95rem;
+      margin:0 0 .65rem;
+    }
+    .mega a{
+      display:flex; gap:10px;
+      padding:10px 10px;
+      border-radius:12px;
+      text-decoration:none;
+      color:var(--ink);
+      font-weight:600;
+      font-size:.92rem;
+    }
+    .mega a:hover{ background:#f4f7fb; }
+    .mega small{ display:block; font-weight:500; color:var(--muted); margin-top:2px; }
+
+    /* USP row */
+    .usp{
+      background:#fff;
+      border-bottom:1px solid var(--border);
+      font-size:.88rem;
+      color:#0b1b33;
+    }
+    .usp .usp-item{ display:flex; gap:10px; align-items:center; padding:.65rem 0; }
+    .usp .bi{ color:var(--navy); font-size:1.05rem; }
+
+    /* Announcement */
+    .announce{
+      background:#dbeaf1;
+      color:#24507c;
+      border:1px solid #b8d6e5;
+      border-radius:4px;
+      padding:.55rem .9rem;
+      font-size:.9rem;
+    }
+    .announce a{ color:#1c4b76; font-weight:700; text-decoration:none; }
+    .announce a:hover{ text-decoration:underline; }
+
+    /* Hero */
+    .hero{
+      background:linear-gradient(0deg, var(--sky), var(--sky));
+      padding:56px 0 38px;
+    }
+    .hero h1{
+      color:#fff;
+      font-weight:900;
+      font-size:clamp(2rem, 4vw, 3.2rem);
+      line-height:1.05;
+      margin-bottom:16px;
+    }
+    .hero p{ color:rgba(255,255,255,.92); max-width:520px; }
+    .hero-sticker{
+      display:inline-block;
+      background:#133a6a;
+      color:#fff;
+      padding:16px 18px;
+      border-radius:6px;
+      transform:rotate(-8deg);
+      box-shadow:0 18px 50px rgba(2, 8, 23, .22);
+      font-weight:900;
+      letter-spacing:.5px;
+      text-transform:uppercase;
+      font-size:1.4rem;
+      line-height:1.05;
+    }
+    .hero-sticker span{
+      display:block;
+      color:#6ee7ff;
+      margin-top:6px;
+    }
+
+    /* Cards section */
+    .section-pad{ padding:34px 0; }
+    .feature-card{
+      border:1px solid var(--border);
+      border-radius:14px;
+      overflow:hidden;
+      background:#fff;
+      box-shadow:0 8px 24px rgba(2,8,23,.06);
+      height:100%;
+    }
+    .feature-img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      display:block;
+    }
+    .feature-body{ padding:18px 18px 16px; }
+    .feature-title{ font-weight:900; font-size:1.1rem; margin:0 0 8px; }
+    .feature-text{ color:var(--muted); font-size:.94rem; }
+    .btn-adv{
+      background:var(--btn);
+      color:#fff;
+      border:none;
+      font-weight:700;
+      border-radius:10px;
+      padding:.65rem .95rem;
+    }
+    .btn-adv:hover{ background:var(--navy-2); color:#fff; }
+
+    /* Brand logos */
+    .brand-row{
+      padding:18px 0 8px;
+      border-top:1px solid var(--border);
+      border-bottom:1px solid var(--border);
+      background:#fff;
+    }
+   
+
+    /* Info cards row */
+    .info-card{
+      border:1px solid var(--border);
+      border-radius:14px;
+      overflow:hidden;
+      background:#fff;
+      box-shadow:0 8px 24px rgba(2,8,23,.06);
+      height:100%;
+    }
+    .info-img{ width:100%; height:170px; object-fit:cover; display:block; }
+    .info-body{ padding:18px; }
+    .info-title{ font-weight:900; font-size:1.05rem; margin:0 0 10px; }
+    .quote-box{
+      background:#f7fafc;
+      border:1px solid #e6edf5;
+      border-radius:14px;
+      padding:14px;
+      height:100%;
+    }
+    .stars{ font-size:1.1rem; }
+    .quote-text{ color:#334155; font-weight:650; font-size:.92rem; }
+    .quote-sub{ color:#64748b; font-size:.85rem; }
+
+    /* Products */
+    .products h2{
+      font-weight:900;
+      font-size:1.15rem;
+      margin:0 0 14px;
+    }
+    .product{
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:12px;
+      background:#fff;
+      height:100%;
+    }
+    .product .thumb{
+      width:100%;
+      height:120px;
+      object-fit:contain;
+      background:#fff;
+      border-radius:10px;
+    }
+    .badge-pill{
+      font-size:.72rem;
+      font-weight:800;
+      border-radius:8px;
+      padding:.35rem .55rem;
+      display:inline-flex;
+      gap:6px;
+      align-items:center;
+      border:1px solid rgba(15, 23, 42, .08);
+      background:#f3f7ff;
+      color:#1e3a8a;
+    }
+    .badge-sale{
+      background:#ffecec;
+      color:#991b1b;
+      border-color:rgba(153,27,27,.15);
+    }
+    .qty{
+      display:inline-block;
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:.25rem .55rem;
+      color:#475569;
+      font-size:.82rem;
+      margin-top:8px;
+    }
+    .product .name{
+      margin-top:10px;
+      font-weight:900;
+      font-size:.9rem;
+      line-height:1.25;
+    }
+    .product .sub{
+      color:#64748b;
+      font-size:.82rem;
+      margin-top:4px;
+    }
+
+    /* Footer */
+    .footer-top{
+      background:#000;
+      color:#fff;
+      padding:26px 0;
+    }
+    .footer-bottom{
+      background:#fff;
+      color:#08304a;
+      padding:22px 0 18px;
+    }
+    .footer a{ color:inherit; text-decoration:none; }
+    .footer a:hover{ text-decoration:underline; }
+    .footer h6{ font-weight:900; font-size:.95rem; margin-bottom:10px; }
+    .footer ul{ list-style:none; padding:0; margin:0; }
+    .footer li{ padding:.25rem 0; opacity:.95; }
+
+    /* Offcanvas */
+    .offcanvas-adv .offcanvas-header{
+      border-bottom:1px solid var(--border);
+    }
+    .offcanvas-adv .accordion-button{
+      font-weight:800;
+    }
+    .offcanvas-adv .accordion-body a{
+      display:block;
+      padding:.5rem 0;
+      font-weight:650;
+      color:#0f172a;
+      text-decoration:none;
+    }
+    .offcanvas-adv .accordion-body a:hover{ text-decoration:underline; }
+
+    /* Small tweaks */
+    @media (max-width: 991.98px){
+      .mega{ min-width:unset; }
+      .navstrip .nav-link{ padding:.7rem .75rem; }
+    }
+    /* ===== Promo row (üstteki 3 kart) ===== */
+  .promo-wrap{margin-top:28px;margin-bottom:22px}
+  .promo-card{
+    border:1px solid rgba(15,23,42,.08);
+    border-radius:18px;
+    background:#fff;
+    overflow:hidden;
+    height:100%;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .promo-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 18px 40px rgba(2,8,23,.12);
+    border-color:rgba(15,23,42,.16);
+  }
+  .promo-inner{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    align-items:stretch;
+    gap:0;
+    height:100%;
+  }
+  .promo-img{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    background:#fff;
+  }
+  .promo-img img{
+    width:120px;
+    height:120px;
+    object-fit:contain;
+  }
+  .promo-mid{
+    border-left:1px solid rgba(15,23,42,.06);
+    padding:18px 18px 14px;
+  }
+  .promo-title{
+    font-weight:900;
+    font-size:22px;
+    line-height:1.15;
+    margin:0 0 10px;
+    color:#1f2937;
+  }
+  .promo-price{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .promo-price .price{
+    color:#7bb321; /* yeşil */
+    font-weight:900;
+    font-size:26px;
+  }
+  .promo-price .vat{
+    color:#94a3b8;
+    font-weight:700;
+    font-size:14px;
+  }
+  .promo-cta{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .promo-cta a{
+    color:#1190ff;
+    text-decoration:none;
+    font-weight:900;
+    letter-spacing:.5px;
+  }
+  .promo-cta a:hover{text-decoration:underline}
+
+  /* Mobilde yatay kaydırma */
+  .promo-scroll{
+    display:grid;
+    grid-auto-flow:column;
+    grid-auto-columns: minmax(320px, 1fr);
+    gap:18px;
+    overflow:auto;
+    padding-bottom:6px;
+    scroll-snap-type:x mandatory;
+  }
+  .promo-scroll > *{scroll-snap-align:start}
+  .promo-scroll::-webkit-scrollbar{height:8px}
+  .promo-scroll::-webkit-scrollbar-thumb{background:#e5e7eb;border-radius:10px}
+
+  /* ===== Categories ===== */
+  .cat-head{margin-top:18px;margin-bottom:14px}
+  .cat-head .kicker{
+ font-weight: 900;
+    font-size: 1.15rem;
+    line-height:1;
+    margin:0;
+  }
+  .cat-head .title{
+  font-weight: 900;
+    font-size: 1.15rem;
+    margin:6px 0 0;
+    color:#0f172a;
+  }
+
+  .cat-grid{
+    display:grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap:18px;
+  }
+  .cat-card{
+    border:1px solid rgba(15,23,42,.10);
+    border-radius:18px;
+    background:#fff;
+    overflow:hidden;
+    text-decoration:none;
+    color:inherit;
+    display:flex;
+    flex-direction:column;
+    height:100%;
+  }
+  .cat-card .thumb{
+    height:165px;
+    width:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .cat-card .label{
+    padding:14px 10px 16px;
+    text-align:center;
+    font-weight:900;
+    font-size:16px;
+  }
+
+  @media (max-width: 1199.98px){
+    .cat-grid{grid-template-columns: repeat(3, 1fr);}
+  }
+  @media (max-width: 767.98px){
+    .promo-wrap{margin-top:18px}
+    .cat-grid{grid-template-columns: repeat(2, 1fr);}
+    .cat-head .kicker{font-size:28px}
+    .cat-head .title{font-size:26px}
+  }
+  /* ====== ADVION Home Care – Listing Page ====== */
+.pl-page{ padding:18px 0 34px; }
+.pl-bc{ font-size:.9rem; color:#64748b; }
+.pl-bc a{ color:#64748b; text-decoration:none; font-weight:800; }
+.pl-bc a:hover{ text-decoration:underline; }
+
+.pl-head h1{
+  font-weight:1000;
+  font-size:clamp(1.5rem, 2.2vw, 2.1rem);
+  margin:6px 0 6px;
+}
+.pl-head p{ color:#64748b; margin:0; max-width:780px; }
+.pl-readmore{ color:#1f3d6b; font-weight:900; text-decoration:none; }
+.pl-readmore:hover{ text-decoration:underline; }
+
+.pl-layout{
+  display:grid;
+  grid-template-columns: 280px 1fr;
+  gap:18px;
+  margin-top:14px;
+}
+@media (max-width: 991.98px){
+  .pl-layout{ grid-template-columns: 1fr; }
+}
+
+.pl-filters{
+  border:1px solid rgba(15,23,42,.10);
+  border-radius:16px;
+  background:#fff;
+  box-shadow:0 8px 24px rgba(2,8,23,.06);
+  overflow:hidden;
+  position:sticky;
+  top:14px;
+  height: fit-content;
+}
+@media (max-width: 991.98px){
+  .pl-filters{ position:relative; top:auto; }
+}
+.pl-filters .pl-fh{
+  background:#0b1b33;
+  color:#fff;
+  font-weight:1000;
+  padding:12px 14px;
+}
+.pl-filters .pl-fb{ padding:12px 14px; }
+.pl-group{ margin-bottom:12px; }
+.pl-group .ttl{
+  font-weight:1000;
+  color:#0f172a;
+  margin:0 0 10px;
+}
+.pl-check{ display:flex; align-items:center; gap:10px; padding:7px 0; }
+.pl-check input{ width:18px; height:18px; }
+.pl-check label{ font-weight:800; color:#0f172a; }
+.pl-check small{ color:#64748b; font-weight:800; }
+
+.pl-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.pl-count{ color:#64748b; font-weight:900; }
+.pl-sort{
+  display:flex; align-items:center; gap:8px;
+  color:#64748b; font-weight:900;
+}
+.pl-sort select{
+  border-radius:12px;
+  border:1px solid rgba(15,23,42,.12);
+  height:40px;
+  padding:0 10px;
+  font-weight:900;
+}
+
+.pl-grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap:14px; }
+@media (max-width: 1199.98px){ .pl-grid{ grid-template-columns: repeat(3, 1fr);} }
+@media (max-width: 767.98px){ .pl-grid{ grid-template-columns: repeat(2, 1fr);} }
+@media (max-width: 420px){ .pl-grid{ grid-template-columns: 1fr;} }
+
+.pcard{
+  border:1px solid rgba(15,23,42,.10);
+  border-radius:16px;
+  background:#fff;
+  overflow:hidden;
+  height:100%;
+  box-shadow:0 8px 22px rgba(2,8,23,.06);
+  transition:.18s ease;
+}
+.pcard:hover{ transform: translateY(-3px); box-shadow:0 16px 40px rgba(2,8,23,.10); }
+.pcard .pimg{
+  width:100%;
+  height:190px;
+  object-fit:contain;
+  background:#fff;
+  padding:12px;
+}
+.pcard .pb{ padding:12px 12px 14px; }
+.pbadges{ display:flex; gap:8px; flex-wrap:wrap; }
+.pbadge{
+  font-size:.72rem;
+  font-weight:1000;
+  border-radius:10px;
+  padding:.28rem .55rem;
+  border:1px solid rgba(15,23,42,.10);
+  background:#f3f7ff;
+  color:#1e3a8a;
+}
+.pbadge.red{ background:#ffecec; color:#991b1b; border-color:rgba(153,27,27,.15); }
+.pbadge.blue{ background:#eaf3ff; color:#0b5ed7; border-color:rgba(11,94,215,.15); }
+
+.pname{ margin-top:10px; font-weight:1000; color:#0f172a; line-height:1.25; }
+.pmeta{ margin-top:6px; color:#64748b; font-weight:900; font-size:.85rem; }
+.pqty{
+  display:inline-block;
+  margin-top:8px;
+  padding:.22rem .55rem;
+  border-radius:10px;
+  border:1px solid rgba(15,23,42,.10);
+  font-weight:900;
+  color:#475569;
+  font-size:.82rem;
+  background:#fff;
+}
+
+.pl-pagination{
+  margin-top:16px;
+  display:flex;
+  justify-content:center;
+}
+.pl-pagination .page-link{
+  border-radius:12px !important;
+  font-weight:1000;
+  color:#0f172a;
+  border:1px solid rgba(15,23,42,.12);
+}
+.pl-pagination .page-item.active .page-link{
+  background:#0b1b33;
+  border-color:#0b1b33;
+  color:#fff;
+}
+
+  </style>
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="container py-2">
+      <div class="d-none d-lg-flex topbar-links">
+        <a class="text-decoration-none text-dark fw-semibold" href="#">Klantenservice</a>
+        <a class="text-decoration-none text-dark fw-semibold" href="#">Over Advion</a>
+      </div>
+
+      <div class="d-flex align-items-center gap-2 mt-2 mt-lg-1 topbar-main">
+        <button class="d-lg-none icon-btn" type="button"
+                data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="mobileMenu">
+          <i class="bi bi-list fs-4"></i>
+        </button>
+
+        <div class="brandlogo" style="width: 10%;"><a href="/index.html"><img src="/slogo.png.webp" alt="" style="width: 100%;"></a></div>
+
+        <div class="position-relative search-wrap d-none d-md-block">
+          <i class="bi bi-search"></i>
+          <input class="form-control" type="search" placeholder="Waar ben je naar op zoek?">
+        </div>
+
+        <div class="d-flex align-items-center gap-2 ms-auto">
+          <button class="icon-btn" type="button" aria-label="Account"><i class="bi bi-person fs-5"></i></button>
+          <button class="icon-btn" type="button" aria-label="Favoriler"><i class="bi bi-heart fs-5"></i></button>
+          <button class="icon-btn" type="button" aria-label="Sepet"><i class="bi bi-bag fs-5"></i></button>
+        </div>
+      </div>
+
+      <div class="d-md-none mt-2 position-relative search-wrap">
+        <i class="bi bi-search"></i>
+        <input class="form-control" type="search" placeholder="Waar ben je naar op zoek?">
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV STRIP -->
+  <div class="navstrip d-none d-lg-block">
+    <div class="container">
+      <ul class="nav align-items-center">
+        <!-- dropdowns -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Home Care
+          </a>
+          <div class="dropdown-menu p-0 mega">
+            <div class="row g-0">
+              <div class="col-4 mega-col" style="background:#fff;">
+                <h6>Populair</h6>
+                <a href="#"><i class="bi bi-sparkles"></i><div>Nieuw binnen <small>Nieuwe producten & deals</small></div></a>
+                <a href="#"><i class="bi bi-tag"></i><div>Acties <small>Sale & bundels</small></div></a>
+                <a href="#"><i class="bi bi-truck"></i><div>Grootverpakking <small>Volume voordeel</small></div></a>
+              </div>
+              <div class="col-4 mega-col" style="background:#f8fafc;">
+                <h6>Categorieën</h6>
+                <a href="#"><i class="bi bi-droplet"></i><div>Reinigers <small>Keuken, badkamer, vloer</small></div></a>
+                <a href="#"><i class="bi bi-stars"></i><div>Was & textiel <small>Pods, wasmiddel, verzachter</small></div></a>
+                <a href="#"><i class="bi bi-recycle"></i><div>Afwas <small>Hand & vaatwasser</small></div></a>
+              </div>
+              <div class="col-4 mega-col" style="background:#fff;">
+                <h6>Merken</h6>
+                <a href="#"><i class="bi bi-award"></i><div>A-merken <small>Top leveranciers</small></div></a>
+                <a href="#"><i class="bi bi-patch-check"></i><div>Professioneel <small>Horeca & facility</small></div></a>
+                <a href="#"><i class="bi bi-box-seam"></i><div>Voorraad <small>Snel leverbaar</small></div></a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Personal Care
+          </a>
+          <div class="dropdown-menu p-0 mega">
+            <div class="row g-0">
+              <div class="col-4 mega-col">
+                <h6>Populair</h6>
+                <a href="#"><i class="bi bi-heart-pulse"></i><div>Hygiëne <small>Desinfectie & zeep</small></div></a>
+                <a href="#"><i class="bi bi-bag-heart"></i><div>Verzorging <small>Body & hair</small></div></a>
+              </div>
+              <div class="col-4 mega-col" style="background:#f8fafc;">
+                <h6>Categorieën</h6>
+                <a href="#"><i class="bi bi-bandaid"></i><div>EHBO <small>Basis benodigdheden</small></div></a>
+                <a href="#"><i class="bi bi-emoji-smile"></i><div>Cosmetica <small>Dagelijks gebruik</small></div></a>
+              </div>
+              <div class="col-4 mega-col">
+                <h6>Merken</h6>
+                <a href="#"><i class="bi bi-award"></i><div>NIVEA <small>Verzorgingslijn</small></div></a>
+                <a href="#"><i class="bi bi-award"></i><div>Dettol <small>Hygiëne oplossingen</small></div></a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Food
+          </a>
+          <div class="dropdown-menu p-0 mega">
+            <div class="row g-0">
+              <div class="col-4 mega-col">
+                <h6>Categorieën</h6>
+                <a href="#"><i class="bi bi-cup-straw"></i><div>Dranken <small>Koffie, thee, fris</small></div></a>
+                <a href="#"><i class="bi bi-basket2"></i><div>Snacks <small>Voor retail & horeca</small></div></a>
+              </div>
+              <div class="col-4 mega-col" style="background:#f8fafc;">
+                <h6>Zakelijk</h6>
+                <a href="#"><i class="bi bi-building"></i><div>Groothandel <small>Bulk & pallets</small></div></a>
+                <a href="#"><i class="bi bi-people"></i><div>Leveranciers <small>Distributie</small></div></a>
+              </div>
+              <div class="col-4 mega-col">
+                <h6>Overig</h6>
+                <a href="#"><i class="bi bi-info-circle"></i><div>Info <small>Allergenen & labels</small></div></a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Overig
+          </a>
+          <div class="dropdown-menu p-0 mega">
+            <div class="row g-0">
+              <div class="col-6 mega-col">
+                <h6>Overig</h6>
+                <a href="#"><i class="bi bi-box"></i><div>Non-food <small>Divers assortiment</small></div></a>
+                <a href="#"><i class="bi bi-tools"></i><div>Toebehoren <small>Accessoires</small></div></a>
+              </div>
+              <div class="col-6 mega-col" style="background:#f8fafc;">
+                <h6>Support</h6>
+                <a href="#"><i class="bi bi-headset"></i><div>Klantenservice <small>Veelgestelde vragen</small></div></a>
+                <a href="#"><i class="bi bi-file-text"></i><div>Voorwaarden <small>Levering & retour</small></div></a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item ms-1">
+          <a class="nav-link" href="#">Sale</a>
+        </li>
+
+        <li class="nav-item ms-1">
+          <a class="nav-link" href="#">Over ADVION</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+ <main class="pl-page">
+  <div class="container">
+
+    <!-- Breadcrumb -->
+    <div class="pl-bc">
+      <a href="#">Home</a> <span class="mx-1">/</span>
+      <span class="text-dark fw-bold">Home Care</span>
+    </div>
+
+    <!-- Page header -->
+    <div class="pl-head mt-2">
+      <h1>Home Care</h1>
+      <p>
+        Ontdek ons assortiment Home Care producten voor groothandels.
+        <a class="pl-readmore" href="#">Lees meer</a>
+      </p>
+    </div>
+
+    <div class="pl-layout">
+
+      <!-- LEFT: Filters -->
+      <aside class="pl-filters d-none d-lg-block">
+        <div class="pl-fh">Filter</div>
+        <div class="pl-fb">
+
+          <div class="pl-group">
+            <div class="ttl">Categorie</div>
+            <div class="pl-check">
+              <input type="checkbox" id="c1" checked>
+              <label for="c1">Reinigers <small>(523)</small></label>
+            </div>
+            <div class="pl-check">
+              <input type="checkbox" id="c2">
+              <label for="c2">Vaatwas <small>(146)</small></label>
+            </div>
+            <div class="pl-check">
+              <input type="checkbox" id="c3">
+              <label for="c3">Wassen <small>(240)</small></label>
+            </div>
+            <div class="pl-check">
+              <input type="checkbox" id="c4">
+              <label for="c4">Verfrissers <small>(127)</small></label>
+            </div>
+            <div class="pl-check">
+              <input type="checkbox" id="c5">
+              <label for="c5">Toilet & keukenpapier <small>(29)</small></label>
+            </div>
+            <div class="pl-check">
+              <input type="checkbox" id="c6">
+              <label for="c6">Materialen <small>(304)</small></label>
+            </div>
+          </div>
+
+          <hr class="my-3">
+   <div class="pl-group">
+            <div class="ttl">Merk</div>
+            <div class="pl-check">
+              <input type="checkbox" id="b1">
+              <label for="b1">Glassex <small>(2)</small></label>
+            </div>
+            <div class="pl-check">
+              <input type="checkbox" id="b2">
+              <label for="b2">3M <small>(7)</small></label>
+            </div>
+            <div class="pl-check">
+              <input type="checkbox" id="b3">
+              <label for="b3">Airwick <small>(1)</small></label>
+            </div>
+          </div>
+         
+
+          <hr class="my-3">
+
+        <div class="pl-group">
+            <div class="ttl">Op voorraad</div>
+            <div class="pl-check">
+              <input type="checkbox" id="s1" checked>
+              <label for="s1">Op voorraad <small>(448)</small></label>
+            </div>
+            <div class="pl-check">
+              <input type="checkbox" id="s2">
+              <label for="s2">Bestelartikel <small>(896)</small></label>
+            </div>
+            <div class="pl-check">
+              <input type="checkbox" id="s3">
+              <label for="s3">Niet meer leverbaar <small>(4)</small></label>
+            </div>
+            <div class="pl-check">
+              <input type="checkbox" id="s4">
+              <label for="s4">Tijdelijke uitverkoop <small>(20)</small></label>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+
+      <!-- Mobile filter button + offcanvas -->
+      <div class="d-lg-none">
+        <button class="btn btn-adv w-100 mb-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#filterCanvas">
+          <i class="bi bi-funnel me-2"></i> Filter
+        </button>
+      </div>
+
+      <!-- RIGHT: Products -->
+      <section>
+        <div class="pl-toolbar">
+          <div class="pl-count">1 - 24 van 523 resultaten</div>
+          <div class="pl-sort">
+            <span>Sorteer op</span>
+            <select id="sortSelect">
+              <option value="default" selected>Standaard</option>
+              <option value="name_asc">Naam A-Z</option>
+              <option value="name_desc">Naam Z-A</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="productGrid" class="pl-grid">
+          <!-- CARD -->
+          <a class="pcard text-decoration-none" href="/product-detail.html">
+            <img class="pimg" src="/arvp/product.jpg" alt="">
+            <div class="pb">
+              <div class="pbadges">
+                <span class="pbadge blue">Bestseller</span>
+                <span class="pbadge red">Outlet</span>
+              </div>
+              <div class="pname">ARIEL Professional All-in-1 Pods Wasmiddel Regular</div>
+              <div class="pmeta">Wasmiddel</div>
+              <div class="pqty">45 pods</div>
+            </div>
+          </a>
+
+          <!-- Kopyala çoğalt -->
+          <a class="pcard text-decoration-none" href="product-detail.html">
+            <img class="pimg" src="/arvp/product2.webp" alt="">
+            <div class="pb">
+              <div class="pbadges">
+                <span class="pbadge blue">Bestseller</span>
+              </div>
+              <div class="pname">GLASSEX Spray Glas & Multi-Glasgebruik</div>
+              <div class="pmeta">Glasreiniger</div>
+              <div class="pqty">750ml</div>
+            </div>
+          </a>
+
+          <a class="pcard text-decoration-none" href="product-detail.html">
+            <img class="pimg" src="/arvp/product3.webp" alt="">
+            <div class="pb">
+              <div class="pbadges">
+                <span class="pbadge red">Outlet</span>
+              </div>
+              <div class="pname">DREFT Handafwasmiddel Original - Multipack</div>
+              <div class="pmeta">Afwas</div>
+              <div class="pqty">2x1L</div>
+            </div>
+          </a>
+
+          <a class="pcard text-decoration-none" href="product-detail.html">
+            <img class="pimg" src="/arvp/product.jpg" alt="">
+            <div class="pb">
+              <div class="pbadges">
+                <span class="pbadge blue">Bestseller</span>
+              </div>
+              <div class="pname">WCEEND Toiletreiniger Action Gel Ontkalker</div>
+              <div class="pmeta">Toilet & sanitair</div>
+              <div class="pqty">750ml</div>
+            </div>
+          </a>
+ <a class="pcard text-decoration-none" href="product-detail.html">
+            <img class="pimg" src="/arvp/product.jpg" alt="">
+            <div class="pb">
+              <div class="pbadges">
+                <span class="pbadge blue">Bestseller</span>
+              </div>
+              <div class="pname">WCEEND Toiletreiniger Action Gel Ontkalker</div>
+              <div class="pmeta">Toilet & sanitair</div>
+              <div class="pqty">750ml</div>
+            </div>
+          </a>
+           <a class="pcard text-decoration-none" href="product-detail.html">
+            <img class="pimg" src="/arvp/product.jpg" alt="">
+            <div class="pb">
+              <div class="pbadges">
+                <span class="pbadge blue">Bestseller</span>
+              </div>
+              <div class="pname">WCEEND Toiletreiniger Action Gel Ontkalker</div>
+              <div class="pmeta">Toilet & sanitair</div>
+              <div class="pqty">750ml</div>
+            </div>
+          </a>
+           <a class="pcard text-decoration-none" href="product-detail.html">
+            <img class="pimg" src="/arvp/product.jpg" alt="">
+            <div class="pb">
+              <div class="pbadges">
+                <span class="pbadge blue">Bestseller</span>
+              </div>
+              <div class="pname">WCEEND Toiletreiniger Action Gel Ontkalker</div>
+              <div class="pmeta">Toilet & sanitair</div>
+              <div class="pqty">750ml</div>
+            </div>
+          </a>
+          <!-- ... aynı karttan 20-24 tane çoğalt ... -->
+        </div>
+
+        <!-- Pagination -->
+        <nav class="pl-pagination" aria-label="Pagination">
+          <ul class="pagination mb-0">
+            <li class="page-item disabled"><a class="page-link" href="#">‹</a></li>
+            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item"><a class="page-link" href="#">…</a></li>
+            <li class="page-item"><a class="page-link" href="#">24</a></li>
+            <li class="page-item"><a class="page-link" href="#">›</a></li>
+          </ul>
+        </nav>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<!-- Mobile Filter Offcanvas -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="filterCanvas">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title fw-black" style="font-weight:1000;">Filter</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <!-- Aynı filter içeriğini buraya kopyala (pl-fb içi) -->
+    <div class="pl-group">
+      <div class="ttl">Categorie</div>
+      <div class="pl-check"><input type="checkbox" id="mc1" checked><label for="mc1">Reinigers <small>(523)</small></label></div>
+      <div class="pl-check"><input type="checkbox" id="mc2"><label for="mc2">Vaatwas <small>(146)</small></label></div>
+      <div class="pl-check"><input type="checkbox" id="mc3"><label for="mc3">Wassen <small>(240)</small></label></div>
+      <div class="pl-check"><input type="checkbox" id="mc4"><label for="mc4">Verfrissers <small>(127)</small></label></div>
+      <div class="pl-check"><input type="checkbox" id="mc5"><label for="mc5">Toilet & keukenpapier <small>(29)</small></label></div>
+      <div class="pl-check"><input type="checkbox" id="mc6"><label for="mc6">Materialen <small>(304)</small></label></div>
+    </div>
+    <hr>
+    <div class="pl-group">
+      <div class="ttl">Op voorraad</div>
+      <div class="pl-check"><input type="checkbox" id="ms1" checked><label for="ms1">Op voorraad <small>(448)</small></label></div>
+      <div class="pl-check"><input type="checkbox" id="ms2"><label for="ms2">Bestelartikel <small>(896)</small></label></div>
+      <div class="pl-check"><input type="checkbox" id="ms3"><label for="ms3">Niet meer leverbaar <small>(4)</small></label></div>
+      <div class="pl-check"><input type="checkbox" id="ms4"><label for="ms4">Tijdelijke uitverkoop <small>(20)</small></label></div>
+    </div>
+  </div>
+</div>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-3">
+            <div class="brand mb-2">ARV</div>
+            <div class="opacity-90">Slego 1<br>1046 BM Amsterdam</div>
+
+            <div class="mt-3 d-grid gap-2" style="max-width:260px;">
+              <div class="d-flex gap-2 align-items-center"><i class="bi bi-envelope"></i><a href="#">info@advion.nl</a></div>
+              <div class="d-flex gap-2 align-items-center"><i class="bi bi-telephone"></i><a href="#">+31 88 110 4646</a></div>
+              <div class="d-flex gap-2 align-items-center"><i class="bi bi-clock"></i><span>Bereikbaar op werkdagen 08:30 - 17:00</span></div>
+            </div>
+          </div>
+
+          <div class="col-lg-3">
+            <h6>Klantenservice</h6>
+            <ul>
+              <li><a href="#">Veelgestelde vragen</a></li>
+              <li><a href="#">Leveringsvoorwaarden</a></li>
+              <li><a href="#">Klachten</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3">
+            <h6>Assortiment</h6>
+            <ul>
+              <li><a href="#">Home Care</a></li>
+              <li><a href="#">Personal Care</a></li>
+              <li><a href="#">Food</a></li>
+              <li><a href="#">Overig</a></li>
+              <li><a href="#">Sale</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3">
+            <h6>Over ADVION</h6>
+            <ul>
+              <li><a href="#">Over Advion</a></li>
+              <li><a href="#">Onze merken</a></li>
+              <li><a href="#">Werken bij Advion</a></li>
+              <li><a href="#">Samenwerking Tree-Nation</a></li>
+              <li><a href="#">Value added logistics</a></li>
+              <li><a href="#">Testimonials</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="row align-items-center gy-2">
+          <div class="col-lg-8">
+            <div class="small fw-semibold">
+              © 2025 Advion &nbsp;|&nbsp; Alle prijzen zijn excl. BTW &nbsp;|&nbsp; Privacyverklaring &nbsp;|&nbsp; Algemene voorwaarden &nbsp;|&nbsp; Cookies
+            </div>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <img src="assets/payments.png" alt="Payments" style="height:22px; opacity:.9;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- OFFCANVAS MOBILE MENU -->
+  <div class="offcanvas offcanvas-start offcanvas-adv" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+    <div class="offcanvas-header">
+      <div class="brand" id="mobileMenuLabel">ARV</div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Kapat"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="accordion" id="mobileNavAcc">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#m1">Home Care</button>
+          </h2>
+          <div id="m1" class="accordion-collapse collapse show" data-bs-parent="#mobileNavAcc">
+            <div class="accordion-body">
+              <a href="#">Reinigers</a>
+              <a href="#">Was & textiel</a>
+              <a href="#">Afwas</a>
+              <a href="#">A-merken</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#m2">Personal Care</button>
+          </h2>
+          <div id="m2" class="accordion-collapse collapse" data-bs-parent="#mobileNavAcc">
+            <div class="accordion-body">
+              <a href="#">Hygiëne</a>
+              <a href="#">Verzorging</a>
+              <a href="#">EHBO</a>
+              <a href="#">Cosmetica</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#m3">Food</button>
+          </h2>
+          <div id="m3" class="accordion-collapse collapse" data-bs-parent="#mobileNavAcc">
+            <div class="accordion-body">
+              <a href="#">Dranken</a>
+              <a href="#">Snacks</a>
+              <a href="#">Groothandel</a>
+              <a href="#">Leveranciers</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#m4">Overig</button>
+          </h2>
+          <div id="m4" class="accordion-collapse collapse" data-bs-parent="#mobileNavAcc">
+            <div class="accordion-body">
+              <a href="#">Non-food</a>
+              <a href="#">Toebehoren</a>
+              <a href="#">Klantenservice</a>
+              <a href="#">Voorwaarden</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr>
+      <a class="d-block fw-bold text-decoration-none mb-2" href="#">Sale</a>
+      <a class="d-block fw-bold text-decoration-none" href="#">Over ADVION</a>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  const sortSelect = document.getElementById("sortSelect");
+  const grid = document.getElementById("productGrid");
+
+  function getName(card){
+    return (card.querySelector(".pname")?.textContent || "").trim().toLowerCase();
+  }
+
+  sortSelect?.addEventListener("change", () => {
+    const cards = Array.from(grid.querySelectorAll(".pcard"));
+    if (sortSelect.value === "name_asc") {
+      cards.sort((a,b)=> getName(a).localeCompare(getName(b)));
+    } else if (sortSelect.value === "name_desc") {
+      cards.sort((a,b)=> getName(b).localeCompare(getName(a)));
+    }
+    cards.forEach(c => grid.appendChild(c));
+  });
+</script>
+
+</body>
+</html>

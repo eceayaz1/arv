@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_user_dropdown_order_lists" inherit_id="portal.user_dropdown" name="Order Lists Dropdown Link">
+        <xpath expr="//div[@id='o_logout_divider']" position="before">
+            <a href="/my/order-lists" role="menuitem" class="dropdown-item ps-3">
+                <i class="fa fa-fw fa-list me-1 small text-primary text-primary-emphasis"/> Bestellijsten
+            </a>
+        </xpath>
+    </template>
+
+    <template id="portal_breadcrumbs_order_lists" inherit_id="portal.portal_breadcrumbs" name="Order Lists Breadcrumbs">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'order_lists' or page_name == 'order_list'" t-attf-class="breadcrumb-item #{'active ' if page_name == 'order_lists' else ''}">
+                <a t-if="page_name == 'order_list'" href="/my/order-lists">Bestellijsten</a>
+                <t t-else="">Bestellijsten</t>
+            </li>
+            <li t-if="page_name == 'order_list'" class="breadcrumb-item active">
+                <span t-esc="order_list.name"/>
+            </li>
+        </xpath>
+    </template>
+
+    <template id="portal_my_home_order_lists" inherit_id="portal.portal_my_home" name="Portal Home Order Lists">
+        <xpath expr="//div[@id='portal_common_category']" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/sale/static/src/img/bag.svg'"/>
+                <t t-set="title">Bestellijsten</t>
+                <t t-set="url" t-value="'/my/order-lists'"/>
+                <t t-set="text">Bewaar je vaste productlijsten en bestel sneller opnieuw</t>
+                <t t-set="placeholder_count" t-value="'order_list_count'"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="portal_recently_ordered_slider" name="Recently Ordered Product Slider">
+        <section t-if="recent_product_slides" class="cof-order-slider mt-5">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h4 class="mb-1">Eerder bestelde producten</h4>
+                    <p class="text-muted mb-0">Deze producten heb je eerder besteld. Zo hoef je ze niet opnieuw te zoeken.</p>
+                </div>
+            </div>
+            <div id="cofOrderedProductsCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5500">
+                <div class="carousel-inner">
+                    <t t-foreach="recent_product_slides" t-as="slide_products">
+                        <div t-attf-class="carousel-item #{'active' if slide_products_first else ''}">
+                            <div class="row g-3">
+                                <t t-foreach="slide_products" t-as="product_card">
+                                    <div class="col-12 col-md-6 col-xl-3">
+                                        <a t-att-href="product_card['url']" class="cof-mini-product-card text-decoration-none">
+                                            <span class="cof-mini-product-image">
+                                                <img t-att-src="product_card['image_url']" t-att-alt="product_card['name']" loading="lazy"/>
+                                            </span>
+                                            <span class="cof-mini-product-body">
+                                                <strong t-out="product_card['name']"/>
+                                                <span t-if="product_card['default_code']" class="cof-mini-product-sku" t-out="product_card['default_code']"/>
+                                                <span class="cof-mini-product-price">
+                                                    <t t-out="product_card['price_html']"/>
+                                                </span>
+                                            </span>
+                                        </a>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+                <button class="carousel-control-prev cof-order-carousel-control" type="button" data-bs-target="#cofOrderedProductsCarousel" data-bs-slide="prev" aria-label="Previous">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"/>
+                </button>
+                <button class="carousel-control-next cof-order-carousel-control" type="button" data-bs-target="#cofOrderedProductsCarousel" data-bs-slide="next" aria-label="Next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"/>
+                </button>
+            </div>
+        </section>
+    </template>
+
+    <template id="portal_my_order_lists" name="My Order Lists">
+        <t t-call="portal.portal_layout">
+            <style>
+                body.arv-theme,
+                body.arv-theme #wrapwrap,
+                body.arv-theme .o_portal_wrap,
+                body.arv-theme .o_portal_wrap > .container {
+                    background: #fff !important;
+                }
+            </style>
+            <div class="cof-order-lists-page" style="background:#fff;min-height:100vh;width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:0 calc(50vw - 50%);">
+                <section class="cof-order-hero mb-4">
+                    <div class="cof-order-hero-copy">
+                        <h2 class="mb-3">Bestellijsten</h2>
+                        <p class="mb-3">Maak je eigen vaste lijsten aan en open ze later opnieuw zonder producten opnieuw te zoeken.</p>
+                    </div>
+                    <form action="/my/order-lists/create" method="post" class="cof-order-create-form">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <input type="text" name="name" class="form-control" placeholder="Nieuwe lijstnaam" required="required"/>
+                        <button type="submit" class="btn mt-3" style="background-color:black; color:#ffff;">Lijst maken</button>
+                    </form>
+                </section>
+
+                <section class="cof-order-list-grid">
+                    <div t-if="not order_lists" class="alert alert-info mb-0">
+                        Je hebt nog geen bestellijsten. Maak hierboven je eerste lijst aan.
+                    </div>
+                    <div t-else="" class="row g-3">
+                        <t t-foreach="order_lists" t-as="order_list">
+                            <div class="col-12 col-lg-6">
+                                <a t-att-href="'/my/order-lists/%s' % order_list.id" class="cof-order-list-card text-decoration-none">
+                                    <span class="cof-order-list-card-top">
+                                        <strong t-esc="order_list.name"/>
+                                        <span class="badge rounded-pill text-bg-light" t-esc="'%s artikel' % order_list.line_count"/>
+                                    </span>
+                                    <span class="cof-order-list-card-text">Open je vaste lijst en voeg producten toe of plaats alles direct opnieuw in je winkelmand.</span>
+                                </a>
+                            </div>
+                        </t>
+                    </div>
+                </section>
+
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_order_list_detail" name="Order List Detail">
+        <t t-call="portal.portal_layout">
+            <style>
+                body.arv-theme,
+                body.arv-theme #wrapwrap,
+                body.arv-theme .o_portal_wrap,
+                body.arv-theme .o_portal_wrap > .container {
+                    background: #fff !important;
+                }
+            </style>
+            <div class="cof-order-detail-page" style="background:#fff;min-height:100vh;width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:0 calc(50vw - 50%);">
+                <section class="cof-order-detail-head">
+                    <div>
+                        <h4 class="mb-1" t-esc="order_list.name"/>
+                        <p class="text-muted mb-0">Je kunt producten in deze lijst opslaan, aantallen bijwerken en alles in één keer aan je winkelwagen toevoegen.</p>
+                    </div>
+                </section>
+
+                <section class="cof-order-detail-grid">
+                    <div class="cof-order-current-list">
+                        <div class="cof-section-head">
+                            <h2>Producten in deze lijst</h2>
+                        </div>
+                        <div t-if="not order_list.line_ids" class="alert alert-light border mb-0">
+                            Deze lijst is nog leeg. Zoek rechts naar producten om toe te voegen.
+                        </div>
+                        <div t-else="" class="cof-order-line-stack">
+                            <t t-foreach="order_list.line_ids" t-as="line">
+                                <article class="cof-order-line-card" style="display:flex;gap:16px;align-items:flex-start;padding:0 0 24px;margin-bottom:24px;border:0;border-bottom:1px solid #e5e7eb;border-radius:0;box-shadow:none;background:transparent;">
+                                    <div class="cof-order-line-thumb" style="width:64px;min-width:64px;">
+                                        <a t-att-href="line.product_tmpl_id.website_url" class="cof-order-line-image" style="display:block;width:64px;height:64px;padding:0;margin:0;border-radius:8px;background:#fff;overflow:hidden;">
+                                            <img t-att-src="'/web/image/product.template/%s/image_128' % line.product_tmpl_id.id" t-att-alt="line.product_tmpl_id.name" style="width:64px;height:64px;object-fit:contain;"/>
+                                        </a>
+                                    </div>
+                                    <div class="cof-order-line-content" style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex:1 1 auto;">
+                                        <div class="cof-order-line-body" style="min-width:0;flex:1 1 auto;">
+                                            <a t-att-href="line.product_tmpl_id.website_url" class="cof-order-line-title" style="display:block;font-size:1rem;font-weight:700;color:#26457d;text-decoration:none;margin-bottom:6px;" t-esc="line.product_tmpl_id.name"/>
+                                            <div t-if="line.product_tmpl_id.description_sale" class="cof-order-line-description" style="color:#6b7280;font-size:0.84rem;line-height:1.35;margin-bottom:8px;" t-out="line.product_tmpl_id.description_sale"/>
+                                            <div class="cof-order-line-links" style="display:flex;align-items:center;gap:16px;">
+                                                <form t-att-action="'/my/order-lists/%s/line/%s/remove' % (order_list.id, line.id)" method="post">
+                                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                                    <button type="submit" class="btn btn-link p-0 cof-order-remove-link" style="color:#26457d;text-decoration:none;">Remove</button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                        <div class="cof-order-line-side" style="display:flex;flex-direction:column;align-items:flex-end;gap:12px;min-width:180px;">
+                                            <form t-att-action="'/my/order-lists/%s/line/%s/update' % (order_list.id, line.id)" method="post" class="cof-order-line-qty" style="display:flex;align-items:center;gap:0;border:1px solid #d1d5db;border-radius:14px;overflow:hidden;height:54px;">
+                                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                                <button type="button" class="btn btn-link cof-order-qty-btn" style="min-width:54px;height:54px;border-radius:0;margin:0;text-decoration:none;color:#000;" onclick="const input=this.parentNode.querySelector('input[name=quantity]'); input.value=Math.max(1,(parseInt(input.value||1,10)-1)); this.form.submit();">
+                                                    <i class="fa fa-minus"/>
+                                                </button>
+                                                <input type="text" name="quantity" t-att-value="int(line.quantity)" class="form-control text-center cof-order-qty-input" style="width:64px;min-width:64px;height:54px;border:0;border-left:1px solid #d1d5db;border-right:1px solid #d1d5db;border-radius:0;box-shadow:none;font-size:1rem;" inputmode="numeric" pattern="[0-9]*" oninput="this.value=this.value.replace(/[^0-9]/g,'') || '1';" onchange="this.form.submit()"/>
+                                                <button type="button" class="btn btn-link cof-order-qty-btn" style="min-width:54px;height:54px;border-radius:0;margin:0;text-decoration:none;color:#000;" onclick="const input=this.parentNode.querySelector('input[name=quantity]'); input.value=parseInt(input.value||1,10)+1; this.form.submit();">
+                                                    <i class="fa fa-plus"/>
+                                                </button>
+                                            </form>
+                                            <div class="cof-order-line-price" style="font-size:1rem;font-weight:700;color:#111827;text-align:right;">
+                                                <span t-field="line.product_tmpl_id.list_price" t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                            </t>
+                            <form t-att-action="'/my/order-lists/%s/cart' % order_list.id" method="post" style="display:flex;justify-content:flex-end;margin-top:8px;">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <button type="submit" class="btn btn-primary" style="background:#000;border-color:#000;color:#fff;">Alles in winkelwagen</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="cof-order-product-picker">
+                        <div class="cof-section-head">
+                            <h2>Product toevoegen</h2>
+                        </div>
+                        <form class="cof-order-search arv-search mb-3" method="get" t-att-action="'/my/order-lists/%s' % order_list.id">
+                            <i class="fa fa-search"/>
+                            <input type="search" name="search" class="form-control" placeholder="Zoek op product, barcode of referentie" t-att-value="search or ''"/>
+                        </form>
+                        <div class="row g-3">
+                            <t t-foreach="products" t-as="product">
+                                <div class="col-6 col-xl-3">
+                                    <article class="cof-picker-card" style="border:1px solid #fff;background:#fff;padding:30px;border-radius:30px;height:460px;overflow:hidden;display:flex;flex-direction:column;">
+                                        <a t-att-href="product.website_url" class="cof-picker-image">
+                                            <img t-att-src="'/web/image/product.template/%s/image_256' % product.id" t-att-alt="product.name"/>
+                                        </a>
+                                        <div class="cof-picker-body" style="align-items:center;text-align:center;flex:1 1 auto;min-height:0;">
+                                            <a t-att-href="product.website_url" class="cof-picker-title" style="text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35;min-height:2.7em;" t-esc="product.name"/>
+                                            <form t-att-action="'/my/order-lists/%s/add' % order_list.id" method="post" class="cof-picker-form" style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;">
+                                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                                <input type="hidden" name="product_id" t-att-value="product.id"/>
+                                                <div class="cof-picker-qty-wrap" style="position:relative;display:block;width:150px;min-width:150px;margin:0 auto;">
+                                                    <button type="button" class="btn btn-light cof-picker-qty-btn cof-picker-qty-btn-minus" style="position:absolute;left:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #d9e0e7;border-radius:6px;z-index:2;" onclick="const input=this.parentNode.querySelector('input'); input.value=Math.max(1,(parseInt(input.value||1,10)-1));">-</button>
+                                                    <input type="text" inputmode="numeric" pattern="[0-9]*" name="quantity" value="1" class="form-control text-center cof-picker-qty-input" style="width:100%;min-width:150px;height:42px;padding-left:42px;padding-right:42px;text-align:center;" oninput="this.value=this.value.replace(/[^0-9]/g,'') || '1';"/>
+                                                    <button type="button" class="btn btn-light cof-picker-qty-btn cof-picker-qty-btn-plus" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #d9e0e7;border-radius:6px;z-index:2;" onclick="const input=this.parentNode.querySelector('input'); input.value=parseInt(input.value||1,10)+1;">+</button>
+                                                </div>
+                                                <button type="submit" class="btn btn-primary" style="flex:0 0 100%;max-width:220px;margin:0 auto;align-self:center;background:#000;border-color:#000;color:#fff;">Aan lijst toevoegen</button>
+                                            </form>
+                                        </div>
+                                    </article>
+                                </div>
+                            </t>
+                        </div>
+                        <div t-if="pager" class="o_portal_pager d-flex justify-content-center my-4">
+                            <t t-call="portal.pager"/>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </t>
+    </template>
+</odoo>

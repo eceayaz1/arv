@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="product_pricelist_item_tree_view_coflow_account_type" model="ir.ui.view">
+        <field name="name">product.pricelist.item.list.coflow.account.type</field>
+        <field name="model">product.pricelist.item</field>
+        <field name="inherit_id" ref="product.product_pricelist_item_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="min_quantity" position="after">
+                <field name="coflow_account_type" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="product_pricelist_item_tree_view_from_product_coflow_account_type" model="ir.ui.view">
+        <field name="name">product.pricelist.item.list.from.product.coflow.account.type</field>
+        <field name="model">product.pricelist.item</field>
+        <field name="inherit_id" ref="product.product_pricelist_item_tree_view_from_product"/>
+        <field name="arch" type="xml">
+            <field name="pricelist_id" position="attributes">
+                <attribute name="domain">[('id', '=', context.get('coflow_website_pricelist_id'))]</attribute>
+                <attribute name="readonly">1</attribute>
+            </field>
+            <field name="min_quantity" position="after">
+                <field name="coflow_account_type" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="product_pricelist_item_form_view_coflow_account_type" model="ir.ui.view">
+        <field name="name">product.pricelist.item.form.coflow.account.type</field>
+        <field name="model">product.pricelist.item</field>
+        <field name="inherit_id" ref="product.product_pricelist_item_form_view"/>
+        <field name="arch" type="xml">
+            <field name="min_quantity" position="after">
+                <field name="coflow_account_type"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="product_pricelist_item_search_view_coflow_account_type" model="ir.ui.view">
+        <field name="name">product.pricelist.item.search.coflow.account.type</field>
+        <field name="model">product.pricelist.item</field>
+        <field name="inherit_id" ref="product.product_pricelist_item_view_search"/>
+        <field name="arch" type="xml">
+            <field name="pricelist_id" position="after">
+                <field name="coflow_account_type"/>
+            </field>
+            <group position="inside">
+                <filter string="Website Pricelist" name="coflow_website_pricelist" domain="[('pricelist_id', '=', context.get('coflow_website_pricelist_id'))]"/>
+                <filter string="Particulier" name="groupby_coflow_particulier" domain="[('coflow_account_type', '=', 'particulier')]"/>
+                <filter string="Eindgebruiker" name="groupby_coflow_eindgebruiker" domain="[('coflow_account_type', '=', 'eindgebruiker')]"/>
+                <filter string="Grootverbruiker" name="groupby_coflow_grootverbruiker" domain="[('coflow_account_type', '=', 'grootverbruiker')]"/>
+                <filter string="Wederverkoper" name="groupby_coflow_wederverkoper" domain="[('coflow_account_type', '=', 'wederverkoper')]"/>
+            </group>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,453 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_customer_statement">
+        <t t-call="web.html_container">
+            <t t-foreach="partners_data" t-as="partner_data">
+                <t t-set="partner" t-value="partner_data['partner']"/>
+                <t t-set="partner_lang" t-value="partner_data['lang']"/>
+                <t t-call="web.external_layout" t-lang="partner_lang">
+                    <t t-set="o" t-value="docs.with_context(lang=partner.lang)"/>
+                    <t t-set="statement" t-value="partner_data['statement']"/>
+                    <t t-set="aging" t-value="partner_data['aging']"/>
+                    <t t-set="labels" t-value="partner_data['labels']"/>
+
+                    <style>
+                        .stmt-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+                        .stmt-table th { border: 1px solid #888; padding: 4px 6px; font-weight: bold; background: #fff; }
+                        .stmt-table td { border: 1px solid #ccc; padding: 3px 6px; }
+                        .stmt-table tfoot td { border-top: 2px solid #333; border-bottom: 1px solid #888; }
+                        .stmt-table tfoot tr:last-child td { border-top: 2px solid #000; border-bottom: 2px solid #000; }
+                        .stmt-total { border-top: 2px solid #000 !important; border-bottom: 2px solid #000 !important; }
+                        .text-right { text-align: right; }
+                        .opening-row td { font-style: italic; }
+                    </style>
+
+                    <div class="page">
+
+                        <!-- Başlık -->
+                        <div class="row mb-4">
+                            <div class="col-12 text-center">
+                                <h2><strong><t t-out="labels['customer_statement']"/></strong></h2>
+                                <h4><t t-esc="partner.name"/></h4>
+                                <t t-if="report_template == 'open_orders'">
+                                    <p style="font-size: 11px; color: #555;"><t t-out="labels['open_orders_template']"/></p>
+                                </t>
+                            </div>
+                        </div>
+
+                        <!-- Müşteri ve Dönem Bilgisi -->
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <table style="font-size: 11px; border-collapse: collapse; width: 100%;">
+                                    <tr>
+                                        <td style="padding: 2px 4px; font-weight: bold; width: 35%;"><t t-out="labels['customer']"/></td>
+                                        <td style="padding: 2px 4px;"><t t-esc="partner.name"/></td>
+                                    </tr>
+                                    <tr t-if="partner.vat">
+                                        <td style="padding: 2px 4px; font-weight: bold;"><t t-out="labels['vat']"/></td>
+                                        <td style="padding: 2px 4px;"><t t-esc="partner.vat"/></td>
+                                    </tr>
+                                    <tr t-if="partner.street">
+                                        <td style="padding: 2px 4px; font-weight: bold; vertical-align: top;"><t t-out="labels['address']"/></td>
+                                        <td style="padding: 2px 4px;">
+                                            <t t-esc="partner.street"/>
+                                            <t t-if="partner.street2"><br/><t t-esc="partner.street2"/></t>
+                                            <t t-if="partner.city"><br/><t t-esc="partner.city"/></t>
+                                            <t t-if="partner.country_id"> / <t t-esc="partner.country_id.name"/></t>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-6" style="text-align: right;">
+                                <table style="font-size: 11px; border-collapse: collapse; width: 100%;">
+                                    <tr>
+                                        <td style="padding: 2px 4px; font-weight: bold; text-align: left;"><t t-out="labels['period']"/></td>
+                                        <td style="padding: 2px 4px;">
+                                            <t t-esc="date_from" t-options='{"widget": "date"}'/> -
+                                            <t t-esc="date_to" t-options='{"widget": "date"}'/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 2px 4px; font-weight: bold; text-align: left;"><t t-out="labels['company']"/></td>
+                                        <td style="padding: 2px 4px;"><t t-esc="company.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 2px 4px; font-weight: bold; text-align: left;"><t t-out="labels['report_date']"/></td>
+                                        <td style="padding: 2px 4px;"><t t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y %H:%M')"/></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Filtre Özeti -->
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <small style="color: #777;">
+                                    <t t-if="move_state_filter == 'posted'" t-out="labels['posted_moves']"/>
+                                    <t t-if="move_state_filter == 'draft_posted'" t-out="labels['draft_posted_moves']"/>
+                                    <t t-if="move_state_filter == 'all'" t-out="labels['all_moves']"/>
+                                    <t t-if="include_payments" t-out="' | %s' % labels['payments_included']"/>
+                                    <t t-if="only_unreconciled" t-out="' | %s' % labels['open_items_only']"/>
+                                    <t t-if="include_initial_balance" t-out="' | %s' % labels['opening_balance_included']"/>
+                                    <t t-if="show_invoice_lines" t-out="' | %s' % labels['invoice_details']"/>
+                                </small>
+                            </div>
+                        </div>
+
+                        <!-- ====================================================== -->
+                        <!-- VARSAYILAN ŞABLON                                       -->
+                        <!-- ====================================================== -->
+                        <t t-if="report_template == 'default'">
+
+                            <table class="stmt-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 9%;"><t t-out="labels['date']"/></th>
+                                        <th style="width: 14%;"><t t-out="labels['document_no']"/></th>
+                                        <th style="width: 10%;"><t t-out="labels['reference']"/></th>
+                                        <th style="width: 27%;"><t t-out="labels['description']"/></th>
+                                        <th style="width: 9%;"><t t-out="labels['due']"/></th>
+                                        <th class="text-right" style="width: 10%;"><t t-out="labels['debit']"/></th>
+                                        <th class="text-right" style="width: 10%;"><t t-out="labels['credit']"/></th>
+                                        <th class="text-right" style="width: 11%;"><t t-out="labels['balance']"/></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Açılış Bakiyesi -->
+                                    <t t-if="include_initial_balance and statement['opening_balance'] != 0">
+                                        <tr class="opening-row">
+                                            <td><t t-esc="date_from" t-options='{"widget": "date"}'/></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td><strong><t t-out="labels['opening_balance']"/></strong></td>
+                                            <td></td>
+                                            <td class="text-right">
+                                                <t t-if="statement['opening_balance'] > 0">
+                                                    <t t-esc="statement['opening_balance']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/>
+                                                </t>
+                                            </td>
+                                            <td class="text-right">
+                                                <t t-if="statement['opening_balance'] &lt; 0">
+                                                    <t t-esc="-statement['opening_balance']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/>
+                                                </t>
+                                            </td>
+                                            <td class="text-right">
+                                                <strong><t t-esc="statement['opening_balance']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/></strong>
+                                            </td>
+                                        </tr>
+                                    </t>
+
+                                    <!-- Hareket Satırları -->
+                                    <t t-foreach="statement['lines']" t-as="line">
+                                        <tr>
+                                            <td><t t-esc="line['date']" t-options='{"widget": "date"}'/></td>
+                                            <td><t t-esc="line['move_name']"/></td>
+                                            <td><t t-esc="line['ref']"/></td>
+                                            <td><t t-esc="line['name']"/></td>
+                                            <td>
+                                                <t t-if="line['date_maturity']">
+                                                    <t t-esc="line['date_maturity']" t-options='{"widget": "date"}'/>
+                                                </t>
+                                            </td>
+                                            <td class="text-right">
+                                                <t t-if="line['debit']">
+                                                    <t t-esc="line['debit']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/>
+                                                </t>
+                                            </td>
+                                            <td class="text-right">
+                                                <t t-if="line['credit']">
+                                                    <t t-esc="line['credit']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/>
+                                                </t>
+                                            </td>
+                                            <td class="text-right">
+                                                <t t-esc="line['running_balance']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/>
+                                            </td>
+                                        </tr>
+                                        <!-- Döviz bilgisi -->
+                                        <t t-if="show_foreign_currency and line['currency_id']">
+                                            <tr>
+                                                <td colspan="8" style="text-align: right; color: #777; font-size: 10px; border: 1px solid #ccc;">
+                                                    (<t t-esc="line['amount_currency']" t-options='{"widget": "monetary", "display_currency": env["res.currency"].browse(line["currency_id"])}'/>)
+                                                </td>
+                                            </tr>
+                                        </t>
+                                        <!-- Fatura Satır Detayları -->
+                                        <t t-if="show_invoice_lines and line.get('invoice_lines')">
+                                            <tr>
+                                                <td colspan="8" style="padding: 0 0 0 20px; border: 1px solid #ccc;">
+                                                    <table style="width: 100%; border-collapse: collapse; font-size: 10px;">
+                                                        <thead>
+                                                            <tr>
+                                                                <th style="border: 1px solid #aaa; padding: 3px 4px; width: 10%;"><t t-out="labels['product_code']"/></th>
+                                                                <th style="border: 1px solid #aaa; padding: 3px 4px; width: 30%;"><t t-out="labels['product_service']"/></th>
+                                                                <th style="border: 1px solid #aaa; padding: 3px 4px; text-align: right; width: 8%;"><t t-out="labels['quantity']"/></th>
+                                                                <th style="border: 1px solid #aaa; padding: 3px 4px; width: 7%;"><t t-out="labels['unit']"/></th>
+                                                                <th style="border: 1px solid #aaa; padding: 3px 4px; text-align: right; width: 12%;"><t t-out="labels['unit_price']"/></th>
+                                                                <th style="border: 1px solid #aaa; padding: 3px 4px; text-align: right; width: 7%;"><t t-out="labels['discount']"/></th>
+                                                                <th style="border: 1px solid #aaa; padding: 3px 4px; width: 14%;"><t t-out="labels['tax']"/></th>
+                                                                <th style="border: 1px solid #aaa; padding: 3px 4px; text-align: right; width: 12%;"><t t-out="labels['total']"/></th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <t t-foreach="line['invoice_lines']" t-as="inv_line">
+                                                                <tr>
+                                                                    <td style="border: 1px solid #ccc; padding: 2px 4px;"><t t-esc="inv_line['product_code']"/></td>
+                                                                    <td style="border: 1px solid #ccc; padding: 2px 4px;"><t t-esc="inv_line['product_name']"/></td>
+                                                                    <td style="border: 1px solid #ccc; padding: 2px 4px; text-align: right;"><t t-esc="inv_line['quantity']" t-options='{"widget": "float", "precision": 2}'/></td>
+                                                                    <td style="border: 1px solid #ccc; padding: 2px 4px;"><t t-esc="inv_line['uom']"/></td>
+                                                                    <td style="border: 1px solid #ccc; padding: 2px 4px; text-align: right;"><t t-esc="inv_line['unit_price']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/></td>
+                                                                    <td style="border: 1px solid #ccc; padding: 2px 4px; text-align: right;">
+                                                                        <t t-if="inv_line['discount']">
+                                                                            <t t-esc="inv_line['discount']" t-options='{"widget": "float", "precision": 2}'/>%
+                                                                        </t>
+                                                                    </td>
+                                                                    <td style="border: 1px solid #ccc; padding: 2px 4px;"><t t-esc="inv_line['tax_names']"/></td>
+                                                                    <td style="border: 1px solid #ccc; padding: 2px 4px; text-align: right;"><t t-esc="inv_line['subtotal']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/></td>
+                                                                </tr>
+                                                            </t>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="5" class="text-right"><strong><t t-out="labels['period_total']"/></strong></td>
+                                        <td class="text-right"><strong><t t-esc="statement['total_debit']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/></strong></td>
+                                        <td class="text-right"><strong><t t-esc="statement['total_credit']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/></strong></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="5" class="text-right"><strong><t t-out="labels['closing_balance']"/></strong></td>
+                                        <td colspan="3" class="text-right">
+                                            <strong><t t-esc="statement['closing_balance']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/></strong>
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+
+                            <!-- Vade Analizi -->
+                            <div class="row mt-4" t-if="aging['total'] != 0">
+                                <div class="col-12">
+                                    <p style="font-weight: bold; font-size: 12px; margin-bottom: 4px; border-bottom: 1px solid #333; padding-bottom: 2px;">
+                                        <t t-out="labels['overdue_analysis']"/>
+                                    </p>
+                                    <table class="stmt-table" style="width: 45%;">
+                                        <thead>
+                                            <tr>
+                                                <th><t t-out="labels['period_short']"/></th>
+                                                <th class="text-right"><t t-out="labels['amount']"/></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><t t-out="labels['days_0_30']"/></td>
+                                                <td class="text-right"><t t-esc="aging['current']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/></td>
+                                            </tr>
+                                            <tr>
+                                                <td><t t-out="labels['days_31_60']"/></td>
+                                                <td class="text-right"><t t-esc="aging['days_30_60']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/></td>
+                                            </tr>
+                                            <tr>
+                                                <td><t t-out="labels['days_61_90']"/></td>
+                                                <td class="text-right"><t t-esc="aging['days_60_90']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/></td>
+                                            </tr>
+                                            <tr>
+                                                <td><t t-out="labels['days_90_plus']"/></td>
+                                                <td class="text-right"><t t-esc="aging['over_90']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/></td>
+                                            </tr>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <td><strong><t t-out="labels['total_upper']"/></strong></td>
+                                                <td class="text-right"><strong><t t-esc="aging['total']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/></strong></td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </t>
+                        <!-- END: VARSAYILAN ŞABLON -->
+
+                        <!-- ====================================================== -->
+                        <!-- AÇIK SİPARİŞ + FATURALAR ŞABLONU                       -->
+                        <!-- ====================================================== -->
+                        <t t-if="report_template == 'open_orders'">
+
+                            <!-- Hesap Hareketleri (6 sütun) -->
+                            <p style="font-weight: bold; font-size: 12px; margin-bottom: 4px; border-bottom: 1px solid #333; padding-bottom: 2px;">
+                                <t t-out="labels['account_moves']"/>
+                            </p>
+                            <table class="stmt-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 10%;"><t t-out="labels['date']"/></th>
+                                        <th style="width: 22%;"><t t-out="labels['journal_name']"/></th>
+                                        <th style="width: 36%;"><t t-out="labels['description']"/></th>
+                                        <th class="text-right" style="width: 11%;"><t t-out="labels['debit']"/></th>
+                                        <th class="text-right" style="width: 11%;"><t t-out="labels['credit']"/></th>
+                                        <th class="text-right" style="width: 10%;"><t t-out="labels['balance']"/></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Açılış Bakiyesi -->
+                                    <t t-if="include_initial_balance and statement['opening_balance'] != 0">
+                                        <tr class="opening-row">
+                                            <td><t t-esc="date_from" t-options='{"widget": "date"}'/></td>
+                                            <td></td>
+                                            <td><strong><t t-out="labels['opening_balance']"/></strong></td>
+                                            <td class="text-right">
+                                                <t t-if="statement['opening_balance'] > 0">
+                                                    <t t-esc="statement['opening_balance']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/>
+                                                </t>
+                                            </td>
+                                            <td class="text-right">
+                                                <t t-if="statement['opening_balance'] &lt; 0">
+                                                    <t t-esc="-statement['opening_balance']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/>
+                                                </t>
+                                            </td>
+                                            <td class="text-right">
+                                                <strong><t t-esc="statement['opening_balance']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/></strong>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                    <!-- Hareket Satırları -->
+                                    <t t-foreach="statement['lines']" t-as="line">
+                                        <tr>
+                                            <td><t t-esc="line['date']" t-options='{"widget": "date"}'/></td>
+                                            <td><t t-esc="line['journal_name']"/></td>
+                                            <td><t t-esc="line['name']"/></td>
+                                            <td class="text-right">
+                                                <t t-if="line['debit']">
+                                                    <t t-esc="line['debit']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/>
+                                                </t>
+                                            </td>
+                                            <td class="text-right">
+                                                <t t-if="line['credit']">
+                                                    <t t-esc="line['credit']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/>
+                                                </t>
+                                            </td>
+                                            <td class="text-right">
+                                                <t t-esc="line['running_balance']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="3" class="text-right"><strong><t t-out="labels['period_total']"/></strong></td>
+                                        <td class="text-right"><strong><t t-esc="statement['total_debit']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/></strong></td>
+                                        <td class="text-right"><strong><t t-esc="statement['total_credit']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/></strong></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3" class="text-right"><strong><t t-out="labels['closing_balance']"/></strong></td>
+                                        <td colspan="3" class="text-right">
+                                            <strong><t t-esc="statement['closing_balance']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/></strong>
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+
+                            <!-- Sevk Bekleyen Rezervasyonlar -->
+                            <div class="row mt-4">
+                                <div class="col-12">
+                                    <p style="font-weight: bold; font-size: 12px; margin-bottom: 4px; border-bottom: 1px solid #333; padding-bottom: 2px;">
+                                        <t t-out="labels['pending_reservations']"/>
+                                        <span style="font-weight: normal; font-size: 10px; color: #555;" t-out="' (%s)' % labels['reservation_hint']"/>
+                                    </p>
+
+                                    <t t-if="not statement.get('open_orders')">
+                                        <p style="color: #777; font-size: 11px;"><em><t t-out="labels['no_reservations']"/></em></p>
+                                    </t>
+
+                                    <t t-if="statement.get('open_orders')">
+                                        <table class="stmt-table">
+                                            <thead>
+                                                <tr>
+                                                    <th style="width: 12%;"><t t-out="labels['product_code']"/></th>
+                                                    <th style="width: 40%;"><t t-out="labels['product_name']"/></th>
+                                                    <th style="width: 8%;"><t t-out="labels['unit']"/></th>
+                                                    <th class="text-right" style="width: 13%;"><t t-out="labels['reserved_qty']"/></th>
+                                                    <th class="text-right" style="width: 13%;"><t t-out="labels['unit_price']"/></th>
+                                                    <th class="text-right" style="width: 14%;"><t t-out="labels['reserved_amount']"/></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <t t-foreach="statement['open_orders']" t-as="item">
+                                                    <tr>
+                                                        <td><t t-esc="item['product_code']"/></td>
+                                                        <td><t t-esc="item['product_name']"/></td>
+                                                        <td><t t-esc="item['uom']"/></td>
+                                                        <td class="text-right">
+                                                            <t t-esc="item['qty_reserved']" t-options='{"widget": "float", "precision": 2}'/>
+                                                        </td>
+                                                        <td class="text-right">
+                                                            <t t-esc="item['unit_price']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/>
+                                                        </td>
+                                                        <td class="text-right">
+                                                            <t t-esc="item['reserved_amount']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr>
+                                                    <td colspan="5" class="text-right"><strong><t t-out="labels['total_reserved_amount']"/></strong></td>
+                                                    <td class="text-right">
+                                                        <strong><t t-esc="sum(i['reserved_amount'] for i in statement['open_orders'])" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/></strong>
+                                                    </td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </t>
+
+                                    <!-- Toplam Borç Özeti -->
+                                    <table style="width: 50%; margin-left: auto; margin-top: 12px; border-collapse: collapse; font-size: 11px;">
+                                        <tr>
+                                            <td style="padding: 4px 8px; border: 1px solid #ccc;"><strong><t t-out="labels['closing_balance_invoices']"/></strong></td>
+                                            <td style="padding: 4px 8px; border: 1px solid #ccc; text-align: right;">
+                                                <strong><t t-esc="statement['closing_balance']" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/></strong>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 4px 8px; border: 1px solid #ccc;"><t t-out="labels['reserved_shipment_amount']"/></td>
+                                            <td style="padding: 4px 8px; border: 1px solid #ccc; text-align: right;">
+                                                <t t-esc="sum(i['reserved_amount'] for i in statement['open_orders'])" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 5px 8px; border: 2px solid #333; font-weight: bold;"><strong><t t-out="labels['total_exposure']"/></strong></td>
+                                            <td style="padding: 5px 8px; border: 2px solid #333; text-align: right; font-weight: bold;">
+                                                <strong><t t-esc="statement['closing_balance'] + sum(i['reserved_amount'] for i in statement['open_orders'])" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/></strong>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </t>
+                        <!-- END: AÇIK SİPARİŞ + FATURALAR ŞABLONU -->
+
+                        <!-- Footer -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <p style="font-size: 10px; color: #888; border-top: 1px solid #ddd; padding-top: 4px;">
+                                    <t t-out="labels['footer_generated'] % (company.name, context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y'))"/>
+                                    <t t-out="labels['footer_contact']"/>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <t t-if="not partner_data_last">
+                        <p style="page-break-after: always;"></p>
+                    </t>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

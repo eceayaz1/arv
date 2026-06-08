@@ -1,0 +1,1611 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ürün Detay - Oven & Grill Gel</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    /* ==== SENİN MEVCUT STYLE BLOĞUN BURADA KALSIN ==== */
+    :root {
+      --navy: #1f3d6b;
+      --navy-2: #17345c;
+      --sky: #8fc4d0;
+      --sky-2: #79b7c6;
+      --ink: #0f172a;
+      --muted: #6b7280;
+      --soft: #f3f6f9;
+      --border: #e5e7eb;
+      --btn: #193e6b;
+    }
+
+    body {
+      color: var(--ink);
+      background: #fff;
+    }
+
+    /* Top utility bar */
+    .topbar {
+      font-size: .85rem;
+      color: #0b1b33;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-links {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 900;
+      letter-spacing: .5px;
+      font-size: 1.55rem;
+    }
+
+    .topbar-main .search-wrap {
+      flex: 1 1 0;
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .search-wrap .form-control {
+      height: 42px;
+      border-radius: 8px;
+      padding-left: 44px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .search-wrap .bi-search {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748b;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .icon-btn:hover {
+      background: #f8fafc;
+    }
+
+    /* Main nav strip */
+    .navstrip {
+      background: #000;
+      color: #fff;
+      border-bottom: 1px solid rgba(255, 255, 255, .12);
+    }
+
+    .navstrip .nav-link {
+      color: #fff;
+      font-weight: 600;
+      font-size: .92rem;
+      padding: .85rem .95rem;
+      border-radius: 10px;
+    }
+
+    .navstrip .nav-link:hover {
+      background: rgba(255, 255, 255, .08);
+    }
+
+    /* Mega dropdown (desktop) */
+    .mega {
+      min-width: 820px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 22px 60px rgba(2, 8, 23, .18);
+    }
+
+    .mega .mega-col {
+      padding: 18px 18px 16px;
+    }
+
+    .mega h6 {
+      font-weight: 800;
+      font-size: .95rem;
+      margin: 0 0 .65rem;
+    }
+
+    .mega a {
+      display: flex;
+      gap: 10px;
+      padding: 10px 10px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: .92rem;
+    }
+
+    .mega a:hover {
+      background: #f4f7fb;
+    }
+
+    .mega small {
+      display: block;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* USP row */
+    .usp {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      font-size: .88rem;
+      color: #0b1b33;
+    }
+
+    .usp .usp-item {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: .65rem 0;
+    }
+
+    .usp .bi {
+      color: var(--navy);
+      font-size: 1.05rem;
+    }
+
+    /* Announcement */
+    .announce {
+      background: #dbeaf1;
+      color: #24507c;
+      border: 1px solid #b8d6e5;
+      border-radius: 4px;
+      padding: .55rem .9rem;
+      font-size: .9rem;
+    }
+
+    .announce a {
+      color: #1c4b76;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .announce a:hover {
+      text-decoration: underline;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(0deg, var(--sky), var(--sky));
+      padding: 56px 0 38px;
+    }
+
+    .hero h1 {
+      color: #fff;
+      font-weight: 900;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, .92);
+      max-width: 520px;
+    }
+
+    .hero-sticker {
+      display: inline-block;
+      background: #133a6a;
+      color: #fff;
+      padding: 16px 18px;
+      border-radius: 6px;
+      transform: rotate(-8deg);
+      box-shadow: 0 18px 50px rgba(2, 8, 23, .22);
+      font-weight: 900;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      font-size: 1.4rem;
+      line-height: 1.05;
+    }
+
+    .hero-sticker span {
+      display: block;
+      color: #6ee7ff;
+      margin-top: 6px;
+    }
+
+    /* Cards section */
+    .section-pad {
+      padding: 34px 0;
+    }
+
+    .feature-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(2, 8, 23, .06);
+      height: 100%;
+    }
+
+    .feature-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .feature-body {
+      padding: 18px 18px 16px;
+    }
+
+    .feature-title {
+      font-weight: 900;
+      font-size: 1.1rem;
+      margin: 0 0 8px;
+    }
+
+    .feature-text {
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .btn-adv {
+      background: var(--btn);
+      color: #fff;
+      border: none;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: .65rem .95rem;
+    }
+
+    .btn-adv:hover {
+      background: var(--navy-2);
+      color: #fff;
+    }
+
+    /* Brand logos */
+    .brand-row {
+      padding: 18px 0 8px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+    }
+
+
+    /* Info cards row */
+    .info-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(2, 8, 23, .06);
+      height: 100%;
+    }
+
+    .info-img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .info-body {
+      padding: 18px;
+    }
+
+    .info-title {
+      font-weight: 900;
+      font-size: 1.05rem;
+      margin: 0 0 10px;
+    }
+
+    .quote-box {
+      background: #f7fafc;
+      border: 1px solid #e6edf5;
+      border-radius: 14px;
+      padding: 14px;
+      height: 100%;
+    }
+
+    .stars {
+      font-size: 1.1rem;
+    }
+
+    .quote-text {
+      color: #334155;
+      font-weight: 650;
+      font-size: .92rem;
+    }
+
+    .quote-sub {
+      color: #64748b;
+      font-size: .85rem;
+    }
+
+    /* Products */
+    .products h2 {
+      font-weight: 900;
+      font-size: 1.15rem;
+      margin: 0 0 14px;
+    }
+
+    .product {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+      height: 100%;
+    }
+
+    .product .thumb {
+      width: 100%;
+      height: 120px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 10px;
+    }
+
+    .badge-pill {
+      font-size: .72rem;
+      font-weight: 800;
+      border-radius: 8px;
+      padding: .35rem .55rem;
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      border: 1px solid rgba(15, 23, 42, .08);
+      background: #f3f7ff;
+      color: #1e3a8a;
+    }
+
+    .badge-sale {
+      background: #ffecec;
+      color: #991b1b;
+      border-color: rgba(153, 27, 27, .15);
+    }
+
+    .qty {
+      display: inline-block;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: .25rem .55rem;
+      color: #475569;
+      font-size: .82rem;
+      margin-top: 8px;
+    }
+
+    .product .name {
+      margin-top: 10px;
+      font-weight: 900;
+      font-size: .9rem;
+      line-height: 1.25;
+    }
+   
+    .product .sub {
+      color: #64748b;
+      font-size: .82rem;
+      margin-top: 4px;
+    }
+
+    /* Footer */
+    .footer-top {
+      background: #000;
+      color: #fff;
+      padding: 26px 0;
+    }
+
+    .footer-bottom {
+      background: #fff;
+      color: #08304a;
+      padding: 22px 0 18px;
+    }
+
+    .footer a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    .footer h6 {
+      font-weight: 900;
+      font-size: .95rem;
+      margin-bottom: 10px;
+    }
+
+    .footer ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer li {
+      padding: .25rem 0;
+      opacity: .95;
+    }
+
+    /* Offcanvas */
+    .offcanvas-adv .offcanvas-header {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .offcanvas-adv .accordion-button {
+      font-weight: 800;
+    }
+
+    .offcanvas-adv .accordion-body a {
+      display: block;
+      padding: .5rem 0;
+      font-weight: 650;
+      color: #0f172a;
+      text-decoration: none;
+    }
+
+    .offcanvas-adv .accordion-body a:hover {
+      text-decoration: underline;
+    }
+
+    /* Small tweaks */
+    @media (max-width: 991.98px) {
+      .mega {
+        min-width: unset;
+      }
+
+      .navstrip .nav-link {
+        padding: .7rem .75rem;
+      }
+    }
+
+    /* ===== Promo row (üstteki 3 kart) ===== */
+    .promo-wrap {
+      margin-top: 28px;
+      margin-bottom: 22px
+    }
+
+    .promo-card {
+      border: 1px solid rgba(15, 23, 42, .08);
+      border-radius: 18px;
+      background: #fff;
+      overflow: hidden;
+      height: 100%;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    .promo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(2, 8, 23, .12);
+      border-color: rgba(15, 23, 42, .16);
+    }
+
+    .promo-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+      gap: 0;
+      height: 100%;
+    }
+
+    .promo-img {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: #fff;
+    }
+
+    .promo-img img {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+    }
+
+    .promo-mid {
+      border-left: 1px solid rgba(15, 23, 42, .06);
+      padding: 18px 18px 14px;
+    }
+
+    .promo-title {
+      font-weight: 900;
+      font-size: 22px;
+      line-height: 1.15;
+      margin: 0 0 10px;
+      color: #1f2937;
+    }
+
+    .promo-price {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .promo-price .price {
+      color: #7bb321;
+      /* yeşil */
+      font-weight: 900;
+      font-size: 26px;
+    }
+
+    .promo-price .vat {
+      color: #94a3b8;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .promo-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .promo-cta a {
+      color: #1190ff;
+      text-decoration: none;
+      font-weight: 900;
+      letter-spacing: .5px;
+    }
+
+    .promo-cta a:hover {
+      text-decoration: underline
+    }
+
+    /* Mobilde yatay kaydırma */
+    .promo-scroll {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(320px, 1fr);
+      gap: 18px;
+      overflow: auto;
+      padding-bottom: 6px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .promo-scroll>* {
+      scroll-snap-align: start
+    }
+
+    .promo-scroll::-webkit-scrollbar {
+      height: 8px
+    }
+
+    .promo-scroll::-webkit-scrollbar-thumb {
+      background: #e5e7eb;
+      border-radius: 10px
+    }
+
+    /* ===== Categories ===== */
+    .cat-head {
+      margin-top: 18px;
+      margin-bottom: 14px
+    }
+
+    .cat-head .kicker {
+      font-weight: 900;
+      font-size: 1.15rem;
+      line-height: 1;
+      margin: 0;
+    }
+
+    .cat-head .title {
+      font-weight: 900;
+      font-size: 1.15rem;
+      margin: 6px 0 0;
+      color: #0f172a;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 18px;
+    }
+
+    .cat-card {
+      border: 1px solid rgba(15, 23, 42, .10);
+      border-radius: 18px;
+      background: #fff;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .cat-card .thumb {
+      height: 165px;
+      width: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cat-card .label {
+      padding: 14px 10px 16px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 16px;
+    }
+
+    @media (max-width: 1199.98px) {
+      .cat-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      .promo-wrap {
+        margin-top: 18px
+      }
+
+      .cat-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cat-head .kicker {
+        font-size: 28px
+      }
+
+      .cat-head .title {
+        font-size: 26px
+      }
+    }
+
+    /* ==== EK CSS (HUCHem benzeri ürün detay) ==== */
+    .pd-page {
+      padding: 18px 0 34px;
+    }
+
+    .pd-bc {
+      font-size: .9rem;
+      color: #6b7280;
+    }
+
+    .pd-bc a {
+      color: #6b7280;
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .pd-bc a:hover {
+      text-decoration: underline;
+    }
+
+    .pd-shell {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 22px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 991.98px) {
+      .pd-shell {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pd-card {
+      border: 1px solid rgba(15, 23, 42, .10);
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 10px 28px rgba(2, 8, 23, .06);
+      overflow: hidden;
+    }
+
+    /* left gallery */
+    .pd-gallery {
+      padding: 16px;
+    }
+
+    .pd-mainimg {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: contain;
+      border: 1px solid rgba(15, 23, 42, .10);
+      border-radius: 14px;
+      background: #fff;
+      padding: 12px;
+    }
+
+    .pd-thumbs {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      overflow: auto;
+      padding-bottom: 6px;
+    }
+
+    .pd-thumb {
+      width: 72px;
+      height: 72px;
+      border: 1px solid rgba(15, 23, 42, .10);
+      border-radius: 12px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      flex: 0 0 auto;
+      cursor: pointer;
+      transition: .15s ease;
+    }
+
+    .pd-thumb:hover {
+      transform: translateY(-2px);
+    }
+
+    .pd-thumb.active {
+      outline: 2px solid rgba(25, 62, 107, .35);
+    }
+
+    .pd-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* right summary */
+    .pd-summary {
+      padding: 16px;
+    }
+
+    .pd-title {
+      font-weight: 900;
+      font-size: clamp(1.35rem, 2.2vw, 2rem);
+      line-height: 1.15;
+      margin: 0 0 8px;
+      color: #0f172a;
+    }
+
+    .pd-sub {
+      color: #64748b;
+      font-weight: 800;
+      margin-bottom: 12px;
+      font-size: .95rem;
+    }
+
+    .pd-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pd-badge {
+      font-size: .78rem;
+      font-weight: 900;
+      border-radius: 999px;
+      padding: .35rem .65rem;
+      border: 1px solid rgba(15, 23, 42, .08);
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .pd-badge.green {
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: rgba(6, 95, 70, .18);
+    }
+
+    .pd-badge.red {
+      background: #ffecec;
+      color: #991b1b;
+      border-color: rgba(153, 27, 27, .15);
+    }
+
+    .pd-short {
+      color: #334155;
+      font-weight: 650;
+      font-size: .98rem;
+      line-height: 1.55;
+      margin: 10px 0 12px;
+    }
+
+    .buybox {
+      border: 1px solid rgba(15, 23, 42, .10);
+      border-radius: 16px;
+      background: #fff;
+      padding: 14px;
+    }
+
+    .buybox.sticky {
+      position: sticky;
+      top: 14px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      font-weight: 1000;
+      font-size: 1.9rem;
+      color: #0f172a;
+      letter-spacing: -.5px;
+    }
+
+    .vat {
+      color: #64748b;
+      font-weight: 800;
+      font-size: .9rem;
+    }
+
+    .stockline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #065f46;
+      font-weight: 900;
+      margin-bottom: 10px;
+      font-size: .95rem;
+    }
+
+    .stockdot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: inline-block;
+    }
+
+    .qtyrow {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin: 12px 0 10px;
+    }
+
+    .qty {
+      display: flex;
+      align-items: center;
+      border: 1px solid rgba(15, 23, 42, .12);
+      border-radius: 12px;
+      overflow: hidden;
+      height: 44px;
+      background: #fff;
+    }
+
+    .qty button {
+      width: 44px;
+      height: 44px;
+      border: 0;
+      background: #f8fafc;
+      font-weight: 1000;
+      color: #0f172a;
+    }
+
+    .qty input {
+      width: 56px;
+      border: 0;
+      text-align: center;
+      font-weight: 900;
+      outline: none;
+    }
+
+    .btn-buy {
+      width: 100%;
+      height: 46px;
+      border-radius: 12px;
+      font-weight: 1000;
+      background: #111827;
+      color: #fff;
+      border: 0;
+    }
+
+    .btn-buy:hover {
+      background: #0b1220;
+    }
+
+    .btn-wish {
+      width: 100%;
+      height: 46px;
+      border-radius: 12px;
+      font-weight: 1000;
+      background: #fff;
+      color: #111827;
+      border: 1px solid rgba(17, 24, 39, .18);
+    }
+
+    .btn-wish:hover {
+      background: #f8fafc;
+    }
+
+    .meta-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 575.98px) {
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .meta {
+      border: 1px solid rgba(15, 23, 42, .08);
+      border-radius: 14px;
+      background: #f8fafc;
+      padding: 12px;
+    }
+
+    .meta .k {
+      color: #64748b;
+      font-weight: 1000;
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+    }
+
+    .meta .v {
+      margin-top: 4px;
+      font-weight: 950;
+      color: #0f172a;
+    }
+
+    /* tabs */
+    .pd-tabs {
+      margin-top: 18px;
+    }
+
+    .nav-pills.pd-nav .nav-link {
+      border-radius: 999px;
+      font-weight: 950;
+      color: #0f172a;
+      background: #f3f4f6;
+      margin-right: 8px;
+      padding: .5rem .9rem;
+    }
+
+    .nav-pills.pd-nav .nav-link.active {
+      background: #111827;
+      color: #fff;
+    }
+
+    .tabcard {
+      margin-top: 12px;
+      border: 1px solid rgba(15, 23, 42, .10);
+      border-radius: 16px;
+      background: #fff;
+      padding: 14px;
+    }
+
+    .specs {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .97rem;
+    }
+
+    .specs td {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(15, 23, 42, .08);
+      vertical-align: top;
+    }
+
+    .specs td:first-child {
+      width: 38%;
+      color: #64748b;
+      font-weight: 950;
+      padding-right: 10px;
+    }
+
+    /* related */
+    .pd-related {
+      margin-top: 18px;
+    }
+
+    .rel-title {
+      font-weight: 1000;
+      font-size: 1.1rem;
+      margin: 0 0 12px;
+    }
+
+    .rel-card {
+      border: 1px solid rgba(15, 23, 42, .10);
+      border-radius: 14px;
+      background: #fff;
+      padding: 12px;
+      height: 100%;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    .rel-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(15, 23, 42, .22);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, .12);
+    }
+
+    .rel-thumb {
+      width: 100%;
+      height: 140px;
+      object-fit: contain;
+      border: 1px solid rgba(15, 23, 42, .08);
+      border-radius: 12px;
+      background: #fff;
+      padding: 10px;
+    }
+
+    .rel-name {
+      margin-top: 10px;
+      font-weight: 950;
+      font-size: .95rem;
+      line-height: 1.25;
+    }
+
+    .rel-price {
+      margin-top: 6px;
+      font-weight: 1000;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER START (senin header burada birebir kalsın) -->
+  <div class="topbar">
+    <div class="container py-2">
+      <div class="d-none d-lg-flex topbar-links">
+        <a class="text-decoration-none text-dark fw-semibold" href="#">Klantenservice</a>
+        <a class="text-decoration-none text-dark fw-semibold" href="#">Over Advion</a>
+      </div>
+
+      <div class="d-flex align-items-center gap-2 mt-2 mt-lg-1 topbar-main">
+        <button class="d-lg-none icon-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu"
+          aria-controls="mobileMenu">
+          <i class="bi bi-list fs-4"></i>
+        </button>
+
+         <div class="brandlogo" style="width: 10%;"><a href="/index.html"><img src="/slogo.png.webp" alt="" style="width: 100%;"></a></div>
+
+        <div class="position-relative search-wrap d-none d-md-block">
+          <i class="bi bi-search"></i>
+          <input class="form-control" type="search" placeholder="Waar ben je naar op zoek?">
+        </div>
+
+        <div class="d-flex align-items-center gap-2 ms-auto">
+          <button class="icon-btn" type="button" aria-label="Account"><i class="bi bi-person fs-5"></i></button>
+          <button class="icon-btn" type="button" aria-label="Favoriler"><i class="bi bi-heart fs-5"></i></button>
+          <button class="icon-btn" type="button" aria-label="Sepet"><i class="bi bi-bag fs-5"></i></button>
+        </div>
+      </div>
+
+      <div class="d-md-none mt-2 position-relative search-wrap">
+        <i class="bi bi-search"></i>
+        <input class="form-control" type="search" placeholder="Waar ben je naar op zoek?">
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV STRIP -->
+  <div class="navstrip d-none d-lg-block">
+    <div class="container">
+      <ul class="nav align-items-center">
+        <!-- dropdowns -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Home Care
+          </a>
+          <div class="dropdown-menu p-0 mega">
+            <div class="row g-0">
+              <div class="col-4 mega-col" style="background:#fff;">
+                <h6>Populair</h6>
+                <a href="#"><i class="bi bi-sparkles"></i>
+                  <div>Nieuw binnen <small>Nieuwe producten & deals</small></div>
+                </a>
+                <a href="#"><i class="bi bi-tag"></i>
+                  <div>Acties <small>Sale & bundels</small></div>
+                </a>
+                <a href="#"><i class="bi bi-truck"></i>
+                  <div>Grootverpakking <small>Volume voordeel</small></div>
+                </a>
+              </div>
+              <div class="col-4 mega-col" style="background:#f8fafc;">
+                <h6>Categorieën</h6>
+                <a href="/product.html"><i class="bi bi-droplet"></i>
+                  <div>Reinigers <small>Keuken, badkamer, vloer</small></div>
+                </a>
+                <a href="#"><i class="bi bi-stars"></i>
+                  <div>Was & textiel <small>Pods, wasmiddel, verzachter</small></div>
+                </a>
+                <a href="#"><i class="bi bi-recycle"></i>
+                  <div>Afwas <small>Hand & vaatwasser</small></div>
+                </a>
+              </div>
+              <div class="col-4 mega-col" style="background:#fff;">
+                <h6>Merken</h6>
+                <a href="#"><i class="bi bi-award"></i>
+                  <div>A-merken <small>Top leveranciers</small></div>
+                </a>
+                <a href="#"><i class="bi bi-patch-check"></i>
+                  <div>Professioneel <small>Horeca & facility</small></div>
+                </a>
+                <a href="#"><i class="bi bi-box-seam"></i>
+                  <div>Voorraad <small>Snel leverbaar</small></div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Personal Care
+          </a>
+          <div class="dropdown-menu p-0 mega">
+            <div class="row g-0">
+              <div class="col-4 mega-col">
+                <h6>Populair</h6>
+                <a href="#"><i class="bi bi-heart-pulse"></i>
+                  <div>Hygiëne <small>Desinfectie & zeep</small></div>
+                </a>
+                <a href="#"><i class="bi bi-bag-heart"></i>
+                  <div>Verzorging <small>Body & hair</small></div>
+                </a>
+              </div>
+              <div class="col-4 mega-col" style="background:#f8fafc;">
+                <h6>Categorieën</h6>
+                <a href="#"><i class="bi bi-bandaid"></i>
+                  <div>EHBO <small>Basis benodigdheden</small></div>
+                </a>
+                <a href="#"><i class="bi bi-emoji-smile"></i>
+                  <div>Cosmetica <small>Dagelijks gebruik</small></div>
+                </a>
+              </div>
+              <div class="col-4 mega-col">
+                <h6>Merken</h6>
+                <a href="#"><i class="bi bi-award"></i>
+                  <div>NIVEA <small>Verzorgingslijn</small></div>
+                </a>
+                <a href="#"><i class="bi bi-award"></i>
+                  <div>Dettol <small>Hygiëne oplossingen</small></div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Food
+          </a>
+          <div class="dropdown-menu p-0 mega">
+            <div class="row g-0">
+              <div class="col-4 mega-col">
+                <h6>Categorieën</h6>
+                <a href="#"><i class="bi bi-cup-straw"></i>
+                  <div>Dranken <small>Koffie, thee, fris</small></div>
+                </a>
+                <a href="#"><i class="bi bi-basket2"></i>
+                  <div>Snacks <small>Voor retail & horeca</small></div>
+                </a>
+              </div>
+              <div class="col-4 mega-col" style="background:#f8fafc;">
+                <h6>Zakelijk</h6>
+                <a href="#"><i class="bi bi-building"></i>
+                  <div>Groothandel <small>Bulk & pallets</small></div>
+                </a>
+                <a href="#"><i class="bi bi-people"></i>
+                  <div>Leveranciers <small>Distributie</small></div>
+                </a>
+              </div>
+              <div class="col-4 mega-col">
+                <h6>Overig</h6>
+                <a href="#"><i class="bi bi-info-circle"></i>
+                  <div>Info <small>Allergenen & labels</small></div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Overig
+          </a>
+          <div class="dropdown-menu p-0 mega">
+            <div class="row g-0">
+              <div class="col-6 mega-col">
+                <h6>Overig</h6>
+                <a href="#"><i class="bi bi-box"></i>
+                  <div>Non-food <small>Divers assortiment</small></div>
+                </a>
+                <a href="#"><i class="bi bi-tools"></i>
+                  <div>Toebehoren <small>Accessoires</small></div>
+                </a>
+              </div>
+              <div class="col-6 mega-col" style="background:#f8fafc;">
+                <h6>Support</h6>
+                <a href="#"><i class="bi bi-headset"></i>
+                  <div>Klantenservice <small>Veelgestelde vragen</small></div>
+                </a>
+                <a href="#"><i class="bi bi-file-text"></i>
+                  <div>Voorwaarden <small>Levering & retour</small></div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item ms-1">
+          <a class="nav-link" href="#">Sale</a>
+        </li>
+
+        <li class="nav-item ms-1">
+          <a class="nav-link" href="#">Over ADVION</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <!-- HEADER END -->
+
+  <main class="pd-page">
+    <div class="container">
+
+      <!-- breadcrumb -->
+      <div class="pd-bc">
+        <a href="#">Home</a> <span class="mx-1">/</span>
+        <a href="#">Schoonmaakmiddelen</a> <span class="mx-1">/</span>
+        <span class="text-dark fw-bold">Oven en grill gel superreiniger can 5L</span>
+      </div>
+
+      <div class="pd-shell">
+        <!-- LEFT: gallery -->
+        <section class="pd-card">
+          <div class="pd-gallery">
+            <img id="pdMain" class="pd-mainimg" src="/q.webp" alt="Oven en grill gel 5L">
+
+            <div class="pd-thumbs">
+              <div class="pd-thumb active" data-src="/q.webp">
+                <img src="/q.webp" alt="">
+              </div>
+              <div class="pd-thumb" data-src="/w.webp">
+                <img src="/w.webp" alt="">
+              </div>
+              <div class="pd-thumb" data-src="/e.webp">
+                <img src="/e.webp" alt="">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT: summary + sticky buybox -->
+        <aside class="pd-card">
+          <div class="pd-summary">
+            <h1 class="pd-title">Oven en grill gel superreiniger can 5L</h1>
+            <div class="pd-sub">Artikelnummer: <span class="text-dark">HUC-OVENGEL-5L</span></div>
+
+            <div class="pd-badges">
+              <span class="pd-badge green"><i class="bi bi-check2-circle me-1"></i> Op voorraad</span>
+              <span class="pd-badge">5 liter</span>
+              <span class="pd-badge">Professioneel</span>
+              <span class="pd-badge red"><i class="bi bi-fire me-1"></i> Krachtig</span>
+            </div>
+
+            <div class="pd-short">
+              Super krachtige gelreiniger voor ovens, grills en hardnekkig aangebakken vet.
+              Hecht goed aan verticale oppervlakken en werkt snel.
+            </div>
+
+            <div class="buybox sticky">
+              <div class="price-row">
+                <div>
+                  <div class="price">€14,95</div>
+                  <div class="vat">Excl. btw</div>
+                </div>
+                <div class="text-end">
+                  <div class="small text-muted fw-bold">per stuk</div>
+                </div>
+              </div>
+
+              <div class="stockline">
+                <span class="stockdot"></span> Direct leverbaar
+              </div>
+
+              <div class="qtyrow">
+                <div class="qty" aria-label="Quantity">
+                  <button type="button" id="qtyMinus">−</button>
+                  <input id="qtyInput" type="text" value="1" inputmode="numeric" />
+                  <button type="button" id="qtyPlus">+</button>
+                </div>
+                <div class="flex-grow-1 d-flex gap-2">
+                  <button class="btn-buy" type="button">
+                    <i class="bi bi-bag-check me-2"></i> In winkelwagen
+                  </button>
+                </div>
+              </div>
+
+              <button class="btn-wish" type="button">
+                <i class="bi bi-heart me-2"></i> Op verlanglijst
+              </button>
+              <div class="meta mt-5">
+              
+                <div class="v">Koop 3 voor €9,75 per stuk en bespaar 2% <br>
+Koop 18 voor €9,50 per stuk en bespaar 5%<br>
+Koop 108 voor €7,05 per stuk en bespaar 29%<br>
+Koop 216 voor €6,15 per stuk en bespaar 38%</div>
+              </div>
+              <div class="meta-grid">
+
+                <div class="meta">
+                  <div class="k">Verpakking</div>
+                  <div class="v">Can 5L</div>
+                </div>
+                <div class="meta">
+                  <div class="k">Toepassing</div>
+                  <div class="v">Oven / Grill</div>
+                </div>
+                <div class="meta">
+                  <div class="k">Levertijd</div>
+                  <div class="v">1-2 werkdagen</div>
+                </div>
+                <div class="meta">
+                  <div class="k">EAN</div>
+                  <div class="v">—</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- tabs -->
+            <div class="pd-tabs">
+              <ul class="nav nav-pills pd-nav" id="pdTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-desc" type="button">
+                    Beschrijving
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-spec" type="button">
+                    Specificaties
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-ship" type="button">
+                    Verzending
+                  </button>
+                </li>
+              </ul>
+
+              <div class="tab-content tabcard mt-2">
+                <div class="tab-pane fade show active" id="tab-desc">
+                  <p class="mb-2 fw-bold">Omschrijving</p>
+                  <p class="mb-0">
+                    Oven- en grill gel superreiniger is ontwikkeld voor het verwijderen van ingebrand vet en
+                    aangekoekte resten. De gelstructuur zorgt voor een langere inwerktijd en betere hechting.
+                  </p>
+                </div>
+
+                <div class="tab-pane fade" id="tab-spec">
+                  <table class="specs">
+                    <tr>
+                      <td>Inhoud</td>
+                      <td>5 liter</td>
+                    </tr>
+                    <tr>
+                      <td>Vorm</td>
+                      <td>Gel</td>
+                    </tr>
+                    <tr>
+                      <td>Toepassing</td>
+                      <td>Ovens, grills, roosters, bakplaten</td>
+                    </tr>
+                    <tr>
+                      <td>Gebruik</td>
+                      <td>Aanbrengen, laten inwerken, afspoelen</td>
+                    </tr>
+                  </table>
+                </div>
+
+                <div class="tab-pane fade" id="tab-ship">
+                  <p class="mb-2 fw-bold">Levering</p>
+                  <p class="mb-0">
+                    Bestel op werkdagen vóór 15:00 en we verzenden meestal dezelfde dag.
+                    Levertijd is gemiddeld 1-2 werkdagen.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </aside>
+      </div>
+
+      <!-- related products -->
+      <section class="pd-related">
+        <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap">
+          <h3 class="rel-title">Gerelateerde producten</h3>
+          <a href="#" class="fw-bold text-decoration-none" style="color:#111827;">Bekijk meer <i
+              class="bi bi-arrow-right"></i></a>
+        </div>
+
+        <div class="row g-3 mt-1">
+          <div class="col-6 col-lg-3">
+            <div class="rel-card">
+             <a href="/product-detail.html"><img class="rel-thumb" src="/ee.jpg" alt=""></a> 
+              <div class="rel-name">Ontvetter 5L – Concentraat</div>
+              <div class="rel-price">€9,95 <span class="text-muted small fw-bold">excl. btw</span></div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="rel-card">
+              <img class="rel-thumb" src="/0.jpg" alt="">
+              <div class="rel-name">Vaatwasmiddel vloeibaar 10L</div>
+              <div class="rel-price">€19,50 <span class="text-muted small fw-bold">excl. btw</span></div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="rel-card">
+              <img class="rel-thumb" src="/zz.jpg" alt="">
+              <div class="rel-name">RVS reiniger spray</div>
+              <div class="rel-price">€6,90 <span class="text-muted small fw-bold">excl. btw</span></div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="rel-card">
+              <img class="rel-thumb" src="/product.jpg" alt="">
+              <div class="rel-name">Allesreiniger 5L</div>
+              <div class="rel-price">€7,95 <span class="text-muted small fw-bold">excl. btw</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER START (senin footer burada birebir kalsın) -->
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-3">
+            <div class="brand mb-2">ARV</div>
+            <div class="opacity-90">Slego 1<br>1046 BM Amsterdam</div>
+
+            <div class="mt-3 d-grid gap-2" style="max-width:260px;">
+              <div class="d-flex gap-2 align-items-center"><i class="bi bi-envelope"></i><a href="#">info@advion.nl</a>
+              </div>
+              <div class="d-flex gap-2 align-items-center"><i class="bi bi-telephone"></i><a href="#">+31 88 110
+                  4646</a></div>
+              <div class="d-flex gap-2 align-items-center"><i class="bi bi-clock"></i><span>Bereikbaar op werkdagen
+                  08:30 - 17:00</span></div>
+            </div>
+          </div>
+
+          <div class="col-lg-3">
+            <h6>Klantenservice</h6>
+            <ul>
+              <li><a href="#">Veelgestelde vragen</a></li>
+              <li><a href="#">Leveringsvoorwaarden</a></li>
+              <li><a href="#">Klachten</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3">
+            <h6>Assortiment</h6>
+            <ul>
+              <li><a href="#">Home Care</a></li>
+              <li><a href="#">Personal Care</a></li>
+              <li><a href="#">Food</a></li>
+              <li><a href="#">Overig</a></li>
+              <li><a href="#">Sale</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3">
+            <h6>Over ADVION</h6>
+            <ul>
+              <li><a href="#">Over Advion</a></li>
+              <li><a href="#">Onze merken</a></li>
+              <li><a href="#">Werken bij Advion</a></li>
+              <li><a href="#">Samenwerking Tree-Nation</a></li>
+              <li><a href="#">Value added logistics</a></li>
+              <li><a href="#">Testimonials</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="row align-items-center gy-2">
+          <div class="col-lg-8">
+            <div class="small fw-semibold">
+              © 2025 Advion &nbsp;|&nbsp; Alle prijzen zijn excl. BTW &nbsp;|&nbsp; Privacyverklaring &nbsp;|&nbsp;
+              Algemene voorwaarden &nbsp;|&nbsp; Cookies
+            </div>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <img src="assets/payments.png" alt="Payments" style="height:22px; opacity:.9;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FOOTER END -->
+
+  <!-- OFFCANVAS MOBILE MENU (seninki kalsın) -->
+  <div class="offcanvas offcanvas-start offcanvas-adv" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+    <div class="offcanvas-header">
+      <div class="brand" id="mobileMenuLabel">ARV</div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Kapat"></button>
+    </div>
+    <div class="offcanvas-body">
+      <!-- senin offcanvas içeriğin -->
+      <div class="accordion" id="mobileNavAcc">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#m1">Home
+              Care</button>
+          </h2>
+          <div id="m1" class="accordion-collapse collapse show" data-bs-parent="#mobileNavAcc">
+            <div class="accordion-body">
+              <a href="#">Reinigers</a>
+              <a href="#">Was & textiel</a>
+              <a href="#">Afwas</a>
+              <a href="#">A-merken</a>
+            </div>
+          </div>
+        </div>
+        <!-- ... -->
+      </div>
+      <hr>
+      <a class="d-block fw-bold text-decoration-none mb-2" href="#">Sale</a>
+      <a class="d-block fw-bold text-decoration-none" href="#">Over ADVION</a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Thumbnail -> main image
+    const main = document.getElementById("pdMain");
+    document.querySelectorAll(".pd-thumb").forEach(t => {
+      t.addEventListener("click", () => {
+        document.querySelectorAll(".pd-thumb").forEach(x => x.classList.remove("active"));
+        t.classList.add("active");
+        main.src = t.dataset.src;
+      });
+    });
+
+    // Qty
+    const qtyInput = document.getElementById("qtyInput");
+    document.getElementById("qtyMinus").addEventListener("click", () => {
+      const v = Math.max(1, parseInt(qtyInput.value || "1", 10) - 1);
+      qtyInput.value = v;
+    });
+    document.getElementById("qtyPlus").addEventListener("click", () => {
+      const v = Math.max(1, parseInt(qtyInput.value || "1", 10) + 1);
+      qtyInput.value = v;
+    });
+    qtyInput.addEventListener("input", () => {
+      qtyInput.value = (qtyInput.value || "").replace(/[^\d]/g, "");
+      if (!qtyInput.value) qtyInput.value = "1";
+    });
+  </script>
+
+</body>
+
+</html>

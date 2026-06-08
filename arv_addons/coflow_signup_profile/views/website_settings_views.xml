@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_coflow_account_pricelists" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.coflow.account.pricelists</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <setting id="pricelists_setting" position="after">
+                <setting
+                    id="coflow_account_type_pricelists"
+                    string="Account Type Pricelists"
+                    help="Apply different pricelists for particulier and zakelijk website members."
+                >
+                    <div class="content-group">
+                        <div class="row mt16">
+                            <label class="o_light_label col-lg-3" for="coflow_particulier_pricelist_id"/>
+                            <field name="coflow_particulier_pricelist_id"/>
+                        </div>
+                        <div class="row mt16">
+                            <label class="o_light_label col-lg-3" for="coflow_zakelijk_pricelist_id"/>
+                            <field name="coflow_zakelijk_pricelist_id"/>
+                        </div>
+                    </div>
+                </setting>
+            </setting>
+        </field>
+    </record>
+
+</odoo>

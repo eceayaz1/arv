@@ -1,0 +1,1176 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ADVION - Over ADVION</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --navy:#1f3d6b;
+      --navy-2:#17345c;
+      --sky:#8fc4d0;
+      --sky-2:#79b7c6;
+      --ink:#0f172a;
+      --muted:#6b7280;
+      --soft:#f3f6f9;
+      --border:#e5e7eb;
+      --btn:#193e6b;
+    }
+    body{ color:var(--ink); background:#fff; }
+
+    /* Top utility bar */
+    .topbar{
+      font-size:.85rem;
+      color:#0b1b33;
+      background:#fff;
+      border-bottom:1px solid var(--border);
+    }
+    .topbar-links{
+      display:flex;
+      justify-content:flex-end;
+      align-items:center;
+      gap:1rem;
+    }
+    .brand{
+      font-weight:900;
+      letter-spacing:.5px;
+      font-size:1.55rem;
+    }
+    .topbar-main .search-wrap{
+      flex:1 1 0;
+      max-width:760px;
+      width:100%;
+      margin:0 auto;
+    }
+    .search-wrap .form-control{
+      height:42px;
+      border-radius:8px;
+      padding-left:44px;
+      border:1px solid var(--border);
+      background:#fff;
+    }
+    .search-wrap .bi-search{
+      position:absolute; left:14px; top:50%; transform:translateY(-50%);
+      color:#64748b;
+    }
+    .icon-btn{
+      width:42px; height:42px; border-radius:10px;
+      display:inline-flex; align-items:center; justify-content:center;
+      border:1px solid var(--border);
+      background:#fff;
+    }
+    .icon-btn:hover{ background:#f8fafc; }
+
+    /* Main nav strip */
+    .navstrip{
+      background: #000;
+      color:#fff;
+      border-bottom:1px solid rgba(255,255,255,.12);
+    }
+    .navstrip .nav-link{
+      color:#fff;
+      font-weight:600;
+      font-size:.92rem;
+      padding:.85rem .95rem;
+      border-radius:10px;
+    }
+    .navstrip .nav-link:hover{ background:rgba(255,255,255,.08); }
+
+    /* Mega dropdown (desktop) */
+    .mega{
+      min-width:820px;
+      border:1px solid var(--border);
+      border-radius:14px;
+      overflow:hidden;
+      box-shadow:0 22px 60px rgba(2, 8, 23, .18);
+    }
+    .mega .mega-col{
+      padding:18px 18px 16px;
+    }
+    .mega h6{
+      font-weight:800;
+      font-size:.95rem;
+      margin:0 0 .65rem;
+    }
+    .mega a{
+      display:flex; gap:10px;
+      padding:10px 10px;
+      border-radius:12px;
+      text-decoration:none;
+      color:var(--ink);
+      font-weight:600;
+      font-size:.92rem;
+    }
+    .mega a:hover{ background:#f4f7fb; }
+    .mega small{ display:block; font-weight:500; color:var(--muted); margin-top:2px; }
+
+    /* USP row */
+    .usp{
+      background:#fff;
+      border-bottom:1px solid var(--border);
+      font-size:.88rem;
+      color:#0b1b33;
+    }
+    .usp .usp-item{ display:flex; gap:10px; align-items:center; padding:.65rem 0; }
+    .usp .bi{ color:var(--navy); font-size:1.05rem; }
+
+    /* Announcement */
+    .announce{
+      background:#dbeaf1;
+      color:#24507c;
+      border:1px solid #b8d6e5;
+      border-radius:4px;
+      padding:.55rem .9rem;
+      font-size:.9rem;
+    }
+    .announce a{ color:#1c4b76; font-weight:700; text-decoration:none; }
+    .announce a:hover{ text-decoration:underline; }
+
+    /* Hero */
+    .hero{
+      background:linear-gradient(0deg, var(--sky), var(--sky));
+      padding:56px 0 38px;
+    }
+    .hero h1{
+      color:#fff;
+      font-weight:900;
+      font-size:clamp(2rem, 4vw, 3.2rem);
+      line-height:1.05;
+      margin-bottom:16px;
+    }
+    .hero p{ color:rgba(255,255,255,.92); max-width:520px; }
+    .hero-sticker{
+      display:inline-block;
+      background:#133a6a;
+      color:#fff;
+      padding:16px 18px;
+      border-radius:6px;
+      transform:rotate(-8deg);
+      box-shadow:0 18px 50px rgba(2, 8, 23, .22);
+      font-weight:900;
+      letter-spacing:.5px;
+      text-transform:uppercase;
+      font-size:1.4rem;
+      line-height:1.05;
+    }
+    .hero-sticker span{
+      display:block;
+      color:#6ee7ff;
+      margin-top:6px;
+    }
+
+    /* Cards section */
+    .section-pad{ padding:34px 0; }
+    .feature-card{
+      border:1px solid var(--border);
+      border-radius:14px;
+      overflow:hidden;
+      background:#fff;
+      box-shadow:0 8px 24px rgba(2,8,23,.06);
+      height:100%;
+    }
+    .feature-img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      display:block;
+    }
+    .feature-body{ padding:18px 18px 16px; }
+    .feature-title{ font-weight:900; font-size:1.1rem; margin:0 0 8px; }
+    .feature-text{ color:var(--muted); font-size:.94rem; }
+    .btn-adv{
+      background:var(--btn);
+      color:#fff;
+      border:none;
+      font-weight:700;
+      border-radius:10px;
+      padding:.65rem .95rem;
+    }
+    .btn-adv:hover{ background:var(--navy-2); color:#fff; }
+
+    /* Brand logos */
+    .brand-row{
+      padding:18px 0 8px;
+      border-top:1px solid var(--border);
+      border-bottom:1px solid var(--border);
+      background:#fff;
+    }
+   
+
+    /* Info cards row */
+    .info-card{
+      border:1px solid var(--border);
+      border-radius:14px;
+      overflow:hidden;
+      background:#fff;
+      box-shadow:0 8px 24px rgba(2,8,23,.06);
+      height:100%;
+    }
+    .info-img{ width:100%; height:170px; object-fit:cover; display:block; }
+    .info-body{ padding:18px; }
+    .info-title{ font-weight:900; font-size:1.05rem; margin:0 0 10px; }
+    .quote-box{
+      background:#f7fafc;
+      border:1px solid #e6edf5;
+      border-radius:14px;
+      padding:14px;
+      height:100%;
+    }
+    .stars{ font-size:1.1rem; }
+    .quote-text{ color:#334155; font-weight:650; font-size:.92rem; }
+    .quote-sub{ color:#64748b; font-size:.85rem; }
+
+    /* Products */
+    .products h2{
+      font-weight:900;
+      font-size:1.15rem;
+      margin:0 0 14px;
+    }
+    .product{
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:12px;
+      background:#fff;
+      height:100%;
+    }
+    .product .thumb{
+      width:100%;
+      height:120px;
+      object-fit:contain;
+      background:#fff;
+      border-radius:10px;
+    }
+    .badge-pill{
+      font-size:.72rem;
+      font-weight:800;
+      border-radius:8px;
+      padding:.35rem .55rem;
+      display:inline-flex;
+      gap:6px;
+      align-items:center;
+      border:1px solid rgba(15, 23, 42, .08);
+      background:#f3f7ff;
+      color:#1e3a8a;
+    }
+    .badge-sale{
+      background:#ffecec;
+      color:#991b1b;
+      border-color:rgba(153,27,27,.15);
+    }
+    .qty{
+      display:inline-block;
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:.25rem .55rem;
+      color:#475569;
+      font-size:.82rem;
+      margin-top:8px;
+    }
+    .product .name{
+      margin-top:10px;
+      font-weight:900;
+      font-size:.9rem;
+      line-height:1.25;
+    }
+     .product .name a {
+      margin-top: 10px;
+      font-weight: 900;
+      font-size: .9rem;
+      line-height: 1.25;
+      color: #000;  
+      text-decoration: none;
+}
+    .product .sub{
+      color:#64748b;
+      font-size:.82rem;
+      margin-top:4px;
+    }
+
+    /* Footer */
+    .footer-top{
+      background:#000;
+      color:#fff;
+      padding:26px 0;
+    }
+    .footer-bottom{
+      background:#fff;
+      color:#08304a;
+      padding:22px 0 18px;
+    }
+    .footer a{ color:inherit; text-decoration:none; }
+    .footer a:hover{ text-decoration:underline; }
+    .footer h6{ font-weight:900; font-size:.95rem; margin-bottom:10px; }
+    .footer ul{ list-style:none; padding:0; margin:0; }
+    .footer li{ padding:.25rem 0; opacity:.95; }
+
+    /* Offcanvas */
+    .offcanvas-adv .offcanvas-header{
+      border-bottom:1px solid var(--border);
+    }
+    .offcanvas-adv .accordion-button{
+      font-weight:800;
+    }
+    .offcanvas-adv .accordion-body a{
+      display:block;
+      padding:.5rem 0;
+      font-weight:650;
+      color:#0f172a;
+      text-decoration:none;
+    }
+    .offcanvas-adv .accordion-body a:hover{ text-decoration:underline; }
+
+    /* Small tweaks */
+    @media (max-width: 991.98px){
+      .mega{ min-width:unset; }
+      .navstrip .nav-link{ padding:.7rem .75rem; }
+    }
+    /* ===== Promo row (üstteki 3 kart) ===== */
+  .promo-wrap{margin-top:28px;margin-bottom:22px}
+  .promo-card{
+    border:1px solid rgba(15,23,42,.08);
+    border-radius:18px;
+    background:#fff;
+    overflow:hidden;
+    height:100%;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .promo-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 18px 40px rgba(2,8,23,.12);
+    border-color:rgba(15,23,42,.16);
+  }
+  .promo-inner{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    align-items:stretch;
+    gap:0;
+    height:100%;
+  }
+  .promo-img{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    background:#fff;
+  }
+  .promo-img img{
+    width:120px;
+    height:120px;
+    object-fit:contain;
+  }
+  .promo-mid{
+    border-left:1px solid rgba(15,23,42,.06);
+    padding:18px 18px 14px;
+  }
+  .promo-title{
+    font-weight:900;
+    font-size:22px;
+    line-height:1.15;
+    margin:0 0 10px;
+    color:#1f2937;
+  }
+  .promo-price{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .promo-price .price{
+    color:#7bb321; /* yeşil */
+    font-weight:900;
+    font-size:26px;
+  }
+  .promo-price .vat{
+    color:#94a3b8;
+    font-weight:700;
+    font-size:14px;
+  }
+  .promo-cta{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .promo-cta a{
+    color:#1190ff;
+    text-decoration:none;
+    font-weight:900;
+    letter-spacing:.5px;
+  }
+  .promo-cta a:hover{text-decoration:underline}
+
+  /* Mobilde yatay kaydırma */
+  .promo-scroll{
+    display:grid;
+    grid-auto-flow:column;
+    grid-auto-columns: minmax(320px, 1fr);
+    gap:18px;
+    overflow:auto;
+    padding-bottom:6px;
+    scroll-snap-type:x mandatory;
+  }
+  .promo-scroll > *{scroll-snap-align:start}
+  .promo-scroll::-webkit-scrollbar{height:8px}
+  .promo-scroll::-webkit-scrollbar-thumb{background:#e5e7eb;border-radius:10px}
+
+  /* ===== Categories ===== */
+  .cat-head{margin-top:18px;margin-bottom:14px}
+  .cat-head .kicker{
+ font-weight: 900;
+    font-size: 1.15rem;
+    line-height:1;
+    margin:0;
+  }
+  .cat-head .title{
+  font-weight: 900;
+    font-size: 1.15rem;
+    margin:6px 0 0;
+    color:#0f172a;
+  }
+
+  .cat-grid{
+    display:grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap:18px;
+  }
+  .cat-card{
+    border:1px solid rgba(15,23,42,.10);
+    border-radius:18px;
+    background:#fff;
+    overflow:hidden;
+    text-decoration:none;
+    color:inherit;
+    display:flex;
+    flex-direction:column;
+    height:100%;
+  }
+  .cat-card .thumb{
+    height:165px;
+    width:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .cat-card .label{
+    padding:14px 10px 16px;
+    text-align:center;
+    font-weight:900;
+    font-size:16px;
+  }
+
+  @media (max-width: 1199.98px){
+    .cat-grid{grid-template-columns: repeat(3, 1fr);}
+  }
+  @media (max-width: 767.98px){
+    .promo-wrap{margin-top:18px}
+    .cat-grid{grid-template-columns: repeat(2, 1fr);}
+    .cat-head .kicker{font-size:28px}
+    .cat-head .title{font-size:26px}
+  }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="container py-2">
+      <div class="d-none d-lg-flex topbar-links">
+        <a class="text-decoration-none text-dark fw-semibold" href="#">Klantenservice</a>
+        <a class="text-decoration-none text-dark fw-semibold" href="#">Over Advion</a>
+      </div>
+
+      <div class="d-flex align-items-center gap-2 mt-2 mt-lg-1 topbar-main">
+        <button class="d-lg-none icon-btn" type="button"
+                data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="mobileMenu">
+          <i class="bi bi-list fs-4"></i>
+        </button>
+
+        <div class="brandlogo" style="width: 10%;"><a href="/index.html"><img src="/slogo.png.webp"  alt="" style="width: 100%;"></a></div>
+
+        <div class="position-relative search-wrap d-none d-md-block">
+          <i class="bi bi-search"></i>
+          <input class="form-control" type="search" placeholder="Waar ben je naar op zoek?">
+        </div>
+
+        <div class="d-flex align-items-center gap-2 ms-auto">
+          <button class="icon-btn" type="button" aria-label="Account"><i class="bi bi-person fs-5"></i></button>
+          <button class="icon-btn" type="button" aria-label="Favoriler"><i class="bi bi-heart fs-5"></i></button>
+          <button class="icon-btn" type="button" aria-label="Sepet"><i class="bi bi-bag fs-5"></i></button>
+        </div>
+      </div>
+
+      <div class="d-md-none mt-2 position-relative search-wrap">
+        <i class="bi bi-search"></i>
+        <input class="form-control" type="search" placeholder="Waar ben je naar op zoek?">
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV STRIP -->
+  <div class="navstrip d-none d-lg-block">
+    <div class="container">
+      <ul class="nav align-items-center">
+        <!-- dropdowns -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Home Care
+          </a>
+          <div class="dropdown-menu p-0 mega">
+            <div class="row g-0">
+              <div class="col-4 mega-col" style="background:#fff;">
+                <h6>Populair</h6>
+                <a href="#"><i class="bi bi-sparkles"></i><div>Nieuw binnen <small>Nieuwe producten & deals</small></div></a>
+                <a href="#"><i class="bi bi-tag"></i><div>Acties <small>Sale & bundels</small></div></a>
+                <a href="#"><i class="bi bi-truck"></i><div>Grootverpakking <small>Volume voordeel</small></div></a>
+              </div>
+              <div class="col-4 mega-col" style="background:#f8fafc;">
+                <h6>Categorieën</h6>
+                <a href="/product.html"><i class="bi bi-droplet"></i><div>Reinigers <small>Keuken, badkamer, vloer</small></div></a>
+                <a href="#"><i class="bi bi-stars"></i><div>Was & textiel <small>Pods, wasmiddel, verzachter</small></div></a>
+                <a href="#"><i class="bi bi-recycle"></i><div>Afwas <small>Hand & vaatwasser</small></div></a>
+              </div>
+              <div class="col-4 mega-col" style="background:#fff;">
+                <h6>Merken</h6>
+                <a href="#"><i class="bi bi-award"></i><div>A-merken <small>Top leveranciers</small></div></a>
+                <a href="#"><i class="bi bi-patch-check"></i><div>Professioneel <small>Horeca & facility</small></div></a>
+                <a href="#"><i class="bi bi-box-seam"></i><div>Voorraad <small>Snel leverbaar</small></div></a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Personal Care
+          </a>
+          <div class="dropdown-menu p-0 mega">
+            <div class="row g-0">
+              <div class="col-4 mega-col">
+                <h6>Populair</h6>
+                <a href="#"><i class="bi bi-heart-pulse"></i><div>Hygiëne <small>Desinfectie & zeep</small></div></a>
+                <a href="#"><i class="bi bi-bag-heart"></i><div>Verzorging <small>Body & hair</small></div></a>
+              </div>
+              <div class="col-4 mega-col" style="background:#f8fafc;">
+                <h6>Categorieën</h6>
+                <a href="#"><i class="bi bi-bandaid"></i><div>EHBO <small>Basis benodigdheden</small></div></a>
+                <a href="#"><i class="bi bi-emoji-smile"></i><div>Cosmetica <small>Dagelijks gebruik</small></div></a>
+              </div>
+              <div class="col-4 mega-col">
+                <h6>Merken</h6>
+                <a href="#"><i class="bi bi-award"></i><div>NIVEA <small>Verzorgingslijn</small></div></a>
+                <a href="#"><i class="bi bi-award"></i><div>Dettol <small>Hygiëne oplossingen</small></div></a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Food
+          </a>
+          <div class="dropdown-menu p-0 mega">
+            <div class="row g-0">
+              <div class="col-4 mega-col">
+                <h6>Categorieën</h6>
+                <a href="#"><i class="bi bi-cup-straw"></i><div>Dranken <small>Koffie, thee, fris</small></div></a>
+                <a href="#"><i class="bi bi-basket2"></i><div>Snacks <small>Voor retail & horeca</small></div></a>
+              </div>
+              <div class="col-4 mega-col" style="background:#f8fafc;">
+                <h6>Zakelijk</h6>
+                <a href="#"><i class="bi bi-building"></i><div>Groothandel <small>Bulk & pallets</small></div></a>
+                <a href="#"><i class="bi bi-people"></i><div>Leveranciers <small>Distributie</small></div></a>
+              </div>
+              <div class="col-4 mega-col">
+                <h6>Overig</h6>
+                <a href="#"><i class="bi bi-info-circle"></i><div>Info <small>Allergenen & labels</small></div></a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Overig
+          </a>
+          <div class="dropdown-menu p-0 mega">
+            <div class="row g-0">
+              <div class="col-6 mega-col">
+                <h6>Overig</h6>
+                <a href="#"><i class="bi bi-box"></i><div>Non-food <small>Divers assortiment</small></div></a>
+                <a href="#"><i class="bi bi-tools"></i><div>Toebehoren <small>Accessoires</small></div></a>
+              </div>
+              <div class="col-6 mega-col" style="background:#f8fafc;">
+                <h6>Support</h6>
+                <a href="#"><i class="bi bi-headset"></i><div>Klantenservice <small>Veelgestelde vragen</small></div></a>
+                <a href="#"><i class="bi bi-file-text"></i><div>Voorwaarden <small>Levering & retour</small></div></a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item ms-1">
+          <a class="nav-link" href="#">Sale</a>
+        </li>
+
+        <li class="nav-item ms-1">
+          <a class="nav-link" href="#">Over ADVION</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- USP ROW -->
+  <div class="usp">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-4 usp-item"><i class="bi bi-truck"></i><div>A-merken voor <b>groothandelsprijzen</b></div></div>
+        <div class="col-md-4 usp-item"><i class="bi bi-box2"></i><div>Eenvoudig bestellen met <b>volume voordeel</b></div></div>
+        <div class="col-md-4 usp-item"><i class="bi bi-person-check"></i><div><b>persoonlijk</b> contact met jouw accountmanager</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Announcement -->
+  <div class="container mt-3">
+    <div class="announce">
+      Benieuwd naar de prijzen van ons uitgebreide assortiment?
+      <a href="#">Maak dan een account aan</a> of <a href="#">log in!</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero mt-3">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <h1>Slim bundelen van<br>bestellingen</h1>
+          <p class="mb-0">
+            Bij ADVION geloven we in de kracht van verbinding. Als de brug tussen meer dan 70 vooraanstaande
+            A-merk leveranciers en een uitgebreid netwerk van groothandels in Nederland, zijn we meer dan alleen
+            een schakel. ADVION is logistiek dienstverlener en expert in fijnmazige distributie.
+          </p>
+        </div>
+        <div class="col-lg-5 d-flex justify-content-lg-end">
+          <div class="hero-sticker">
+            BEREIK MEER
+            <span>MET MINDER</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 FEATURE CARDS -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="feature-card">
+            <img class="feature-img" src="/2.png" alt="Voor Groothandels">
+            <div class="feature-body">
+              <div class="feature-title">Voor Groothandels</div>
+              <div class="feature-text">
+                Als groothandel wil je jouw klanten snel, volledig en betrouwbaar bedienen, zonder
+                onnodige kosten of complexiteit. In de praktijk betekent dat vaak samenwerken met
+                tientallen leveranciers, talloze bestelprocessen en veel administratie.
+              </div>
+              <div class="mt-3">
+                <a class="btn btn-adv" href="#">
+                  Lees meer over ADVION voor groothandels <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="feature-card">
+            <img class="feature-img" src="/3.png" alt="Voor Leveranciers">
+            <div class="feature-body">
+              <div class="feature-title">Voor Leveranciers</div>
+              <div class="feature-text">
+                De markt verandert sneller dan ooit. Kosten staan onder druk, klanten verwachten meer flexibiliteit
+                en duurzaamheid. Als A-merk leverancier wordt je logistiek complexer: meerdere kanalen,
+                veranderende volumes en groeiende vraag naar maatwerk.
+              </div>
+              <div class="mt-3">
+                <a class="btn btn-adv" href="#">
+                  Lees meer over ADVION voor leveranciers <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ===== PROMO 3 KART (brand-row üstü) ===== -->
+<div class="container promo-wrap mt- mb-5">
+  <!-- Desktop: 3 kolon / Mobil: yatay scroll -->
+  <div class="d-none d-lg-grid" style="grid-template-columns:repeat(3,1fr);gap:18px;">
+    <!-- Kart 1 -->
+    <div class="promo-card">
+      <div class="promo-inner">
+        <div class="promo-img">
+          <img src="/product2.webp" alt="">
+        </div>
+        <div class="promo-mid">
+          <div class="promo-title">Ovenreiniger | 5L | Grillreiniger | Gel | BBQ | Lava</div>
+          <div class="promo-price">
+            <div class="price">€14,95</div>
+            <div class="vat">Excl. btw</div>
+          </div>
+          <div class="promo-cta">
+            <a href="/product-detail.html">SHOP NU</a>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kart 2 -->
+    <div class="promo-card">
+      <div class="promo-inner">
+        <div class="promo-img">
+          <img src="/product2.webp" alt="">
+        </div>
+        <div class="promo-mid">
+          <div class="promo-title">Ontvetter | 5L | Multi ontvetter | ID Cleaner | Concentraat</div>
+          <div class="promo-price">
+            <div class="price">€9,95</div>
+            <div class="vat">Excl. btw</div>
+          </div>
+          <div class="promo-cta">
+            <a href="#">SHOP NU</a>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kart 3 -->
+    <div class="promo-card">
+      <div class="promo-inner">
+        <div class="promo-img">
+          <img src="/product2.webp" alt="">
+        </div>
+        <div class="promo-mid">
+          <div class="promo-title">Vaatwasmiddel vloeibaar 10 L – Professional voor horeca</div>
+          <div class="promo-price">
+            <div class="price">€19,50</div>
+            <div class="vat">Excl. btw</div>
+          </div>
+          <div class="promo-cta">
+            <a href="#">SHOP NU</a>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobil / tablet: yatay kaydırma -->
+  <div class="d-lg-none promo-scroll">
+    <!-- aynı kartları kopyaladım -->
+    <div class="promo-card">
+      <div class="promo-inner">
+        <div class="promo-img"><img src="/product.jpg" alt=""></div>
+        <div class="promo-mid">
+          <div class="promo-title">Ovenreiniger | 5L | Grillreiniger | Gel | BBQ | Lava</div>
+          <div class="promo-price"><div class="price">€14,95</div><div class="vat">Excl. btw</div></div>
+          <div class="promo-cta"><a href="#">SHOP NU</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="promo-card">
+      <div class="promo-inner">
+        <div class="promo-img"><img src="/product.jpg" alt=""></div>
+        <div class="promo-mid">
+          <div class="promo-title">Ontvetter | 5L | Multi ontvetter | ID Cleaner | Concentraat</div>
+          <div class="promo-price"><div class="price">€9,95</div><div class="vat">Excl. btw</div></div>
+          <div class="promo-cta"><a href="#">SHOP NU</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="promo-card">
+      <div class="promo-inner">
+        <div class="promo-img"><img src="/product.jpg" alt=""></div>
+        <div class="promo-mid">
+          <div class="promo-title">Vaatwasmiddel vloeibaar 10 L – Professional voor horeca</div>
+          <div class="promo-price"><div class="price">€19,50</div><div class="vat">Excl. btw</div></div>
+          <div class="promo-cta"><a href="#">SHOP NU</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CATEGORIES (promoların altı, brand-row üstü) ===== -->
+<div class="container mt-5 mb-5">
+  <div class="cat-head">
+    <div class="kicker">Categorieën</div>
+    <div class="title">Vind snel wat je nodig hebt</div>
+  </div>
+
+  <div class="cat-grid">
+    <a class="cat-card" href="/product.html">
+      <img class="thumb" src="/glycol.jpg" alt="">
+      <div class="label">Glycol</div>
+    </a>
+
+    <a class="cat-card" href="#">
+      <img class="thumb" src="/impreg.jpeg" alt="">
+      <div class="label">Impregneren</div>
+    </a>
+
+    <a class="cat-card" href="#">
+      <img class="thumb" src="/onder.jpeg" alt="">
+      <div class="label">Onderhoud</div>
+    </a>
+
+    <a class="cat-card" href="#">
+      <img class="thumb" src="/schoon.jpg" alt="">
+      <div class="label">Schoonmaakmiddelen</div>
+    </a>
+
+    <a class="cat-card" href="#">
+      <img class="thumb" src="/water.jpg" alt="">
+      <div class="label">Gedemineraliseerd water</div>
+    </a>
+
+    <a class="cat-card" href="#">
+      <img class="thumb" src="/Zwembad.jpg" alt="">
+      <div class="label">Zwembad onderhoud</div>
+    </a>
+  </div>
+</div>
+
+<!-- küçük boşluk -->
+<div class="container"><div class="my-4"></div></div>
+
+
+      <!-- Brands -->
+      <div class="brand-row mt-4">
+        <div class="row text-center align-items-center gy-3">
+          <div class="col-4 col-md-2"><img class="brand-logo" src="/ajax.png" alt="AJAX"></div>
+          <div class="col-4 col-md-2"><img class="brand-logo" src="/dettol.png" alt="Dettol"></div>
+          <div class="col-4 col-md-2"><img class="brand-logo" src="/ecolab.png" alt="Ecolab"></div>
+          <div class="col-4 col-md-2"><img class="brand-logo" src="/nivea.png" alt="NIVEA"></div>
+          <div class="col-4 col-md-2"><img class="brand-logo" src="/glassex.png" alt="Glassex"></div>
+          <div class="col-4 col-md-2"><img class="brand-logo" src="/ariel.png" alt="ARIEL"></div>
+        </div>
+        <div class="d-flex justify-content-end mt-2">
+          <a class="text-decoration-none fw-bold" href="#" style="color:#1f3d6b;">Bekijk al onze merken</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B CORP + TESTIMONIALS -->
+  <section class="section-pad pt-2">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="info-card">
+            <img class="info-img" src="/banner.png" alt="B corp">
+            <div class="info-body">
+              <div class="info-title">Groene Logistiek, Grenzeloze Bereikbaarheid</div>
+              <div class="text-muted" style="font-size:.94rem;">
+                Wij combineren duurzaamheid met logistieke kracht. Vanuit ons centrum in Nederland leveren wij door heel Europa en het VK, met een sterke focus op route-optimalisatie en minimale CO2-uitstoot. Professioneel transport dat met de natuur en uw bedrijf meegroeit.
+              </div>
+              <div class="mt-3">
+                <a class="btn btn-adv" href="#">
+                  Bekijk onze logistieke oplossingen <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="info-card">
+            <img class="info-img" src="/4.png" alt="Testimonials">
+            <div class="info-body">
+              <div class="info-title">Testimonials</div>
+            
+
+              <div class="mt-3 text-muted" style="font-size:.94rem;">
+                Bij ADVION geloven we dat langdurige samenwerking gebaseerd is op vertrouwen, kwaliteit en resultaat.
+              </div>
+              <div class="mt-3">
+                <a class="btn btn-adv" href="#">
+                  Testimonials van klanten en partners <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- POPULAR PRODUCTS -->
+  <section class="section-pad pt-1 products">
+    <div class="container">
+      <h2>Populaire producten</h2>
+
+      <div class="row g-3">
+        <div class="col-6 col-lg-2">
+          <div class="product">
+            <div class="d-flex gap-2">
+              <span class="badge-pill">Bestseller</span>
+            </div>
+            <img class="thumb mt-2" src="/product.jpg" alt="Product">
+            <div class="name"><a href="/product-detail.html">WCEEND Toiletreiniger Action Gel Ontkalker</a></div>
+            <div class="sub">Toilet & sanitair</div>
+            <div class="qty">750ml</div>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <div class="product">
+            <div class="d-flex gap-2">
+              <span class="badge-pill">Bestseller</span>
+            </div>
+            <img class="thumb mt-2" src="/product.jpg" alt="Product">
+            <div class="name">ARIEL Professional All-in-1 Pods Wasmiddel Regular</div>
+            <div class="sub">Wasmiddel</div>
+            <div class="qty">45pods</div>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <div class="product">
+            <div class="d-flex gap-2">
+              <span class="badge-pill">Bestseller</span>
+            </div>
+            <img class="thumb mt-2" src="/product.jpg" alt="Product">
+            <div class="name">ARIEL Professional Vloeibaar Wasmiddel</div>
+            <div class="sub">Wasmiddel</div>
+            <div class="qty">4.95ltr</div>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <div class="product">
+            <div class="d-flex gap-2">
+              <span class="badge-pill">Bestseller</span>
+            </div>
+            <img class="thumb mt-2" src="/product.jpg" alt="Product">
+            <div class="name">GLASSEX Spray Glas & Multi-Glasgebruik</div>
+            <div class="sub">Glasreiniger</div>
+            <div class="qty">750ml</div>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <div class="product">
+            <div class="d-flex gap-2">
+              <span class="badge-pill badge-sale">Sale</span>
+              <span class="badge-pill">Bestseller</span>
+            </div>
+            <img class="thumb mt-2" src="/product.jpg" alt="Product">
+            <div class="name">DREFT Handafwasmiddel Original - Multipack</div>
+            <div class="sub">Afwas</div>
+            <div class="qty">2x1ltr</div>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <div class="product">
+            <div class="d-flex gap-2">
+              <span class="badge-pill">Bestseller</span>
+            </div>
+            <img class="thumb mt-2" src="/product.jpg" alt="Product">
+            <div class="name">ARIEL Vloeibaar Wasmiddel Color</div>
+            <div class="sub">Wasmiddel</div>
+            <div class="qty">4.95ltr</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-3">
+            <div class="brand mb-2">ARV</div>
+            <div class="opacity-90">Slego 1<br>1046 BM Amsterdam</div>
+
+            <div class="mt-3 d-grid gap-2" style="max-width:260px;">
+              <div class="d-flex gap-2 align-items-center"><i class="bi bi-envelope"></i><a href="#">info@advion.nl</a></div>
+              <div class="d-flex gap-2 align-items-center"><i class="bi bi-telephone"></i><a href="#">+31 88 110 4646</a></div>
+              <div class="d-flex gap-2 align-items-center"><i class="bi bi-clock"></i><span>Bereikbaar op werkdagen 08:30 - 17:00</span></div>
+            </div>
+          </div>
+
+          <div class="col-lg-3">
+            <h6>Klantenservice</h6>
+            <ul>
+              <li><a href="#">Veelgestelde vragen</a></li>
+              <li><a href="#">Leveringsvoorwaarden</a></li>
+              <li><a href="#">Klachten</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3">
+            <h6>Assortiment</h6>
+            <ul>
+              <li><a href="#">Home Care</a></li>
+              <li><a href="#">Personal Care</a></li>
+              <li><a href="#">Food</a></li>
+              <li><a href="#">Overig</a></li>
+              <li><a href="#">Sale</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3">
+            <h6>Over ADVION</h6>
+            <ul>
+              <li><a href="#">Over Advion</a></li>
+              <li><a href="#">Onze merken</a></li>
+              <li><a href="#">Werken bij Advion</a></li>
+              <li><a href="#">Samenwerking Tree-Nation</a></li>
+              <li><a href="#">Value added logistics</a></li>
+              <li><a href="#">Testimonials</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="row align-items-center gy-2">
+          <div class="col-lg-8">
+            <div class="small fw-semibold">
+              © 2025 Advion &nbsp;|&nbsp; Alle prijzen zijn excl. BTW &nbsp;|&nbsp; Privacyverklaring &nbsp;|&nbsp; Algemene voorwaarden &nbsp;|&nbsp; Cookies
+            </div>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <img src="assets/payments.png" alt="Payments" style="height:22px; opacity:.9;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- OFFCANVAS MOBILE MENU -->
+  <div class="offcanvas offcanvas-start offcanvas-adv" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+    <div class="offcanvas-header">
+      <div class="brand" id="mobileMenuLabel">ARV</div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Kapat"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="accordion" id="mobileNavAcc">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#m1">Home Care</button>
+          </h2>
+          <div id="m1" class="accordion-collapse collapse show" data-bs-parent="#mobileNavAcc">
+            <div class="accordion-body">
+              <a href="#">Reinigers</a>
+              <a href="#">Was & textiel</a>
+              <a href="#">Afwas</a>
+              <a href="#">A-merken</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#m2">Personal Care</button>
+          </h2>
+          <div id="m2" class="accordion-collapse collapse" data-bs-parent="#mobileNavAcc">
+            <div class="accordion-body">
+              <a href="#">Hygiëne</a>
+              <a href="#">Verzorging</a>
+              <a href="#">EHBO</a>
+              <a href="#">Cosmetica</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#m3">Food</button>
+          </h2>
+          <div id="m3" class="accordion-collapse collapse" data-bs-parent="#mobileNavAcc">
+            <div class="accordion-body">
+              <a href="#">Dranken</a>
+              <a href="#">Snacks</a>
+              <a href="#">Groothandel</a>
+              <a href="#">Leveranciers</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#m4">Overig</button>
+          </h2>
+          <div id="m4" class="accordion-collapse collapse" data-bs-parent="#mobileNavAcc">
+            <div class="accordion-body">
+              <a href="#">Non-food</a>
+              <a href="#">Toebehoren</a>
+              <a href="#">Klantenservice</a>
+              <a href="#">Voorwaarden</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr>
+      <a class="d-block fw-bold text-decoration-none mb-2" href="#">Sale</a>
+      <a class="d-block fw-bold text-decoration-none" href="#">Over ADVION</a>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Desktop: dropdown hover + click (birebir hissiyat)
+    // Not: Bootstrap dropdown default click; hover ekliyoruz.
+    (function () {
+      const mq = window.matchMedia("(min-width: 992px)");
+      const dropdowns = document.querySelectorAll(".navstrip .dropdown");
+
+      function enableHover() {
+        dropdowns.forEach(dd => {
+          const toggle = dd.querySelector('[data-bs-toggle="dropdown"]');
+          const instance = bootstrap.Dropdown.getOrCreateInstance(toggle, { autoClose: "outside" });
+
+          dd.addEventListener("mouseenter", () => instance.show());
+          dd.addEventListener("mouseleave", () => instance.hide());
+        });
+      }
+
+      function disableHover() {
+        // Bootstrap click çalışmaya devam eder, ekstra bir şey yapmıyoruz
+      }
+
+      function refresh() {
+        if (mq.matches) enableHover();
+        else disableHover();
+      }
+
+      mq.addEventListener?.("change", refresh);
+      refresh();
+    })();
+  </script>
+</body>
+</html>

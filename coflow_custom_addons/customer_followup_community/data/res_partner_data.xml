@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Template for sending emails after the due date ('after_due_date_mail_template_followup')-->
+        <record id="after_due_date_mail_template_followup" model="mail.template">
+            <field name="name">Email for customer followup</field>
+            <field name="subject">Customer Followup Mail</field>
+            <field name="email_from">{{ (object.user_id.email_formatted or object.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="email_to">{{object.email}}</field>
+            <field name="lang">{{object.lang}}</field>
+            <field name="model_id" ref="model_res_partner"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="body_html" type="html">
+                <div>
+                    <t t-out="object.customer_followup_done_ids.description_after"/>
+                    <br/>
+                    <p>Here are your invoice details:</p>
+                    <table style="width: 100%; border-collapse: collapse; margin-left: 15px;">
+                        <!-- Header Row -->
+                        <tr>
+                            <th style="border: 2px solid black; padding: 10px; text-align: center;">Invoice Date</th>
+                            <th style="border: 2px solid black; padding: 10px; text-align: center;">Description</th>
+                            <th style="border: 2px solid black; padding: 10px; text-align: center;">Reference</th>
+                            <th style="border: 2px solid black; padding: 10px; text-align: center;">Due Date</th>
+                            <th style="border: 2px solid black; padding: 10px; text-align: center;">Amount</th>
+                        </tr>
+
+                        <!-- Data Rows -->
+                        <t t-foreach="object.invoice_ids" t-as="lines">
+                            <tr>
+                                <td style="border: 2px solid black; padding: 10px; text-align: center;">
+                                    <t t-out="lines.invoice_date or ''"/>
+                                </td>
+                                <td style="border: 2px solid black; padding: 10px; text-align: center;">
+                                    <t t-out="lines.name or ''"/>
+                                </td>
+                                <td style="border: 2px solid black; padding: 10px; text-align: center;">
+                                    <t t-if="lines.line_ids.sale_line_ids">
+                                        <t t-out="lines.line_ids.sale_line_ids.order_id.name or ''"/>
+                                    </t>
+                                    <t t-else="">
+                                        <t t-out="lines.payment_reference or ''"/>
+                                    </t>
+                                </td>
+                                <td style="border: 2px solid black; padding: 10px; text-align: center;">
+                                    <t t-out="lines.invoice_date_due or ''"/>
+                                </td>
+                                <td style="border: 2px solid black; padding: 10px; text-align: center;">
+                                    <t t-out="lines.amount_residual_signed or ''"/>
+                                </td>
+                            </tr>
+                        </t>
+                    </table>
+                </div>
+            </field>
+        </record>
+
+        <!--Template for sending emails before the due date ('before_due_date_mail_template_followup')-->
+        <record id="before_due_date_mail_template_followup" model="mail.template">
+            <field name="name">Before- Email for customer followup</field>
+            <field name="subject">Customer Followup Mail</field>
+            <field name="email_from">{{ (object.user_id.email_formatted or object.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="email_to">{{object.email}}</field>
+            <field name="lang">{{object.lang}}</field>
+            <field name="model_id" ref="model_res_partner"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="body_html" type="html">
+                <div>
+                    <t t-out="object.customer_followup_done_ids.description_before"/>
+                    <p>Here are your invoice details:</p>
+                    <table style="width: 100%; border-collapse: collapse; margin-left: 15px;">
+                        <!-- Header Row -->
+                        <tr>
+                            <th style="border: 2px solid black; padding: 10px; text-align: center;">Invoice Date</th>
+                            <th style="border: 2px solid black; padding: 10px; text-align: center;">Description</th>
+                            <th style="border: 2px solid black; padding: 10px; text-align: center;">Reference</th>
+                            <th style="border: 2px solid black; padding: 10px; text-align: center;">Due Date</th>
+                            <th style="border: 2px solid black; padding: 10px; text-align: center;">Amount</th>
+                        </tr>
+
+                        <!-- Data Rows -->
+                        <t t-foreach="object.invoice_ids" t-as="lines">
+                            <tr>
+                                <td style="border: 2px solid black; padding: 10px; text-align: center;">
+                                    <t t-out="lines.invoice_date or ''"/>
+                                </td>
+                                <td style="border: 2px solid black; padding: 10px; text-align: center;">
+                                    <t t-out="lines.name or ''"/>
+                                </td>
+                                <td style="border: 2px solid black; padding: 10px; text-align: center;">
+                                    <t t-if="lines.line_ids.sale_line_ids">
+                                        <t t-out="lines.line_ids.sale_line_ids.order_id.name or ''"/>
+                                    </t>
+                                    <t t-else="">
+                                        <t t-out="lines.payment_reference or ''"/>
+                                    </t>
+                                </td>
+                                <td style="border: 2px solid black; padding: 10px; text-align: center;">
+                                    <t t-out="lines.invoice_date_due or ''"/>
+                                </td>
+                                <td style="border: 2px solid black; padding: 10px; text-align: center;">
+                                    <t t-out="lines.amount_residual_signed or ''"/>
+                                </td>
+                            </tr>
+                        </t>
+                    </table>
+                </div>
+            </field>
+        </record>
+
+        <!-- Template for general follow-up emails ('mail_template_data_follow_cust_test') -->
+        <record id="mail_template_data_follow_cust_test" model="mail.template">
+            <field name="name">Email send for customer followup</field>
+            <field name="subject">Customer Followup Mail</field>
+            <field name="email_from">{{ (object.user_id.email_formatted or object.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="email_to">{{ object.email }}</field>
+            <field name="model_id" ref="model_res_partner"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="lang">{{object.lang}}</field>
+            <field name="body_html" type="html">
+                <div>
+                    <div align="right">
+                        <t t-out="object.name or ''"/>
+                        <br/>
+                        <t t-out="object.street or ''"/>
+                        <br/>
+                        <t t-out="object.city or ''"/>
+                        <br/>
+                        <br/>
+                        <br/>
+                    </div>
+                    <p align="justify">Dear Sir/Madam, Our records indicate
+                        that some payments on your account are still due.
+                        Please find details below. If the amount has already
+                        been paid, please disregard this notice.
+                        Otherwise, please forward us the total amount stated
+                        below. If you have any queries regarding your account,
+                        Please contact us. Thank you in advance for your
+                        cooperation.
+                        Best Regards,
+                    </p>
+                    <br/>
+                    <p>Here are your invoice details:</p>
+                    <table style="width: 100%; border-collapse: collapse; margin-left: 15px;">
+                        <!-- Header Row -->
+                        <tr>
+                            <th style="border: 2px solid black; padding: 10px; text-align: center;">Invoice Date</th>
+                            <th style="border: 2px solid black; padding: 10px; text-align: center;">Description</th>
+                            <th style="border: 2px solid black; padding: 10px; text-align: center;">Reference</th>
+                            <th style="border: 2px solid black; padding: 10px; text-align: center;">Due Date</th>
+                            <th style="border: 2px solid black; padding: 10px; text-align: center;">Amount</th>
+                        </tr>
+
+                        <!-- Data Rows -->
+                        <t t-foreach="object.invoice_ids" t-as="lines">
+                            <tr>
+                                <td style="border: 2px solid black; padding: 10px; text-align: center;">
+                                    <t t-out="lines.invoice_date or ''"/>
+                                </td>
+                                <td style="border: 2px solid black; padding: 10px; text-align: center;">
+                                    <t t-out="lines.name or ''"/>
+                                </td>
+                                <td style="border: 2px solid black; padding: 10px; text-align: center;">
+                                    <t t-if="lines.line_ids.sale_line_ids">
+                                        <t t-out="lines.line_ids.sale_line_ids.order_id.name or ''"/>
+                                    </t>
+                                    <t t-else="">
+                                        <t t-out="lines.payment_reference or ''"/>
+                                    </t>
+                                </td>
+                                <td style="border: 2px solid black; padding: 10px; text-align: center;">
+                                    <t t-out="lines.invoice_date_due or ''"/>
+                                </td>
+                                <td style="border: 2px solid black; padding: 10px; text-align: center;">
+                                    <t t-out="lines.amount_residual_signed or ''"/>
+                                </td>
+                            </tr>
+                        </t>
+                    </table>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

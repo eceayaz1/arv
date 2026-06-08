@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Yeni model erişim kuralları.
+        model_id için 'search' attribute kullanılır — external ID yerine
+        doğrudan model adından arama yapar; upgrade sırasındaki timing
+        sorununu önler.
+    -->
+
+    <!-- ── coflow.statement.config ─────────────────────────────── -->
+    <record id="access_statement_config_user" model="ir.model.access">
+        <field name="name">coflow.statement.config (user read)</field>
+        <field name="model_id" search="[('model', '=', 'coflow.statement.config')]"/>
+        <field name="group_id" ref="group_customer_statement_user"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <record id="access_statement_config_manager" model="ir.model.access">
+        <field name="name">coflow.statement.config (manager)</field>
+        <field name="model_id" search="[('model', '=', 'coflow.statement.config')]"/>
+        <field name="group_id" ref="account.group_account_manager"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+
+    <!-- ── coflow.statement.followup.level ─────────────────────── -->
+    <record id="access_statement_followup_level_user" model="ir.model.access">
+        <field name="name">coflow.statement.followup.level (user read)</field>
+        <field name="model_id" search="[('model', '=', 'coflow.statement.followup.level')]"/>
+        <field name="group_id" ref="group_customer_statement_user"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <record id="access_statement_followup_level_manager" model="ir.model.access">
+        <field name="name">coflow.statement.followup.level (manager)</field>
+        <field name="model_id" search="[('model', '=', 'coflow.statement.followup.level')]"/>
+        <field name="group_id" ref="account.group_account_manager"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+
+    <!-- ── coflow.statement.log ────────────────────────────────── -->
+    <record id="access_statement_log_user" model="ir.model.access">
+        <field name="name">coflow.statement.log (user read)</field>
+        <field name="model_id" search="[('model', '=', 'coflow.statement.log')]"/>
+        <field name="group_id" ref="group_customer_statement_user"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <record id="access_statement_log_manager" model="ir.model.access">
+        <field name="name">coflow.statement.log (manager)</field>
+        <field name="model_id" search="[('model', '=', 'coflow.statement.log')]"/>
+        <field name="group_id" ref="account.group_account_manager"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+</odoo>

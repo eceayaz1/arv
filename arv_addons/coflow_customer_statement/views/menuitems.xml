@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ─────────────────────────────────────────────────────────────
+         Üst Menü: Accounting > Müşteri Ekstreleri
+         ───────────────────────────────────────────────────────────── -->
+    <menuitem
+        id="menu_customer_statement_root"
+        name="Müşteri Ekstreleri"
+        parent="account.menu_finance"
+        sequence="90"
+        groups="coflow_customer_statement.group_customer_statement_user"/>
+
+    <!-- Ekstre Oluştur (mevcut wizard) -->
+    <menuitem
+        id="menu_customer_statement"
+        name="Ekstre Oluştur"
+        parent="menu_customer_statement_root"
+        action="action_customer_statement_wizard"
+        sequence="10"
+        groups="coflow_customer_statement.group_customer_statement_user"/>
+
+    <!-- Follow-up Seviyeleri -->
+    <menuitem
+        id="menu_statement_followup_levels"
+        name="Follow-up Seviyeleri"
+        parent="menu_customer_statement_root"
+        action="action_statement_followup_level"
+        sequence="20"
+        groups="account.group_account_manager"/>
+
+    <!-- Gönderim Logları -->
+    <menuitem
+        id="menu_statement_logs"
+        name="Gönderim Logları"
+        parent="menu_customer_statement_root"
+        action="action_statement_log"
+        sequence="30"
+        groups="coflow_customer_statement.group_customer_statement_user"/>
+
+    <!-- Ayarlar -->
+    <menuitem
+        id="menu_statement_settings"
+        name="Ekstre Ayarları"
+        parent="menu_customer_statement_root"
+        action="action_statement_config"
+        sequence="40"
+        groups="account.group_account_manager"/>
+</odoo>

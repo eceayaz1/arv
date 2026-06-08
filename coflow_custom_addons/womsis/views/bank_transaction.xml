@@ -1,0 +1,77 @@
+<odoo>
+    <!-- Tree View -->
+    <record id="view_vomsis_bank_transaction_tree" model="ir.ui.view">
+        <field name="name">vomsis.bank.transaction.tree</field>
+        <field name="model">vomsis.bank.transaction</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="hareket_id" optional="show"/>
+                <field name="system_date" optional="show"/>
+                <field name="sender_name" optional="show"/>
+                <field name="amount" optional="show"/>
+                <field name="type" optional="show"/>
+                <field name="hareket_id" optional="show"/>
+                <field name="system_date" optional="show"/>
+                <field name="accounting_date" optional="show"/>
+                <field name="bank_account_id" optional="show"/>
+                <field name="amount" optional="show"/>
+                <field name="current_balance" optional="show"/>
+                <field name="transaction_type" optional="show"/>
+                <field name="type" optional="show"/>
+                <field name="sender_name" optional="show"/>
+                <field name="sender_iban" optional="show"/>
+                <field name="opponent_title" optional="show"/>
+                <field name="opponent_iban" optional="show"/>
+                <field name="description" optional="show"/>
+                <field name="note" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_vomsis_bank_transaction_form" model="ir.ui.view">
+        <field name="name">vomsis.bank.transaction.form</field>
+        <field name="model">vomsis.bank.transaction</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="hareket_id"/>
+                        <field name="system_date"/>
+                        <field name="accounting_date"/>
+                        <field name="bank_account_id"/>
+                        <field name="amount"/>
+                        <field name="current_balance"/>
+                        <field name="transaction_type"/>
+                        <field name="type"/>
+                    </group>
+                    <group>
+                        <field name="sender_name"/>
+                        <field name="sender_iban"/>
+                        <field name="opponent_title"/>
+                        <field name="opponent_iban"/>
+                    </group>
+                    <group>
+                        <field name="description"/>
+                        <field name="note"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_vomsis_bank_transaction" model="ir.actions.act_window">
+        <field name="name">Banka Hareketleri</field>
+        <field name="res_model">vomsis.bank.transaction</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_vomsis_root" name="Vomsis"/>
+    <menuitem id="menu_vomsis_bank_transaction" name="Banka Hareketleri" parent="menu_vomsis_root" action="action_vomsis_bank_transaction"/>
+    
+
+
+
+</odoo>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_coflow_signup_profile" model="ir.ui.view">
+        <field name="name">res.partner.form.coflow.signup.profile</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='internal_notes']" position="before">
+                <page string="Signup Profile">
+                    <group>
+                        <button
+                            name="action_approve_business_signup"
+                            type="object"
+                            string="Approve Signup"
+                            class="btn btn-primary"
+                            invisible="coflow_account_type != 'zakelijk' or coflow_signup_status != 'pending'"
+                        />
+                    </group>
+                    <group>
+                        <group>
+                            <field name="coflow_account_type"/>
+                            <field name="coflow_signup_status"/>
+                            <field name="coflow_first_name"/>
+                            <field name="coflow_middle_name"/>
+                            <field name="coflow_last_name"/>
+                            <field name="phone"/>
+                        </group>
+                        <group>
+                            <field name="coflow_company_name"/>
+                            <field name="coflow_kvk_number"/>
+                            <field name="coflow_btw_number"/>
+                            <field name="coflow_business_type"/>
+                            <field name="coflow_street_name"/>
+                            <field name="coflow_house_number"/>
+                            <field name="coflow_house_number_addition"/>
+                            <field name="zip"/>
+                            <field name="city"/>
+                            <field name="country_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="coflow_has_different_shipping"/>
+                        <field name="coflow_newsletter_opt_in"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

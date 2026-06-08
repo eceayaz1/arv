@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ─────────────────────────────────────────────────────────────
+         Follow-up Seviyeleri — Form View
+         ───────────────────────────────────────────────────────────── -->
+    <record id="view_statement_followup_level_form" model="ir.ui.view">
+        <field name="name">coflow.statement.followup.level.form</field>
+        <field name="model">coflow.statement.followup.level</field>
+        <field name="arch" type="xml">
+            <form string="Follow-up Seviyesi">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Seviye Adı (örn: 1. Uyarı)"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Tetikleme Koşulu">
+                            <field name="delay_days"/>
+                            <field name="sequence"/>
+                            <field name="active" widget="boolean_toggle"/>
+                            <field name="auto_send" widget="boolean_toggle"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="color" widget="color_picker"/>
+                        </group>
+                        <group string="E-posta Ayarları">
+                            <field name="template_id"
+                                   domain="[('model', '=', 'res.partner')]"
+                                   help="Odoo mail template seçerseniz E-posta İçeriği alanı yoksayılır"/>
+                            <field name="email_subject"
+                                   invisible="template_id"
+                                   placeholder="[[company_name]] - Vadesi Geçmiş Bakiye"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="E-posta İçeriği" name="body"
+                              invisible="template_id">
+                            <div class="alert alert-info mb-2" role="alert">
+                                <strong>Kullanılabilir yer tutucular:</strong>
+                                <code>[[partner_name]]</code> · <code>[[company_name]]</code> ·
+                                <code>[[overdue_days]]</code> · <code>[[overdue_amount]]</code> ·
+                                <code>[[currency]]</code> · <code>[[overdue_table]]</code>
+                                (vadesi geçmiş fatura listesi)
+                            </div>
+                            <field name="body_html" widget="html" options="{'resizable': true}"/>
+                        </page>
+                        <page string="Dahili Notlar" name="notes">
+                            <field name="description" placeholder="Bu seviye hakkında dahili notlar..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ─────────────────────────────────────────────────────────────
+         Follow-up Seviyeleri — List View
+         ───────────────────────────────────────────────────────────── -->
+    <record id="view_statement_followup_level_list" model="ir.ui.view">
+        <field name="name">coflow.statement.followup.level.list</field>
+        <field name="model">coflow.statement.followup.level</field>
+        <field name="arch" type="xml">
+            <list string="Follow-up Seviyeleri" editable="bottom"
+                  decoration-danger="delay_days >= 30"
+                  decoration-warning="delay_days >= 14 and delay_days &lt; 30"
+                  decoration-success="delay_days &lt; 14">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="delay_days"/>
+                <field name="email_subject"/>
+                <field name="template_id"/>
+                <field name="auto_send" widget="boolean"/>
+                <field name="active" widget="boolean"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="color" widget="color_picker"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ─────────────────────────────────────────────────────────────
+         Follow-up Seviyeleri — Kanban View
+         ───────────────────────────────────────────────────────────── -->
+    <record id="view_statement_followup_level_kanban" model="ir.ui.view">
+        <field name="name">coflow.statement.followup.level.kanban</field>
+        <field name="model">coflow.statement.followup.level</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="delay_days"/>
+                <field name="active"/>
+                <field name="auto_send"/>
+                <field name="color"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_global_click #{record.color.raw_value ? 'oe_kanban_color_' + record.color.raw_value : ''}">
+                            <div class="oe_kanban_content">
+                                <div class="o_kanban_record_title">
+                                    <strong><field name="name"/></strong>
+                                </div>
+                                <div class="o_kanban_record_body">
+                                    <field name="delay_days"/> gün gecikme
+                                </div>
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_left">
+                                        <span t-if="record.auto_send.raw_value" class="badge text-bg-success">Otomatik</span>
+                                        <span t-else="" class="badge text-bg-secondary">Manuel</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ─────────────────────────────────────────────────────────────
+         Action: Follow-up Seviyeleri
+         ───────────────────────────────────────────────────────────── -->
+    <record id="action_statement_followup_level" model="ir.actions.act_window">
+        <field name="name">Follow-up Seviyeleri</field>
+        <field name="res_model">coflow.statement.followup.level</field>
+        <field name="view_mode">list,form,kanban</field>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                İlk follow-up seviyesini oluşturun
+            </p>
+            <p>
+                Her seviye için gecikme günü, mail konusu ve içeriği ayarlayın.
+                Sistem, müşterinin vadesi geçmiş borçlarını kontrol ederek
+                uygun seviyedeki hatırlatmayı otomatik gönderir.
+            </p>
+        </field>
+    </record>
+</odoo>

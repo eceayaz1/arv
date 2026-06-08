@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Partner Form — Smart Buttons + Opt-out + Follow-up bilgisi -->
+    <record id="view_partner_form_inherit_statement" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.customer.statement</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Smart Buttons -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_customer_statement"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-file-text-o"
+                        invisible="customer_rank == 0"
+                        groups="coflow_customer_statement.group_customer_statement_user">
+                    <span>Statement</span>
+                </button>
+                <button name="%(coflow_customer_statement.action_partner_statement_logs)d"
+                        type="action"
+                        class="oe_stat_button"
+                        icon="fa-envelope-o"
+                        invisible="customer_rank == 0"
+                        groups="coflow_customer_statement.group_customer_statement_user">
+                    <span>Ekstre Logları</span>
+                </button>
+            </xpath>
+
+            <!-- Dil alanını görünür yap -->
+            <xpath expr="//field[@name='lang']" position="attributes">
+                <attribute name="invisible">False</attribute>
+            </xpath>
+
+            <!-- Opt-out ve Follow-up (İç Bilgiler sekmesi altına) -->
+            <xpath expr="//page[@name='internal_notes']" position="inside">
+                <separator string="Müşteri Ekstre Ayarları"
+                           groups="coflow_customer_statement.group_customer_statement_user"/>
+                <group groups="coflow_customer_statement.group_customer_statement_user">
+                    <group string="Otomatik Gönderim">
+                        <field name="statement_opt_out"
+                               widget="boolean_toggle"
+                               help="İşaretlenirse bu müşteriye otomatik haftalık ekstre ve follow-up maili gönderilmez."/>
+                    </group>
+                    <group string="Son Follow-up Bilgisi">
+                        <field name="last_followup_date" readonly="1"/>
+                        <field name="last_followup_level_id" readonly="1"/>
+                    </group>
+                </group>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- Partner Model Extension -->
+    <record id="model_res_partner" model="ir.model">
+        <field name="model">res.partner</field>
+    </record>
+</odoo>

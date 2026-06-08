@@ -1,0 +1,623 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* coflow_customer_statement
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-10 00:00+0000\n"
+"PO-Revision-Date: 2026-01-10 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: English (United Kingdom)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_wizard__company_id
+msgid "Şirket"
+msgstr "Company"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_wizard__partner_ids
+msgid "Müşteriler"
+msgstr "Customers"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_wizard__date_from
+msgid "Başlangıç Tarihi"
+msgstr "Date From"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_wizard__date_to
+msgid "Bitiş Tarihi"
+msgstr "Date To"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_wizard__move_state_filter
+#: model:ir.model.fields.selection,name:coflow_customer_statement.selection__coflow_customer_statement_wizard__move_state_filter__posted
+msgid "Sadece Onaylı (Posted)"
+msgstr "Posted Only"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields.selection,name:coflow_customer_statement.selection__coflow_customer_statement_wizard__move_state_filter__draft_posted
+msgid "Taslak + Onaylı (Draft + Posted)"
+msgstr "Draft + Posted"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields.selection,name:coflow_customer_statement.selection__coflow_customer_statement_wizard__move_state_filter__all
+msgid "Tümü (Draft + Posted + Cancel)"
+msgstr "All (Draft + Posted + Cancel)"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_wizard__move_state_filter
+msgid "Hareket Durumu"
+msgstr "Movement Status"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,help:coflow_customer_statement.field_coflow_customer_statement_wizard__move_state_filter
+msgid "Hangi durumdaki muhasebe hareketlerinin gösterileceğini seçin."
+msgstr "Select which accounting movements to display."
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_wizard__include_payments
+msgid "Ödemeleri Dahil Et"
+msgstr "Include Payments"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,help:coflow_customer_statement.field_coflow_customer_statement_wizard__include_payments
+msgid "İşaretlenirse ödeme kayıtları (tahsilat/tediye) da ekstrede gösterilir."
+msgstr "If ticked, payment records (collections/payments) will also be shown in the statement."
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_wizard__payment_state_filter
+msgid "Ödeme Durumu"
+msgstr "Payment Status"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields.selection,name:coflow_customer_statement.selection__coflow_customer_statement_wizard__payment_state_filter__all
+msgid "Tüm Ödemeler"
+msgstr "All Payments"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields.selection,name:coflow_customer_statement.selection__coflow_customer_statement_wizard__payment_state_filter__posted
+msgid "Sadece Onaylı Ödemeler"
+msgstr "Posted Payments Only"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields.selection,name:coflow_customer_statement.selection__coflow_customer_statement_wizard__payment_state_filter__reconciled
+msgid "Sadece Eşleştirilmiş Ödemeler"
+msgstr "Reconciled Payments Only"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,help:coflow_customer_statement.field_coflow_customer_statement_wizard__payment_state_filter
+msgid "Hangi durumdaki ödemelerin gösterileceğini seçin."
+msgstr "Select which payments to display."
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_wizard__only_unreconciled
+msgid "Sadece Açık Kalemler"
+msgstr "Open Items Only"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,help:coflow_customer_statement.field_coflow_customer_statement_wizard__only_unreconciled
+msgid "İşaretlenirse sadece kapatılmamış (açık) satırlar gösterilir."
+msgstr "If ticked, only unreconciled (open) lines will be shown."
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_wizard__show_foreign_currency
+msgid "Döviz Bilgisi Göster"
+msgstr "Show Foreign Currency"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,help:coflow_customer_statement.field_coflow_customer_statement_wizard__show_foreign_currency
+msgid "İşaretlenirse işlem para birimi bilgisi de gösterilir."
+msgstr "If ticked, transaction currency information will also be displayed."
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_wizard__include_initial_balance
+msgid "Açılış Bakiyesi Dahil"
+msgstr "Include Opening Balance"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,help:coflow_customer_statement.field_coflow_customer_statement_wizard__include_initial_balance
+msgid "İşaretlenirse başlangıç tarihinden önceki bakiye açılış olarak gösterilir."
+msgstr "If ticked, the balance before the start date will be shown as opening balance."
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_wizard__group_by_partner
+msgid "Partner Bazında Grupla"
+msgstr "Group by Partner"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,help:coflow_customer_statement.field_coflow_customer_statement_wizard__group_by_partner
+msgid "Çoklu partner seçiminde her partner için ayrı bölüm oluşturur."
+msgstr "Creates separate section for each partner in multiple partner selection."
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_wizard__show_invoice_lines
+msgid "Fatura Satırlarını Göster"
+msgstr "Show Invoice Lines"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,help:coflow_customer_statement.field_coflow_customer_statement_wizard__show_invoice_lines
+msgid "İşaretlenirse her fatura için ürün/hizmet satırları detaylı olarak gösterilir."
+msgstr "If ticked, product/service lines will be shown in detail for each invoice."
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_wizard__line_ids
+msgid "Ekstre Satırları"
+msgstr "Statement Lines"
+
+#. module: coflow_customer_statement
+#: model:ir.ui.menu,name:coflow_customer_statement.menu_customer_statement
+#: model:ir.actions.act_window,name:coflow_customer_statement.action_customer_statement_wizard
+msgid "Müşteri Ekstresi"
+msgstr "Customer Statement"
+
+#. module: coflow_customer_statement
+#: code:addons/coflow_customer_statement/models/customer_statement_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:coflow_customer_statement.customer_statement_wizard_form
+msgid "Açılış Bakiyesi"
+msgstr "Opening Balance"
+
+#. module: coflow_customer_statement
+msgid "Kapanış Bakiyesi"
+msgstr "Closing Balance"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_line__date
+msgid "Tarih"
+msgstr "Date"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_line__move_name
+msgid "Belge No"
+msgstr "Document No"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_line__ref
+msgid "Referans"
+msgstr "Reference"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_line__name
+msgid "Açıklama"
+msgstr "Description"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_line__date_maturity
+msgid "Vade Tarihi"
+msgstr "Due Date"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_line__debit
+msgid "Borç"
+msgstr "Debit"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_line__credit
+msgid "Alacak"
+msgstr "Credit"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_line__running_balance
+msgid "Bakiye"
+msgstr "Balance"
+
+#. module: coflow_customer_statement
+msgid "Kümülatif Bakiye"
+msgstr "Running Balance"
+
+#. module: coflow_customer_statement
+msgid "Önizle"
+msgstr "Preview"
+
+#. module: coflow_customer_statement
+msgid "PDF"
+msgstr "PDF"
+
+#. module: coflow_customer_statement
+msgid "Excel/CSV"
+msgstr "Excel/CSV"
+
+#. module: coflow_customer_statement
+msgid "E-posta Gönder"
+msgstr "Send Email"
+
+#. module: coflow_customer_statement
+msgid "TOPLAM:"
+msgstr "TOTAL:"
+
+#. module: coflow_customer_statement
+msgid "Dönem Toplamı"
+msgstr "Period Total"
+
+#. module: coflow_customer_statement
+msgid "Vade Analizi"
+msgstr "Ageing Analysis"
+
+#. module: coflow_customer_statement
+msgid "Müşteri Ekstresi"
+msgstr "Customer Statement"
+
+#. module: coflow_customer_statement
+msgid "Açık Sipariş + Faturalar Şablonu"
+msgstr "Open Orders + Invoices Template"
+
+#. module: coflow_customer_statement
+msgid "DÖNEM TOPLAMI:"
+msgstr "PERIOD TOTAL:"
+
+#. module: coflow_customer_statement
+msgid "KAPANIŞ BAKİYESİ:"
+msgstr "CLOSING BALANCE:"
+
+#. module: coflow_customer_statement
+msgid "VADESİ GEÇMİŞ ANALİZİ (Açık Kalemler)"
+msgstr "OVERDUE ANALYSIS (Open Items)"
+
+#. module: coflow_customer_statement
+msgid "Tutar"
+msgstr "Amount"
+
+#. module: coflow_customer_statement
+msgid "TOPLAM"
+msgstr "TOTAL"
+
+#. module: coflow_customer_statement
+msgid "HESAP HAREKETLERİ"
+msgstr "ACCOUNT MOVEMENTS"
+
+#. module: coflow_customer_statement
+msgid "Journal Adı"
+msgstr "Journal Name"
+
+#. module: coflow_customer_statement
+msgid "SEVK BEKLEYEN REZERVASYONLAR"
+msgstr "PENDING DELIVERY RESERVATIONS"
+
+#. module: coflow_customer_statement
+msgid "Onaylı · Stokta Rezerveli · Faturalanmamış"
+msgstr "Confirmed · Reserved in Stock · Not Invoiced"
+
+#. module: coflow_customer_statement
+msgid "Sevk bekleyen rezervasyon bulunmamaktadır."
+msgstr "There are no pending delivery reservations."
+
+#. module: coflow_customer_statement
+msgid "Ürün Kodu"
+msgstr "Product Code"
+
+#. module: coflow_customer_statement
+msgid "Ürün / Hizmet"
+msgstr "Product / Service"
+
+#. module: coflow_customer_statement
+msgid "Miktar"
+msgstr "Quantity"
+
+#. module: coflow_customer_statement
+msgid "Birim"
+msgstr "Unit"
+
+#. module: coflow_customer_statement
+msgid "Birim Fiyat"
+msgstr "Unit Price"
+
+#. module: coflow_customer_statement
+msgid "İskonto%"
+msgstr "Discount%"
+
+#. module: coflow_customer_statement
+msgid "Vergi"
+msgstr "Tax"
+
+#. module: coflow_customer_statement
+msgid "Ürün Adı"
+msgstr "Product Name"
+
+#. module: coflow_customer_statement
+msgid "Rezerve Miktarı"
+msgstr "Reserved Quantity"
+
+#. module: coflow_customer_statement
+msgid "Rezerve Tutar"
+msgstr "Reserved Amount"
+
+#. module: coflow_customer_statement
+msgid "TOPLAM REZERVE TUTAR:"
+msgstr "TOTAL RESERVED AMOUNT:"
+
+#. module: coflow_customer_statement
+msgid "Kapanış Bakiyesi (Faturalar):"
+msgstr "Closing Balance (Invoices):"
+
+#. module: coflow_customer_statement
+msgid "Rezerve Sevkiyat Tutarı:"
+msgstr "Reserved Shipment Amount:"
+
+#. module: coflow_customer_statement
+msgid "TOPLAM BORÇ:"
+msgstr "TOTAL EXPOSURE:"
+
+#. module: coflow_customer_statement
+msgid "Bu ekstre %s tarafından %s tarihinde oluşturulmuştur."
+msgstr "This statement was generated by %s on %s."
+
+#. module: coflow_customer_statement
+msgid "Herhangi bir sorunuz için lütfen bizimle iletişime geçin."
+msgstr "Please contact us if you have any questions."
+
+#. module: coflow_customer_statement
+msgid "0-30 Gün"
+msgstr "0-30 Days"
+
+#. module: coflow_customer_statement
+msgid "31-60 Gün"
+msgstr "31-60 Days"
+
+#. module: coflow_customer_statement
+msgid "61-90 Gün"
+msgstr "61-90 Days"
+
+#. module: coflow_customer_statement
+msgid "90+ Gün"
+msgstr "Over 90 Days"
+
+#. module: coflow_customer_statement
+msgid "Güncel"
+msgstr "Current"
+
+#. module: coflow_customer_statement
+#: code:addons/coflow_customer_statement/models/customer_statement_wizard.py:0
+msgid "Lütfen en az bir müşteri seçin."
+msgstr "Please select at least one customer."
+
+#. module: coflow_customer_statement
+#: code:addons/coflow_customer_statement/models/customer_statement_wizard.py:0
+msgid "Başlangıç tarihi bitiş tarihinden büyük olamaz."
+msgstr "Start date cannot be greater than end date."
+
+#. module: coflow_customer_statement
+#: code:addons/coflow_customer_statement/models/customer_statement_wizard.py:0
+msgid "E-posta şablonu bulunamadı."
+msgstr "Email template not found."
+
+#. module: coflow_customer_statement
+#: code:addons/coflow_customer_statement/models/customer_statement_wizard.py:0
+msgid "Başarılı"
+msgstr "Success"
+
+#. module: coflow_customer_statement
+#: code:addons/coflow_customer_statement/models/customer_statement_wizard.py:0
+msgid "E-postalar gönderildi."
+msgstr "Emails sent successfully."
+
+#. module: coflow_customer_statement
+#: model:res.groups,name:coflow_customer_statement.group_customer_statement_user
+msgid "Müşteri Ekstresi Kullanıcısı"
+msgstr "Customer Statement User"
+
+#. module: coflow_customer_statement
+#: model:res.groups,name:coflow_customer_statement.group_customer_statement_manager
+msgid "Müşteri Ekstresi Yöneticisi"
+msgstr "Customer Statement Manager"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_line__partner_id
+msgid "Müşteri"
+msgstr "Customer"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_line__currency_id
+msgid "Döviz"
+msgstr "Currency"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_line__amount_currency
+msgid "Döviz Tutarı"
+msgstr "Currency Amount"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_line__move_line_id
+msgid "Muhasebe Satırı"
+msgstr "Accounting Line"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_line__is_opening
+msgid "Açılış Satırı"
+msgstr "Opening Line"
+
+#. module: coflow_customer_statement
+#: model_terms:ir.ui.view,arch_db:coflow_customer_statement.report_customer_statement_template
+msgid "MÜŞTERİ EKSTRESİ"
+msgstr "CUSTOMER STATEMENT"
+
+#. module: coflow_customer_statement
+#: model_terms:ir.ui.view,arch_db:coflow_customer_statement.report_customer_statement_template
+msgid "Müşteri:"
+msgstr "Customer:"
+
+#. module: coflow_customer_statement
+#: model_terms:ir.ui.view,arch_db:coflow_customer_statement.report_customer_statement_template
+msgid "Vergi No:"
+msgstr "VAT Number:"
+
+#. module: coflow_customer_statement
+#: model_terms:ir.ui.view,arch_db:coflow_customer_statement.report_customer_statement_template
+msgid "Adres:"
+msgstr "Address:"
+
+#. module: coflow_customer_statement
+#: model_terms:ir.ui.view,arch_db:coflow_customer_statement.report_customer_statement_template
+msgid "Dönem:"
+msgstr "Period:"
+
+#. module: coflow_customer_statement
+#: model_terms:ir.ui.view,arch_db:coflow_customer_statement.report_customer_statement_template
+msgid "Şirket:"
+msgstr "Company:"
+
+#. module: coflow_customer_statement
+#: model_terms:ir.ui.view,arch_db:coflow_customer_statement.report_customer_statement_template
+msgid "Rapor Tarihi:"
+msgstr "Report Date:"
+
+#. module: coflow_customer_statement
+#: model_terms:ir.ui.view,arch_db:coflow_customer_statement.report_customer_statement_template
+msgid "Sadece Onaylı Hareketler"
+msgstr "Posted Movements Only"
+
+#. module: coflow_customer_statement
+#: model_terms:ir.ui.view,arch_db:coflow_customer_statement.report_customer_statement_template
+msgid "Taslak + Onaylı Hareketler"
+msgstr "Draft + Posted Movements"
+
+#. module: coflow_customer_statement
+#: model_terms:ir.ui.view,arch_db:coflow_customer_statement.report_customer_statement_template
+msgid "Tüm Hareketler"
+msgstr "All Movements"
+
+#. module: coflow_customer_statement
+#: model_terms:ir.ui.view,arch_db:coflow_customer_statement.report_customer_statement_template
+msgid "Ödemeler Dahil"
+msgstr "Payments Included"
+
+#. module: coflow_customer_statement
+#: model_terms:ir.ui.view,arch_db:coflow_customer_statement.report_customer_statement_template
+msgid "Sadece Açık Kalemler"
+msgstr "Open Items Only"
+
+#. module: coflow_customer_statement
+#: model_terms:ir.ui.view,arch_db:coflow_customer_statement.report_customer_statement_template
+msgid "Açılış Bakiyesi Dahil"
+msgstr "Opening Balance Included"
+
+#. module: coflow_customer_statement
+#: model_terms:ir.ui.view,arch_db:coflow_customer_statement.report_customer_statement_template
+msgid "Fatura Detayları"
+msgstr "Invoice Details"
+
+#. module: coflow_customer_statement
+#: model_terms:ir.ui.view,arch_db:coflow_customer_statement.report_customer_statement_template
+msgid "Belge"
+msgstr "Document"
+
+#. module: coflow_customer_statement
+#: model_terms:ir.ui.view,arch_db:coflow_customer_statement.report_customer_statement_template
+msgid "Vade"
+msgstr "Due"
+
+#. module: coflow_customer_statement
+#: model_terms:ir.ui.view,arch_db:coflow_customer_statement.customer_statement_wizard_form
+msgid "Müşteri Ekstresi Oluştur"
+msgstr "Generate Customer Statement"
+
+#. module: coflow_customer_statement
+#: model_terms:ir.ui.view,arch_db:coflow_customer_statement.customer_statement_wizard_form
+msgid "Filtreler"
+msgstr "Filters"
+
+#. module: coflow_customer_statement
+#: model_terms:ir.ui.view,arch_db:coflow_customer_statement.customer_statement_wizard_form
+msgid "Seçenekler"
+msgstr "Options"
+
+#. module: coflow_customer_statement
+#: model_terms:ir.ui.view,arch_db:coflow_customer_statement.customer_statement_wizard_form
+msgid "İptal"
+msgstr "Cancel"
+
+#. module: coflow_customer_statement
+#: model:ir.model,name:coflow_customer_statement.model_coflow_customer_statement_wizard
+msgid "Müşteri Ekstresi Wizard"
+msgstr "Customer Statement Wizard"
+
+#. module: coflow_customer_statement
+#: model:ir.model,name:coflow_customer_statement.model_coflow_customer_statement_line
+msgid "Müşteri Ekstresi Satırı"
+msgstr "Customer Statement Line"
+
+#. module: coflow_customer_statement
+#: model:ir.model,name:coflow_customer_statement.model_res_partner
+msgid "Partner"
+msgstr "Partner"
+
+#. module: coflow_customer_statement
+#: model:ir.actions.act_window,name:coflow_customer_statement.action_view_partner_statement
+msgid "Ekstre Görüntüle"
+msgstr "View Statement"
+
+#. module: coflow_customer_statement
+msgid "Dönem"
+msgstr "Period"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_wizard__statement_type
+msgid "Ekstre Tipi"
+msgstr "Statement Type"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields.selection,name:coflow_customer_statement.selection__coflow_customer_statement_wizard__statement_type__customer
+msgid "Müşteri Ekstresi (Customer Statement)"
+msgstr "Customer Statement"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields.selection,name:coflow_customer_statement.selection__coflow_customer_statement_wizard__statement_type__vendor
+msgid "Tedarikçi Ekstresi (Vendor Statement)"
+msgstr "Vendor Statement"
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,help:coflow_customer_statement.field_coflow_customer_statement_wizard__statement_type
+msgid "Müşteri veya tedarikçi ekstresi seçin."
+msgstr "Select customer or vendor statement."
+
+#. module: coflow_customer_statement
+#: model:ir.model.fields,field_description:coflow_customer_statement.field_coflow_customer_statement_wizard__partner_ids
+msgid "Müşteriler / Tedarikçiler"
+msgstr "Customers / Vendors"
+
+#. module: coflow_customer_statement
+#: model_terms:ir.ui.view,arch_db:coflow_customer_statement.view_customer_statement_wizard_form
+msgid "Müşteri / Tedarikçi Ekstresi"
+msgstr "Customer / Vendor Statement"
+
+#. module: coflow_customer_statement
+msgid "Customer Statement: %s"
+msgstr "Customer Statement: %s"
+
+#. module: coflow_customer_statement
+msgid "Period: %s - %s"
+msgstr "Period: %s - %s"
+
+#. module: coflow_customer_statement
+msgid "Company: %s"
+msgstr "Company: %s"
+
+#. module: coflow_customer_statement
+msgid "Document No"
+msgstr "Document No"
+
+#. module: coflow_customer_statement
+msgid "Your Customer Statement"
+msgstr "Your Customer Statement"
+
+#. module: coflow_customer_statement
+msgid "Your Customer Statement - %s"
+msgstr "Your Customer Statement - %s"
+
+#. module: coflow_customer_statement
+msgid "Dear"
+msgstr "Dear"
+
+#. module: coflow_customer_statement
+msgid "Please find your customer statement attached."
+msgstr "Please find your customer statement attached."
+
+#. module: coflow_customer_statement
+msgid "Best regards,"
+msgstr "Best regards,"

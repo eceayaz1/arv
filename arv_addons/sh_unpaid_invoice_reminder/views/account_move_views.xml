@@ -1,0 +1,28 @@
+<?xml version ="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sh_unpaid_invoice_reminder_view_move_form" model="ir.ui.view">
+        <field name="name">sh.unpaid.invoice.reminder.account.move.form</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='other_info']" position="after">
+                <page string="Reminder History">
+                    <field name="sh_remainder_history_ids">
+                        <list>
+                            <field name="sh_mail_date" />
+                            <field name="sh_mail_id" />
+                        </list>
+                        <form string="Reminder History">
+                            <group>
+                                <group>
+                                    <field name="sh_mail_date" />
+                                    <field name="sh_mail_id" />
+                                </group>
+                            </group>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

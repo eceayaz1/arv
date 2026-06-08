@@ -1,0 +1,36 @@
+<odoo>
+    <record id="action_fetch_vomsis_transactions" model="ir.actions.server">
+        <field name="name">Fetch Vomsis Transactions</field>
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="binding_model_id" ref="base.model_res_company"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+if not record.vomsis_start_date or not record.vomsis_end_date:
+    raise UserError("Lütfen Vomsis başlangıç ve bitiş tarihlerini doldurun.")
+
+if (record.vomsis_end_date - record.vomsis_start_date).days > 5:
+    raise UserError("2 tarih arası en fazla 5 gün olabilir.")
+
+env['vomsis.bank.transaction'].action_fetch_vomsis_transactions(
+    record.vomsis_start_date, record.vomsis_end_date)
+        ]]></field>
+    </record>
+
+    <record id="view_company_form_vomsis_button" model="ir.ui.view">
+        <field name="name">res.company.form.vomsis.fetch.button</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet" position="inside">
+                <group string="Vomsis Entegrasyonu">
+                    <field name="vomsis_start_date"/>
+                    <field name="vomsis_end_date"/>
+                    <button name="%(action_fetch_vomsis_transactions)d"
+                            type="action"
+                            string="Fetch Vomsis Transactions"
+                            class="btn-primary"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

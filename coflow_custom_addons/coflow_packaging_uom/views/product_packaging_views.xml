@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="product_packaging_tree_view_coflow" model="ir.ui.view">
+        <field name="name">product.packaging.list.view.coflow</field>
+        <field name="model">product.packaging</field>
+        <field name="inherit_id" ref="product.product_packaging_tree_view"/>
+        <field name="arch" type="xml">
+            <!-- qty ve product_uom_id kolonlarini varsayilan gizle -->
+            <field name="qty" position="replace">
+                <field name="qty" optional="hide"/>
+            </field>
+            <field name="product_uom_id" position="replace">
+                <field name="product_uom_id"
+                       optional="hide"
+                       options="{'no_open': True, 'no_create': True}"
+                       groups="uom.group_uom"/>
+            </field>
+            <!-- Yeni Miktar ve Birim kolonlari -->
+            <field name="barcode" position="before">
+                <field name="packaging_qty" string="Miktar"/>
+                <field name="packaging_uom_id"
+                       string="Birim"
+                       options="{'no_open': True}"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Paketleme popup form view -->
+    <record id="product_packaging_form_view_coflow" model="ir.ui.view">
+        <field name="name">product.packaging.form.view.coflow</field>
+        <field name="model">product.packaging</field>
+        <field name="inherit_id" ref="product.product_packaging_form_view"/>
+        <field name="arch" type="xml">
+            <label for="qty" position="replace">
+                <label for="packaging_qty" string="Saklanan miktar"/>
+            </label>
+            <field name="qty" position="replace">
+                <field name="packaging_qty" string="Miktar"/>
+            </field>
+            <field name="product_uom_id" position="replace">
+                <field name="packaging_uom_id"
+                       string="Birim"
+                       options="{'no_open': True}"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

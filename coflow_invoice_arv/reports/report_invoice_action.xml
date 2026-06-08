@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <data>
+    <record id="action_report_invoice_arv" model="ir.actions.report">
+      <field name="name">Factuur (ARV Style)</field>
+      <field name="model">account.move</field>
+      <field name="report_type">qweb-pdf</field>
+      <field name="report_name">coflow_invoice_arv.report_invoice_arv_document</field>
+      <field name="report_file">coflow_invoice_arv.report_invoice_arv_document</field>
+      <field name="paperformat_id" ref="coflow_invoice_arv.paperformat_arv_a4"/>
+      <field name="print_report_name">
+        (object.name or 'Invoice') + ' - ' + (object.partner_id.display_name or 'Partner')
+      </field>
+    </record>
+  </data>
+</odoo>

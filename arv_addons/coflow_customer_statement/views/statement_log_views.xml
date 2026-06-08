@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ─────────────────────────────────────────────────────────────
+         Gönderim Logu — List View
+         ───────────────────────────────────────────────────────────── -->
+    <record id="view_statement_log_list" model="ir.ui.view">
+        <field name="name">coflow.statement.log.list</field>
+        <field name="model">coflow.statement.log</field>
+        <field name="arch" type="xml">
+            <list string="Ekstre Gönderim Logları"
+                  decoration-danger="state == 'error'"
+                  decoration-success="state == 'sent'"
+                  create="false" edit="false">
+                <field name="send_date"/>
+                <field name="partner_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="log_type_label" string="Tür"/>
+                <field name="followup_level_id"/>
+                <field name="followup_days" string="Gecikme (Gün)"/>
+                <field name="email_to"/>
+                <field name="overdue_amount" sum="Toplam Vadesi Geçmiş"/>
+                <field name="net_balance"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'sent'"
+                       decoration-danger="state == 'error'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ─────────────────────────────────────────────────────────────
+         Gönderim Logu — Form View
+         ───────────────────────────────────────────────────────────── -->
+    <record id="view_statement_log_form" model="ir.ui.view">
+        <field name="name">coflow.statement.log.form</field>
+        <field name="model">coflow.statement.log</field>
+        <field name="arch" type="xml">
+            <form string="Gönderim Log Detayı" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <group string="Gönderim Bilgisi">
+                            <field name="partner_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="send_date"/>
+                            <field name="email_to"/>
+                        </group>
+                        <group string="İçerik">
+                            <field name="log_type_label" string="Tür"/>
+                            <field name="followup_level_id"/>
+                            <field name="followup_days"/>
+                            <field name="overdue_amount"/>
+                            <field name="net_balance"/>
+                            <field name="state" widget="badge"
+                                   decoration-success="state == 'sent'"
+                                   decoration-danger="state == 'error'"/>
+                        </group>
+                    </group>
+                    <group string="Hata Detayı" invisible="state == 'sent'">
+                        <field name="error_message" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ─────────────────────────────────────────────────────────────
+         Gönderim Logu — Search View
+         ───────────────────────────────────────────────────────────── -->
+    <record id="view_statement_log_search" model="ir.ui.view">
+        <field name="name">coflow.statement.log.search</field>
+        <field name="model">coflow.statement.log</field>
+        <field name="arch" type="xml">
+            <search string="Gönderim Loglarını Ara">
+                <field name="partner_id"/>
+                <field name="email_to"/>
+                <filter string="Gönderildi" name="filter_sent" domain="[('state', '=', 'sent')]"/>
+                <filter string="Hata" name="filter_error" domain="[('state', '=', 'error')]"/>
+                <separator/>
+                <filter string="Haftalık Ekstre" name="filter_weekly" domain="[('log_type', '=', 'weekly_statement')]"/>
+                <filter string="Follow-up" name="filter_followup" domain="[('log_type', '=', 'followup')]"/>
+                <separator/>
+                <filter string="Bu Ay" name="filter_this_month"
+                        domain="[('send_date', '&gt;=', (context_today().replace(day=1)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Bu Hafta" name="filter_this_week"
+                        domain="[('send_date', '&gt;=', (context_today() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <group expand="0" string="Grupla">
+                    <filter string="Müşteriye Göre" name="group_by_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Türe Göre" name="group_by_type" context="{'group_by': 'log_type'}"/>
+                    <filter string="Tarihe Göre" name="group_by_date" context="{'group_by': 'send_date:month'}"/>
+                    <filter string="Şirkete Göre" name="group_by_company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ─────────────────────────────────────────────────────────────
+         Gönderim Logu — Graph View
+         ───────────────────────────────────────────────────────────── -->
+    <record id="view_statement_log_graph" model="ir.ui.view">
+        <field name="name">coflow.statement.log.graph</field>
+        <field name="model">coflow.statement.log</field>
+        <field name="arch" type="xml">
+            <graph string="Gönderim İstatistikleri" type="bar">
+                <field name="send_date" interval="month"/>
+                <field name="log_type" type="col"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- ─────────────────────────────────────────────────────────────
+         Action: Gönderim Logları
+         ───────────────────────────────────────────────────────────── -->
+    <record id="action_statement_log" model="ir.actions.act_window">
+        <field name="name">Gönderim Logları</field>
+        <field name="res_model">coflow.statement.log</field>
+        <field name="view_mode">list,form,graph</field>
+        <field name="search_view_id" ref="view_statement_log_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Henüz gönderim logu bulunmuyor</p>
+            <p>Haftalık ekstre ve follow-up gönderimlerinin kayıtları burada görüntülenir.</p>
+        </field>
+    </record>
+
+    <!-- ─────────────────────────────────────────────────────────────
+         Partner Gönderim Logları Action (partner formundan açılır)
+         ───────────────────────────────────────────────────────────── -->
+    <record id="action_partner_statement_logs" model="ir.actions.act_window">
+        <field name="name">Ekstre Gönderim Geçmişi</field>
+        <field name="res_model">coflow.statement.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('partner_id', '=', active_id)]</field>
+        <field name="context">{'default_partner_id': active_id}</field>
+    </record>
+</odoo>

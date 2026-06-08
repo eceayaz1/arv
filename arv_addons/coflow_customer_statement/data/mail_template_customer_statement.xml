@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="email_template_customer_statement" model="mail.template">
+        <field name="name">Customer Statement Email</field>
+        <field name="model_id" ref="model_coflow_customer_statement_wizard"/>
+        <field name="subject">Customer Statement</field>
+        <field name="email_from">{{ object.company_id.email or user.email or '' }}</field>
+        <field name="email_to">{{ object.partner_ids[:1].email or '' }}</field>
+        <field name="lang">{{ object.partner_id.lang or 'en_US' }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html" type="html">
+            <div style="margin: 0; padding: 0;">
+                <t t-set="partner" t-value="object.partner_id"/>
+                <p style="margin: 0 0 16px 0;">
+                    Dear
+                    <t t-if="partner">
+                        <t t-out="' %s,' % partner.name"/>
+                    </t>
+                </p>
+                <p style="margin: 0 0 16px 0;">
+                    Please find your customer statement attached.
+                </p>
+                <p style="margin: 0;">
+                    Best regards,
+                    <br/>
+                    <t t-out="object.company_id.name"/>
+                </p>
+            </div>
+        </field>
+    </record>
+</odoo>

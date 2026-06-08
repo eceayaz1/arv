@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view_coflow_file" model="ir.ui.view">
+        <field name="name">product.template.form.coflow.file</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='general_information']/group" position="inside">
+                <group string="Website Media" groups="website.group_website_designer">
+                    <field
+                        name="product_template_image_ids"
+                        class="o_website_sale_image_list"
+                        context="{'default_name': name}"
+                        mode="kanban"
+                        add-label="Add Media"
+                        nolabel="1"
+                        widget="x2_many_media_viewer"
+                        options="{'convert_to_webp': True}"
+                    />
+                </group>
+                <group string="Website File">
+                    <field name="coflow_product_file" filename="coflow_product_file_name"/>
+                    <field name="coflow_product_file_name" invisible="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

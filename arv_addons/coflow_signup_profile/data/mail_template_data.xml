@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="mail_template_signup_pending" model="mail.template">
+            <field name="name">Coflow: Business Signup Pending Approval</field>
+            <field name="model_id" ref="base.model_res_users"/>
+            <field name="subject">Je accountaanvraag is ontvangen</field>
+            <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="email_to">{{ object.email_formatted }}</field>
+            <field name="body_html" type="html">
+                <table border="0" cellpadding="0" cellspacing="0" style="width:100%; background:#f4f4f4; font-family:Arial, sans-serif; color:#1f2937;">
+                    <tr>
+                        <td align="center" style="padding:32px 16px;">
+                            <table border="0" cellpadding="0" cellspacing="0" width="760" style="max-width:760px; width:100%;">
+                                <tr>
+                                    <td align="center" style="padding-bottom:24px;">
+                                        <img t-attf-src="/logo.png?company={{ object.company_id.id }}" t-att-alt="object.company_id.name" style="max-height:72px; width:auto;"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="background:#ffffff; padding:44px 46px;">
+                                        <h1 style="margin:0 0 28px; font-size:34px; line-height:1.2; color:#0b2444; font-weight:700;">Je accountaanvraag is ontvangen</h1>
+                                        <p style="margin:0 0 28px; font-size:18px; line-height:1.8;">Hallo <t t-out="object.partner_id.coflow_first_name or object.name"/>,</p>
+                                        <p style="margin:0 0 28px; font-size:18px; line-height:1.8;">Bedankt dat je een zakelijke account hebt aangevraagd op ons bestelportaal.</p>
+                                        <p style="margin:0; font-size:18px; line-height:1.8;">We gaan je account controleren. Zodra wij je aanvraag hebben goedgekeurd, ontvang je direct een bevestigingsmail met de link om in te loggen.</p>
+                                        <p style="margin:40px 0 0; font-size:18px; line-height:1.8;">Met vriendelijke groet,<br/>Team Vadelo</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="background:#0b2444; padding:34px 46px; color:#ffffff;">
+                                        <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                                            <tr>
+                                                <td valign="top" width="33%" style="font-size:16px; line-height:1.7;">
+                                                    <strong>Vadelo</strong><br/>
+                                                    Schellingstraat 22<br/>
+                                                    4879 NK Etten-Leur
+                                                </td>
+                                                <td valign="top" width="33%" style="font-size:16px; line-height:1.7;">
+                                                    <strong>Contact</strong><br/>
+                                                    +31 (0)85 - 744 11 07<br/>
+                                                    contact@vadelo.nl
+                                                </td>
+                                                <td valign="top" width="33%" style="font-size:16px; line-height:1.7;">
+                                                    <strong>Handige links</strong><br/>
+                                                    <a t-att-href="object.get_base_url() + '/contactus'" style="color:#ffffff; text-decoration:none;">Contact</a><br/>
+                                                    <a t-att-href="object.get_base_url() + '/web/login'" style="color:#ffffff; text-decoration:none;">Inloggen</a>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </field>
+            <field name="lang">{{ object.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <record id="mail_template_signup_approved" model="mail.template">
+            <field name="name">Coflow: Business Signup Approved</field>
+            <field name="model_id" ref="base.model_res_users"/>
+            <field name="subject">Je account is goedgekeurd</field>
+            <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="email_to">{{ object.email_formatted }}</field>
+            <field name="body_html" type="html">
+                <table border="0" cellpadding="0" cellspacing="0" style="width:100%; background:#f4f4f4; font-family:Arial, sans-serif; color:#1f2937;">
+                    <tr>
+                        <td align="center" style="padding:32px 16px;">
+                            <table border="0" cellpadding="0" cellspacing="0" width="760" style="max-width:760px; width:100%;">
+                                <tr>
+                                    <td align="center" style="padding-bottom:24px;">
+                                        <img t-attf-src="/logo.png?company={{ object.company_id.id }}" t-att-alt="object.company_id.name" style="max-height:72px; width:auto;"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="background:#ffffff; padding:44px 46px;">
+                                        <h1 style="margin:0 0 28px; font-size:34px; line-height:1.2; color:#0b2444; font-weight:700;">Je account is goedgekeurd</h1>
+                                        <p style="margin:0 0 28px; font-size:18px; line-height:1.8;">Hallo <t t-out="object.partner_id.coflow_first_name or object.name"/>,</p>
+                                        <p style="margin:0 0 28px; font-size:18px; line-height:1.8;">Je zakelijke account is goedgekeurd. Via onderstaande knop kun je je account activeren en daarna inloggen op ons bestelportaal.</p>
+                                        <div style="margin:0 0 32px;">
+                                            <a t-att-href="object.partner_id.with_context(relative_url=False)._get_signup_url()" style="display:inline-block; background:#0b2444; color:#ffffff; text-decoration:none; padding:14px 24px; font-size:16px; font-weight:700;">Activeer account</a>
+                                        </div>
+                                        <p style="margin:0; font-size:18px; line-height:1.8;">Met vriendelijke groet,<br/>Team Vadelo</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="background:#0b2444; padding:34px 46px; color:#ffffff;">
+                                        <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                                            <tr>
+                                                <td valign="top" width="33%" style="font-size:16px; line-height:1.7;">
+                                                    <strong>Vadelo</strong><br/>
+                                                    Schellingstraat 22<br/>
+                                                    4879 NK Etten-Leur
+                                                </td>
+                                                <td valign="top" width="33%" style="font-size:16px; line-height:1.7;">
+                                                    <strong>Contact</strong><br/>
+                                                    +31 (0)85 - 744 11 07<br/>
+                                                    contact@vadelo.nl
+                                                </td>
+                                                <td valign="top" width="33%" style="font-size:16px; line-height:1.7;">
+                                                    <strong>Handige links</strong><br/>
+                                                    <a t-att-href="object.get_base_url() + '/contactus'" style="color:#ffffff; text-decoration:none;">Contact</a><br/>
+                                                    <a t-att-href="object.get_base_url() + '/web/login'" style="color:#ffffff; text-decoration:none;">Inloggen</a>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </field>
+            <field name="lang">{{ object.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+    </data>
+</odoo>

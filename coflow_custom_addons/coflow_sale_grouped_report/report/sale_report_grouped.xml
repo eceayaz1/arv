@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Satış siparişi raporu - Gruplu ürün görünümü
+        Ardışık aynı ürün → TEK SATIR
+        Başlık: Ürün Adı | Vergiler | Miktar | Birim Fiyat | Toplam | Miktar | Birim Fiyat | Toplam | ...
+    -->
+    <template id="report_saleorder_document_grouped" inherit_id="sale.report_saleorder_document">
+
+        <!-- Orijinal satır tablosunu tamamen değiştir -->
+        <xpath expr="//table[contains(@class,'o_main_table')]" position="replace">
+
+            <t t-set="grouped_lines" t-value="doc._get_grouped_lines_for_report()"/>
+            <t t-set="max_slots"     t-value="doc._get_max_group_size()"/>
+
+            <table class="o_has_total_table table o_main_table table-borderless">
+
+                <!-- ═══════════════ BAŞLIKLAR ═══════════════ -->
+                <thead style="display: table-row-group">
+                    <tr>
+                        <th class="text-start">Omschrijving</th>
+                        <th class="text-end text-nowrap">BTW</th>
+                        <!-- Her fiyat slotu için üç başlık tekrar eder -->
+                        <t t-foreach="range(max_slots)" t-as="slot">
+                            <th class="text-end text-nowrap">Aantal</th>
+                            <th class="text-end text-nowrap">Prijs/stuk</th>
+                            <th class="text-end text-nowrap">Bedrag</th>
+                        </t>
+                    </tr>
+                </thead>
+
+                <!-- ═══════════════ VERİ SATIRLARI ═══════════════ -->
+                <tbody class="sale_tbody">
+                    <t t-foreach="grouped_lines" t-as="group">
+
+                        <!-- Bölüm / Not / Combo -->
+                        <t t-if="group['type'] == 'special'">
+                            <t t-set="sp_line" t-value="group['line']"/>
+                            <tr t-att-class="
+                                'fw-bold o_line_section' if (sp_line.display_type == 'line_section' or sp_line.product_type == 'combo')
+                                else 'fst-italic o_line_note' if sp_line.display_type == 'line_note'
+                                else ''">
+                                <!-- 2 sabit sütun + her slot için 3 sütun -->
+                                <td t-att-colspan="2 + max_slots * 3">
+                                    <span t-field="sp_line.name"/>
+                                </td>
+                            </tr>
+                        </t>
+
+                        <!-- Ürün grubu -->
+                        <t t-elif="group['type'] == 'product'">
+                            <t t-set="first_line"   t-value="group['lines'][0]"/>
+                            <t t-set="taxes_label"  t-value="', '.join([(tx.invoice_label or tx.name) for tx in first_line.tax_id])"/>
+
+                            <tr>
+                                <!-- Ürün adı -->
+                                <td class="text-start">
+                                    <span t-field="first_line.name"/>
+                                </td>
+
+                                <!-- Vergiler (ilk satırdan alınır) -->
+                                <td class="text-end text-nowrap">
+                                    <span t-out="taxes_label"/>
+                                </td>
+
+                                <!-- Fiyat slotları -->
+                                <t t-foreach="range(max_slots)" t-as="slot">
+                                    <t t-if="slot &lt; len(group['lines'])">
+                                        <t t-set="gline" t-value="group['lines'][slot]"/>
+                                        <td class="text-end text-nowrap">
+                                            <span t-field="gline.product_uom_qty"/>&#160;<span t-field="gline.product_uom"/>
+                                        </td>
+                                        <td class="text-end text-nowrap">
+                                            <span t-field="gline.price_unit"/>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-field="gline.price_subtotal"/>
+                                        </td>
+                                    </t>
+                                    <t t-else="">
+                                        <td/><td/><td/>
+                                    </t>
+                                </t>
+                            </tr>
+                        </t>
+
+                    </t>
+                </tbody>
+
+            </table>
+        </xpath>
+
+    </template>
+</odoo>

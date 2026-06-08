@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="product_file_link" inherit_id="website_sale.product" name="Product File Link">
+        <xpath expr="//div[@id='product_documents']" position="before">
+            <div t-if="product.coflow_product_file" id="coflow_product_file" class="my-2">
+                <h5>Documenten</h5>
+                <div>
+                    <a t-att-href="'/web/content/product.template/%s/coflow_product_file/%s?download=true' % (product.id, product.coflow_product_file_name or 'document')" target="_blank">
+                        <i class="fa fa-download"/>
+                        <t t-esc="product.coflow_product_file_name or 'Document'"/>
+                    </a>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

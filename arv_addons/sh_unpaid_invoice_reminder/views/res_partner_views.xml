@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <!--     Boolean Field in res partner     -->
+    <record id="sh_res_partner_account_unpaid_invoice_reminder_form_inherit" model="ir.ui.view">
+        <field name="name">res.partner.form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form" />
+        <field name="arch" type="xml">
+            <field name="vat" position="after">
+                <field name="sh_no_mail" />
+            </field>
+        </field>
+    </record>
+
+</odoo>

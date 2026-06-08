@@ -1,0 +1,505 @@
+body:has(.oe_signup_form),
+body:has(.oe_login_form),
+body:has(.oe_reset_password_form) {
+    background: #fff !important;
+}
+
+.oe_login_form,
+.oe_signup_form,
+.oe_reset_password_form {
+    max-width: 600px;
+    position: relative;
+    margin: 50px auto;
+    background: #fff;
+}
+
+body:has(.coflow-login-page) .oe_website_login_container {
+    min-height: calc(100vh - 160px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+}
+
+.coflow-login-page {
+    width: 100%;
+    max-width: 1280px;
+    color: #0e2a47;
+}
+
+.coflow-login-page__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.03fr) minmax(320px, 0.97fr);
+    background: #fff;
+}
+
+.coflow-login-page__panel {
+    padding: 56px 56px 44px;
+}
+
+.coflow-login-page__panel--login {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid #dfe5ec;
+}
+
+.coflow-login-page__panel--login > * {
+    width: 100%;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.coflow-login-page__panel--login owl-component[name="web.user_switch"] {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto 28px;
+}
+
+.coflow-login-page__panel--login .o_user_switch.oe_login_form {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    background: transparent;
+}
+
+.coflow-login-page__panel--login .o_user_switch .list-group {
+    width: 100%;
+}
+
+.coflow-login-page__panel--login .o_user_switch .list-group-item,
+.coflow-login-page__panel--login .o_user_switch .btn {
+    width: 100%;
+}
+
+.coflow-login-page__panel h1,
+.coflow-login-page__panel h2 {
+    margin: 0 0 18px;
+    font-size: clamp(2.3rem, 4vw, 3.6rem);
+    line-height: 1.05;
+    font-weight: 700;
+    color: #0b2848;
+}
+
+.coflow-login-page__intro,
+.coflow-login-page__benefits-title {
+    margin: 0 0 30px;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #304861;
+}
+
+.coflow-login-form {
+    max-width: none;
+    margin: 0;
+}
+
+.coflow-login-form .form-label {
+    margin-bottom: 10px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #24384d;
+}
+
+.coflow-login-form .form-control {
+    min-height: 64px;
+    border: 1px solid #d7dee7;
+    border-radius: 4px;
+    padding: 16px 18px;
+    font-size: 1rem;
+    box-shadow: none;
+}
+
+.coflow-login-form .form-control:focus {
+    border-color: #0b2848;
+    box-shadow: 0 0 0 3px rgba(11, 40, 72, 0.08);
+}
+
+.coflow-login-form__password {
+    position: relative;
+}
+
+.coflow-login-form__password .form-control {
+    padding-right: 56px;
+}
+
+.coflow-login-form__toggle {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: #1a3653;
+    font-size: 1.3rem;
+    line-height: 1;
+    padding: 4px;
+}
+
+.coflow-login-form__remember {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin: 8px 0 28px;
+    font-size: 0.98rem;
+    color: #304861;
+    cursor: pointer;
+}
+
+.coflow-login-form__remember input {
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    accent-color: #264f96;
+}
+
+.coflow-login-form__actions {
+    display: grid;
+    gap: 12px;
+    padding-top: 0;
+}
+
+.coflow-login-form__actions .btn-primary {
+    min-height: 74px;
+    border: 0;
+    border-radius: 0;
+    background: black;
+    font-size: 1.08rem;
+    font-weight: 700;
+}
+
+.coflow-login-form__actions .btn-primary:hover,
+.coflow-login-form__actions .btn-primary:focus {
+    background: #111;
+}
+
+.coflow-login-form__footer {
+    padding-top: 22px;
+    text-align: center;
+}
+
+.coflow-login-form__footer a {
+    color: #0b2848;
+    font-size: 0.98rem;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+.coflow-login-page__benefits {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.coflow-login-page__benefits li {
+    position: relative;
+    margin-bottom: 26px;
+    padding-left: 38px;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #304861;
+}
+
+.coflow-login-page__benefits li::before {
+    content: "\f00c";
+    position: absolute;
+    top: 2px;
+    left: 0;
+    font-family: FontAwesome;
+    font-size: 1.35rem;
+    color: #89c93a;
+}
+
+.coflow-login-page__signup-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 120px;
+}
+
+.coflow-login-page__signup-actions .btn {
+    min-height: 76px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #16314e;
+    border-radius: 0;
+    color: #0b2848;
+    background: #fff;
+    font-size: 1.02rem;
+    font-weight: 700;
+}
+
+.coflow-login-page__signup-actions .btn:hover,
+.coflow-login-page__signup-actions .btn:focus {
+    background: #f3f6fa;
+    color: #0b2848;
+    border-color: #0b2848;
+}
+
+body:has(.coflow-signup-page) .oe_website_login_container {
+    padding: 24px 24px 56px;
+}
+
+.coflow-signup-page {
+    width: 50%;
+    max-width: 980px;
+    margin: 0 auto;
+    color: #0e2a47;
+}
+
+.coflow-signup-page__header {
+    margin-bottom: 44px;
+}
+
+.coflow-signup-page__header h1 {
+    margin: 0 0 8px;
+    font-size: clamp(2.4rem, 4vw, 1.5rem);
+    line-height: 1.05;
+    font-weight: 700;
+    color: #0b2848;
+}
+
+.coflow-signup-page__header p,
+.coflow-signup-section p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: #304861;
+}
+
+.coflow-signup-section {
+    margin-bottom: 42px;
+}
+
+.coflow-signup-section--company {
+    padding: 24px 20px 18px;
+    background: #f5f5f6;
+}
+
+.coflow-signup-section h2,
+.coflow-signup-section .h2 {
+    margin: 0 0 22px;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    line-height: 1.1;
+    font-weight: 700;
+    color: #0b2848;
+}
+
+.coflow-signup-page label,
+.coflow-signup-section label,
+.coflow-signup-page .form-label {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #24384d;
+}
+
+.coflow-signup-page label span,
+.coflow-signup-section label span {
+    font-weight: 400;
+    color: #8c949d;
+}
+
+.coflow-signup-page .form-control,
+.coflow-signup-page .form-select {
+    min-height: 31px;
+    border: 1px solid #d7dee7;
+    border-radius: 4px;
+    padding: 13px 15px;
+    font-size: 1rem;
+    box-shadow: none;
+}
+
+.coflow-signup-page .form-control:focus,
+.coflow-signup-page .form-select:focus {
+    border-color: #0b2848;
+    box-shadow: 0 0 0 3px rgba(11, 40, 72, 0.08);
+}
+
+.coflow-signup-check {
+    margin-top: 10px;
+}
+
+.coflow-signup-check__option {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 0;
+    cursor: pointer;
+    font-size: 0.98rem;
+    font-weight: 400;
+    color: #304861;
+}
+
+.coflow-signup-check__option input {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: #264f96;
+}
+
+.coflow-signup-check--newsletter {
+    margin-top: 8px;
+    margin-bottom: 48px;
+}
+
+.coflow-signup-shipping-card {
+    margin-top: 24px;
+    padding: 32px;
+    background: #f3f3f3;
+}
+
+.coflow-signup-shipping-card h2 {
+    margin-bottom: 28px;
+    color: #0b2848;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.coflow-signup-page__actions {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 28px;
+}
+
+.coflow-signup-page__back {
+    color: #0b2848;
+    font-size: 0.98rem;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+.coflow-signup-page__submit {
+    min-width: 304px;
+}
+
+.coflow-signup-page__submit .btn-primary {
+    min-height: 78px;
+    width: 100%;
+    border: 0;
+    border-radius: 0;
+    background: black;
+    font-size: 1.08rem;
+    font-weight: 700;
+}
+
+.coflow-signup-page__submit .btn-primary:hover,
+.coflow-signup-page__submit .btn-primary:focus {
+    background: #111;
+}
+
+.coflow-signup-page--zakelijk {
+    font-size: 0.95rem;
+}
+
+.coflow-signup-page--zakelijk .coflow-signup-page__header h1 {
+    font-size: clamp(1.7rem, 2.4vw, 2.35rem);
+}
+
+.coflow-signup-page--zakelijk .coflow-signup-page__header p,
+.coflow-signup-page--zakelijk .coflow-signup-section p {
+    font-size: 0.95rem;
+}
+
+.coflow-signup-page--zakelijk .coflow-signup-section h2,
+.coflow-signup-page--zakelijk .coflow-signup-section .h2 {
+    font-size: clamp(1rem, 3vw, 1.5rem);
+}
+
+.coflow-signup-page--zakelijk label,
+.coflow-signup-page--zakelijk .form-label {
+    font-size: 0.92rem;
+}
+
+.coflow-signup-page--zakelijk .form-control,
+.coflow-signup-page--zakelijk .form-select {
+    min-height: 46px;
+    padding: 9px 12px;
+    font-size: 0.9rem;
+}
+
+.coflow-signup-page--zakelijk .coflow-signup-check__option {
+    font-size: 0.94rem;
+}
+
+.coflow-signup-page--zakelijk .coflow-signup-page__submit .btn-primary {
+    min-height: 60px;
+    font-size: 0.98rem;
+}
+
+@media (max-width: 991.98px) {
+    .coflow-login-page__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .coflow-login-page__panel {
+        padding: 36px 24px;
+    }
+
+    .coflow-login-page__panel--login {
+        border-right: 0;
+        border-bottom: 1px solid #dfe5ec;
+    }
+
+    .coflow-login-page__signup-actions {
+        margin-top: 40px;
+    }
+
+    .coflow-signup-page__actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .coflow-signup-page__submit {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    body:has(.coflow-login-page) .oe_website_login_container {
+        padding: 20px 12px;
+    }
+
+    .coflow-login-page__panel h1,
+    .coflow-login-page__panel h2 {
+        font-size: 2rem;
+    }
+
+    .coflow-login-page__signup-actions {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .coflow-login-form__actions .btn-primary,
+    .coflow-login-page__signup-actions .btn {
+        min-height: 64px;
+    }
+
+    body:has(.coflow-signup-page) .oe_website_login_container {
+        padding: 20px 12px 40px;
+    }
+
+    .coflow-signup-page__header {
+        margin-bottom: 32px;
+    }
+
+    .coflow-signup-section {
+        margin-bottom: 32px;
+    }
+
+    .coflow-signup-shipping-card {
+        padding: 24px 20px;
+    }
+
+    .coflow-signup-page__submit .btn-primary {
+        min-height: 66px;
+    }
+}

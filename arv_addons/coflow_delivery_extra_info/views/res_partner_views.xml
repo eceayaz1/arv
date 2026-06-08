@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_inherit_delivery_extra_info" model="ir.ui.view">
+        <field name="name">res.partner.form.delivery.extra.info</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group[1]" position="after">
+                <group string="Delivery Defaults">
+                    <field name="delivery_time_window" placeholder="e.g. 09:00 - 12:00"/>
+                    <field name="delivery_has_forklift"/>
+                    <field name="delivery_contact_phone"/>
+                    <field name="delivery_note" placeholder="Default note for this contact's deliveries..."/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

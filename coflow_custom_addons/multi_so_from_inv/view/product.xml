@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data>
+    <record id="action_view_multi_so_from_inv" model="ir.actions.server">
+        <field name="name">Create SO</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="state">code</field>
+        <field name="code">
+        if records:
+            records.create_multi_so()
+        </field>
+    </record>
+
+</data>
+</odoo>

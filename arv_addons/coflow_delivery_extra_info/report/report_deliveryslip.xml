@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_delivery_document_inherit_extra_info" inherit_id="stock.report_delivery_document">
+        <xpath expr="//div[hasclass('page')]/h2" position="before">
+            <div t-if="o.picking_type_id.code == 'outgoing'" id="delivery_extra_info_above_title" style="clear: both; margin: 0 0 16px 0;">
+                <strong style="display: block; margin-bottom: 8px;">Delivery Details</strong>
+                <div t-if="o.delivery_time_window" style="margin-bottom: 6px;">
+                    <strong>Delivery Time Window:</strong>
+                    <span t-field="o.delivery_time_window" class="m-0"/>
+                </div>
+                <div style="margin-bottom: 6px;">
+                    <strong>Forklift Available:</strong>
+                    <span class="m-0" t-esc="'Yes' if o.delivery_has_forklift else 'No'"/>
+                </div>
+                <div t-if="o.delivery_contact_phone" style="margin-bottom: 6px;">
+                    <strong>Delivery Contact Phone:</strong>
+                    <span t-field="o.delivery_contact_phone" class="m-0"/>
+                </div>
+                <div t-if="o.delivery_note" style="margin-bottom: 6px;">
+                    <strong>Delivery Note:</strong>
+                    <div t-field="o.delivery_note" class="m-0"/>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="report_picking_inherit_extra_info" inherit_id="stock.report_picking">
+        <xpath expr="//div[hasclass('page')]/div[hasclass('row') and hasclass('mt16') and hasclass('mb16')]" position="before">
+            <div t-if="o.picking_type_id.code == 'outgoing'" id="delivery_extra_info_above_operation_title" style="clear: both; margin: 0 0 16px 0;">
+                <strong style="display: block; margin-bottom: 8px;">Delivery Details</strong>
+                <div t-if="o.delivery_time_window" style="margin-bottom: 6px;">
+                    <strong>Delivery Time Window:</strong>
+                    <span t-field="o.delivery_time_window"/>
+                </div>
+                <div style="margin-bottom: 6px;">
+                    <strong>Forklift Available:</strong>
+                    <span t-esc="'Yes' if o.delivery_has_forklift else 'No'"/>
+                </div>
+                <div t-if="o.delivery_contact_phone" style="margin-bottom: 6px;">
+                    <strong>Delivery Contact Phone:</strong>
+                    <span t-field="o.delivery_contact_phone"/>
+                </div>
+                <div t-if="o.delivery_note" style="margin-bottom: 6px;">
+                    <strong>Delivery Note:</strong>
+                    <div t-field="o.delivery_note"/>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

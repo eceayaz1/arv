@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ─────────────────────────────────────────────────────────────
+         Ekstre Ayarları — Form View
+         ───────────────────────────────────────────────────────────── -->
+    <record id="view_statement_config_form" model="ir.ui.view">
+        <field name="name">coflow.statement.config.form</field>
+        <field name="model">coflow.statement.config</field>
+        <field name="arch" type="xml">
+            <form string="Müşteri Ekstre Ayarları">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="company_id" readonly="1"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Şirket" groups="base.group_multi_company">
+                            <field name="company_id"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <!-- Tab 1: Haftalık Ekstre -->
+                        <page string="Haftalık Ekstre Gönderimi" name="weekly">
+                            <group>
+                                <group string="Genel">
+                                    <field name="weekly_statement_active" widget="boolean_toggle"/>
+                                    <field name="weekly_day"
+                                           invisible="not weekly_statement_active"/>
+                                    <field name="statement_months"
+                                           invisible="not weekly_statement_active"/>
+                                </group>
+                                <group string="Filtreler">
+                                    <field name="only_debtors" widget="boolean_toggle"
+                                           invisible="not weekly_statement_active"/>
+                                    <field name="min_balance"
+                                           invisible="not weekly_statement_active"/>
+                                </group>
+                            </group>
+                            <group string="E-posta Şablonu" invisible="not weekly_statement_active">
+                                <group>
+                                    <field name="statement_email_template_id"
+                                           domain="[('model', '=', 'coflow.customer.statement.wizard')]"
+                                           help="Boş bırakılırsa varsayılan şablon kullanılır"/>
+                                </group>
+                            </group>
+                            <div class="alert alert-info" role="alert"
+                                 invisible="not weekly_statement_active">
+                                <strong>Nasıl çalışır?</strong> Sistem her gün kontrol yapar.
+                                Seçilen güne gelindiğinde tüm uygun müşterilere PDF ekstre gönderilir.
+                                Müşteri kartında <em>Otomatik Ekstre Gönderimi Durdur</em> seçiliyse
+                                o müşteriye gönderilmez.
+                            </div>
+                        </page>
+
+                        <!-- Tab 2: Follow-up -->
+                        <page string="Follow-up Hatırlatmaları" name="followup">
+                            <group>
+                                <group string="Genel">
+                                    <field name="followup_active" widget="boolean_toggle"/>
+                                </group>
+                            </group>
+                            <div class="alert alert-info" role="alert">
+                                <strong>Follow-up Seviyeleri</strong> menüsünden gecikme günlerini ve
+                                mail içeriklerini düzenleyebilirsiniz. Sistem her gün vadesi geçmiş
+                                müşterileri tarar ve uygun seviyedeki hatırlatmayı gönderir.
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ─────────────────────────────────────────────────────────────
+         Ekstre Ayarları — List View
+         ───────────────────────────────────────────────────────────── -->
+    <record id="view_statement_config_list" model="ir.ui.view">
+        <field name="name">coflow.statement.config.list</field>
+        <field name="model">coflow.statement.config</field>
+        <field name="arch" type="xml">
+            <list string="Ekstre Ayarları">
+                <field name="company_id"/>
+                <field name="weekly_statement_active" widget="boolean"/>
+                <field name="weekly_day"/>
+                <field name="only_debtors" widget="boolean"/>
+                <field name="min_balance"/>
+                <field name="followup_active" widget="boolean"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ─────────────────────────────────────────────────────────────
+         Action: Ekstre Ayarları
+         ───────────────────────────────────────────────────────────── -->
+    <record id="action_statement_config" model="ir.actions.act_window">
+        <field name="name">Ekstre Ayarları</field>
+        <field name="res_model">coflow.statement.config</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Ayar kaydı oluşturmak için tıklayın
+            </p>
+            <p>Her şirket için haftalık ekstre ve follow-up ayarlarını buradan yönetin.</p>
+        </field>
+    </record>
+</odoo>

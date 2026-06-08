@@ -1,0 +1,1426 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_user_sign_in_arv" inherit_id="portal.user_sign_in" name="ARV Public Account Dropdown">
+        <xpath expr="//li" position="replace">
+            <li t-nocache="Profile session and user group can change unrelated to parent caches."
+                t-nocache-_item_class="_item_class"
+                t-nocache-_link_class="_link_class"
+                groups="base.group_public" t-attf-class="#{_item_class} o_no_autohide_item dropdown">
+                <a href="#" role="button" data-bs-toggle="dropdown" aria-label="Account" t-attf-class="dropdown-toggle #{_link_class}">
+                    <i class="fa fa-user-o"/>
+                    <span t-if="request.session.profile_session" class="text-success fa fa-circle ms-1"/>
+                </a>
+                <div class="dropdown-menu js_usermenu arv-account-dropdown dropdown-menu-end" role="menu">
+                    <a href="/web/login" role="menuitem" class="dropdown-item">Inloggen</a>
+                </div>
+            </li>
+        </xpath>
+    </template>
+
+    <template id="portal_user_sign_in_redirect_arv" inherit_id="portal.user_sign_in_redirect" name="ARV Public Account Dropdown Redirect">
+        <xpath expr="//li" position="replace">
+            <li t-nocache="Profile session and user group can change unrelated to parent caches."
+                t-nocache-_item_class="_item_class"
+                t-nocache-_link_class="_link_class"
+                groups="base.group_public" t-attf-class="#{_item_class} o_no_autohide_item dropdown">
+                <a href="#" role="button" data-bs-toggle="dropdown" aria-label="Account" t-attf-class="dropdown-toggle #{_link_class}">
+                    <i class="fa fa-user-o"/>
+                    <span t-if="request.session.profile_session" class="text-success fa fa-circle ms-1"/>
+                </a>
+                <div class="dropdown-menu js_usermenu arv-account-dropdown dropdown-menu-end" role="menu">
+                    <a href="/web/login" role="menuitem" class="dropdown-item">Inloggen</a>
+                </div>
+            </li>
+        </xpath>
+    </template>
+
+    <template id="portal_user_dropdown_arv" inherit_id="portal.user_dropdown" name="ARV Account Dropdown">
+        <xpath expr="//a[@id='o_logout']/parent::div" position="replace">
+            <div t-attf-class="dropdown-menu js_usermenu arv-account-dropdown #{_dropdown_menu_class}" role="menu">
+                <a href="/my" role="menuitem" class="dropdown-item">Mijn account</a>
+                <a href="/my/orders" role="menuitem" class="dropdown-item">Mijn orders</a>
+                <a href="/my/order-lists" role="menuitem" class="dropdown-item">Mijn bestellijsten</a>
+                <div class="dropdown-divider"/>
+                <a t-attf-href="/web/session/logout?redirect=/" role="menuitem" id="o_logout" class="dropdown-item">Uitloggen</a>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="layout_inherit" inherit_id="website.layout" name="ARV Layout">
+        <xpath expr="//head" position="inside">
+            <link rel="stylesheet" href="/theme_arv_ecommerce/static/src/css/theme.css"/>
+        </xpath>
+        <xpath expr="//body" position="attributes">
+            <attribute name="class" add="arv-theme" separator=" "/>
+        </xpath>
+        <xpath expr="//header" position="replace">
+            <header id="top" class="arv-site-header">
+                <div class="arv-header-main">
+                    <div class="container">
+                        <div class="arv-header-row">
+                            <t t-call="website.placeholder_header_brand">
+                                <t t-set="_link_class" t-value="'arv-brand'"/>
+                            </t>
+                            <form action="/shop" method="get" class="arv-search" t-nocache="Search input should reflect the current query only.">
+                                <i class="fa fa-search"/>
+                                <input type="search" name="search" placeholder="Waar ben je naar op zoek?" t-att-value="request.params.get('search', '')"/>
+                            </form>
+                            <div class="arv-header-links">
+                                <a href="/contactus">Contact</a>
+                                <a href="/page/over-advion">Over ARV</a>
+                            </div>
+                            <ul class="arv-header-icons list-unstyled mb-0">
+                                <t t-call="portal.placeholder_user_sign_in">
+                                    <t t-set="_link_class" t-value="'arv-header-icon-link'"/>
+                                </t>
+                                <t t-call="portal.user_dropdown">
+                                    <t t-set="_icon" t-value="True"/>
+                                    <t t-set="_user_name" t-value="False"/>
+                                    <t t-set="_item_class" t-value="'dropdown'"/>
+                                    <t t-set="_link_class" t-value="'arv-header-icon-link border-0'"/>
+                                    <t t-set="_dropdown_menu_class" t-value="'dropdown-menu-end'"/>
+                                </t>
+                                <t t-call="website_sale_wishlist.header_wishlist_link">
+                                    <t t-set="_icon" t-value="True"/>
+                                    <t t-set="_item_class" t-value="'arv-header-icon-item'"/>
+                                    <t t-set="_link_class" t-value="'arv-header-icon-link'"/>
+                                    <t t-set="_badge_class" t-value="'position-absolute top-0 end-0 mt-n1 me-n1 rounded-pill'"/>
+                                </t>
+                                <t t-call="website_sale.header_cart_link">
+                                    <t t-set="_icon" t-value="True"/>
+                                    <t t-set="_item_class" t-value="'arv-header-icon-item'"/>
+                                    <t t-set="_link_class" t-value="'arv-header-icon-link'"/>
+                                    <t t-set="_badge_class" t-value="'position-absolute top-0 end-0 mt-n1 me-n1 rounded-pill'"/>
+                                </t>
+                                <li class="arv-header-icon-item d-lg-none">
+                                    <button class="arv-hamburger arv-header-icon-link border-0 bg-transparent" type="button" aria-label="Menu openen" aria-expanded="false" id="arvHamburger">
+                                        <span class="arv-hamburger-bar"/>
+                                        <span class="arv-hamburger-bar"/>
+                                        <span class="arv-hamburger-bar"/>
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="arv-nav-strip" id="arvNavStrip">
+                    <div class="arv-nav-mobile-header d-lg-none">
+                        <span class="fw-bold text-white">Menu</span>
+                        <button class="arv-nav-close border-0 bg-transparent text-white p-0" type="button" aria-label="Menu sluiten" id="arvNavClose">
+                            <i class="fa fa-times fa-lg"/>
+                        </button>
+                    </div>
+                    <div class="container">
+                        <t t-set="arv_main_categories"
+                           t-value="request.env['product.public.category'].sudo().search([('parent_id', '=', False)], order='sequence, name')"/>
+                        <t t-set="arv_nav_tags"
+                           t-value="request.env['product.tag'].sudo().search([('visible_on_ecommerce', '=', True)], order='name')"/>
+                        <t t-set="arv_actie_tag"
+                           t-value="arv_nav_tags.filtered(lambda t: (t.name or '').strip().lower() in ['actie', 'sale', 'sales', 'discount', 'indirim'])[:1]"/>
+                        <nav class="arv-main-nav" aria-label="Shop categories">
+                            <t t-foreach="arv_main_categories" t-as="category">
+                                <t t-set="children" t-value="category.child_id.sorted('sequence')"/>
+                                <div t-attf-class="arv-main-nav-item#{' has-children' if children else ''}">
+                                    <a class="arv-main-nav-link"
+                                       t-att-href="'/shop?category=%s' % category.id">
+                                        <span t-out="category.name"/>
+                                        <i t-if="children" class="fa fa-angle-down" aria-hidden="true"/>
+                                    </a>
+                                    <div t-if="children" class="arv-sub-nav" role="menu">
+                                        <t t-foreach="children" t-as="child">
+                                            <t t-set="grandchildren" t-value="child.child_id.sorted('sequence')"/>
+                                            <div class="arv-sub-nav-group level-0">
+                                                <a class="arv-sub-nav-link is-parent level-0"
+                                                   t-att-href="'/shop?category=%s' % child.id"
+                                                   t-out="child.name"/>
+                                                <t t-foreach="grandchildren" t-as="grandchild">
+                                                    <t t-set="great_grandchildren" t-value="grandchild.child_id.sorted('sequence')"/>
+                                                    <a class="arv-sub-nav-link level-1"
+                                                       t-att-href="'/shop?category=%s' % grandchild.id"
+                                                       t-out="grandchild.name"/>
+                                                    <a t-foreach="great_grandchildren"
+                                                       t-as="great_grandchild"
+                                                       class="arv-sub-nav-link level-2"
+                                                       t-att-href="'/shop?category=%s' % great_grandchild.id"
+                                                       t-out="great_grandchild.name"/>
+                                                </t>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </t>
+                            <div class="arv-main-nav-item arv-main-nav-item-tag">
+                                <a class="arv-main-nav-link"
+                                   t-att-href="'/shop?tags=%s' % arv_actie_tag.id if arv_actie_tag else '/shop?search=Actie'">
+                                    <span>Actie</span>
+                                </a>
+                            </div>
+                        </nav>
+                    </div>
+                </div>
+                <div class="arv-nav-overlay" id="arvNavOverlay" role="presentation"/>
+            </header>
+        </xpath>
+        <xpath expr="//footer" position="replace">
+            <footer class="arv-footer">
+                <div id="footer" class="arv-footer-main" t-if="not no_footer">
+                    <section class="s_text_block pt40 pb32">
+                        <div class="container">
+                            <div class="row g-4">
+                                <div class="col-lg-3 col-md-6">
+                                    <img src="/theme_arv_ecommerce/static/src/img/slogo.png.webp"
+                                         alt="ARV Group"
+                                         class="arv-footer-logo mb-3"
+                                         style="max-height:60px;"/>
+                                    <p class="arv-footer-about mb-0">
+                                        ARV Group levert al jaren diensten aan overheidsinstellingen
+                                        met haar opgebouwde kennis en ervaring in de sectoren inkoop,
+                                        dienstverlening en bouw.
+                                    </p>
+                                </div>
+                                <div class="col-lg-3 col-md-6">
+                                    <h5>Klantenservice</h5>
+                                    <ul class="list-unstyled arv-footer-links mb-0">
+                                        <li><a href="/faq">Veelgestelde vragen</a></li>
+                                        <li><a href="/over-ons">Over ARV</a></li>
+                                        <li><a href="/algemene-voorwaarden">Algemene voorwaarden</a></li>
+                                    </ul>
+                                </div>
+                                <div class="col-lg-3 col-md-6">
+                                    <h5>Menu</h5>
+                                    <ul class="list-unstyled arv-footer-links mb-0">
+                                        <t t-set="arv_footer_cats" t-value="request.env['product.public.category'].sudo().search([('parent_id', '=', False)], order='sequence, name')"/>
+                                        <li t-foreach="arv_footer_cats" t-as="cat">
+                                            <a t-att-href="'/shop?category=%s' % cat.id"><t t-out="cat.name"/></a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="col-lg-3 col-md-6">
+                                    <h5>Contact</h5>
+                                    <ul class="arv-footer-contact list-unstyled mb-0">
+                                        <li><i class="fa fa-envelope-o"/> info@arvsupplysolutions.com</li>
+                                        <li><i class="fa fa-phone"/> +31 6 29533537</li>
+                                        <li><i class="fa fa-clock-o"/> Bereikbaar op werkdagen 08:30 - 17:00</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </footer>
+        </xpath>
+    </template>
+
+    <template id="homepage_categories_override" inherit_id="theme_arv_ecommerce.homepage_inherit" name="ARV Homepage Categories Override" priority="220">
+        <xpath expr="//div[hasclass('arv-section-title')]/following-sibling::div[hasclass('row') and hasclass('g-3')][1]" position="replace">
+            <div class="row g-3">
+                <div class="col-6 col-lg-2">
+                    <t t-set="arv_cat_schoonmaak" t-value="request.env['product.public.category'].sudo().search([('name', '=ilike', 'Schoonmaak')], limit=1)"/>
+                    <a class="arv-category-card" t-att-href="'/shop?category=%s' % arv_cat_schoonmaak.id if arv_cat_schoonmaak else '/shop?search=Schoonmaak'">
+                        <img src="/theme_arv_ecommerce/static/src/img/schoonmaak.png" alt="Schoonmaak"/>
+                        <span>Schoonmaak</span>
+                    </a>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <t t-set="arv_cat_horeca" t-value="request.env['product.public.category'].sudo().search([('name', '=ilike', 'Horeca')], limit=1)"/>
+                    <a class="arv-category-card" t-att-href="'/shop?category=%s' % arv_cat_horeca.id if arv_cat_horeca else '/shop?search=Horeca'">
+                        <img src="/theme_arv_ecommerce/static/src/img/horeca.png" alt="Horeca"/>
+                        <span>Horeca</span>
+                    </a>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <t t-set="arv_cat_papier" t-value="request.env['product.public.category'].sudo().search([('name', '=ilike', 'Papier')], limit=1)"/>
+                    <a class="arv-category-card" t-att-href="'/shop?category=%s' % arv_cat_papier.id if arv_cat_papier else '/shop?search=Papier'">
+                        <img src="/theme_arv_ecommerce/static/src/img/papier.png" alt="Papier"/>
+                        <span>Papier</span>
+                    </a>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <t t-set="arv_cat_medische" t-value="request.env['product.public.category'].sudo().search([('name', '=ilike', 'Medische')], limit=1)"/>
+                    <a class="arv-category-card" t-att-href="'/shop?category=%s' % arv_cat_medische.id if arv_cat_medische else '/shop?search=Medische'">
+                        <img src="/theme_arv_ecommerce/static/src/img/medische.png" alt="Medische"/>
+                        <span>Medische</span>
+                    </a>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <t t-set="arv_cat_veiligheid" t-value="request.env['product.public.category'].sudo().search([('name', '=ilike', 'Veiligheid%Bescherm%')], limit=1)"/>
+                    <a class="arv-category-card" t-att-href="'/shop?category=%s' % arv_cat_veiligheid.id if arv_cat_veiligheid else '/shop?search=Veiligheid en Beschermen'">
+                        <img src="/theme_arv_ecommerce/static/src/img/veiligheid_beschermen.png" alt="Veiligheid en Beschermen"/>
+                        <span>Veiligheid &amp; Beschermen</span>
+                    </a>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <t t-set="arv_cat_speciale" t-value="request.env['product.public.category'].sudo().search([('name', '=ilike', 'Speciale')], limit=1)"/>
+                    <a class="arv-category-card" t-att-href="'/shop?category=%s' % arv_cat_speciale.id if arv_cat_speciale else '/shop?search=Speciale'">
+                        <img src="/theme_arv_ecommerce/static/src/img/speciale.png" alt="Speciale"/>
+                        <span>Speciale</span>
+                    </a>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="layout_inherit_nav_override" inherit_id="website.layout" name="ARV Layout Nav Override" priority="210" active="False">
+        <xpath expr="//div[hasclass('arv-nav-strip')]" position="replace">
+            <div class="arv-nav-strip" id="arvNavStrip">
+                <div class="arv-nav-mobile-header d-lg-none">
+                    <span class="fw-bold text-white">Menu</span>
+                    <button class="arv-nav-close border-0 bg-transparent text-white p-0" type="button" aria-label="Menu sluiten" id="arvNavClose">
+                        <i class="fa fa-times fa-lg"/>
+                    </button>
+                </div>
+                <div class="container">
+                    <t t-set="arv_main_categories"
+                       t-value="request.env['product.public.category'].sudo().search([('parent_id', '=', False)], order='sequence, name')"/>
+                    <t t-set="arv_nav_tags"
+                       t-value="request.env['product.tag'].sudo().search([('visible_on_ecommerce', '=', True)], order='name')"/>
+                    <t t-set="arv_actie_tag"
+                       t-value="arv_nav_tags.filtered(lambda t: (t.name or '').strip().lower() in ['actie', 'sale', 'sales', 'discount', 'indirim'])[:1]"/>
+                    <nav class="arv-main-nav" aria-label="Shop categories">
+                        <t t-foreach="arv_main_categories" t-as="category">
+                            <t t-set="children" t-value="category.child_id.sorted('sequence')"/>
+                            <div t-attf-class="arv-main-nav-item#{' has-children' if children else ''}">
+                                <a class="arv-main-nav-link"
+                                   t-att-href="'/shop?category=%s' % category.id">
+                                    <span t-out="category.name"/>
+                                    <i t-if="children" class="fa fa-angle-down" aria-hidden="true"/>
+                                </a>
+                                <div t-if="children" class="arv-sub-nav" role="menu">
+                                    <t t-foreach="children" t-as="child">
+                                        <t t-set="grandchildren" t-value="child.child_id.sorted('sequence')"/>
+                                        <div class="arv-sub-nav-group level-0">
+                                            <a class="arv-sub-nav-link is-parent level-0"
+                                               t-att-href="'/shop?category=%s' % child.id"
+                                               t-out="child.name"/>
+                                            <t t-foreach="grandchildren" t-as="grandchild">
+                                                <t t-set="great_grandchildren" t-value="grandchild.child_id.sorted('sequence')"/>
+                                                <a class="arv-sub-nav-link level-1"
+                                                   t-att-href="'/shop?category=%s' % grandchild.id"
+                                                   t-out="grandchild.name"/>
+                                                <a t-foreach="great_grandchildren"
+                                                   t-as="great_grandchild"
+                                                   class="arv-sub-nav-link level-2"
+                                                   t-att-href="'/shop?category=%s' % great_grandchild.id"
+                                                   t-out="great_grandchild.name"/>
+                                            </t>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </t>
+                        <div class="arv-main-nav-item arv-main-nav-item-tag">
+                            <a class="arv-main-nav-link"
+                               t-att-href="'/shop?tags=%s' % arv_actie_tag.id if arv_actie_tag else '/shop?search=Actie'">
+                                <span>Actie</span>
+                            </a>
+                        </div>
+                    </nav>
+                </div>
+                <div class="arv-nav-overlay" id="arvNavOverlay" role="presentation"/>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="layout_account_menu_fix" inherit_id="website.layout" name="ARV Header Account Menu Fix" priority="200">
+        <xpath expr="//*[hasclass('arv-header-icons')]" position="replace">
+            <ul class="arv-header-icons list-unstyled mb-0">
+                <li t-if="request.env.user._is_public()" class="arv-header-icon-item dropdown">
+                    <a href="#" role="button" data-bs-toggle="dropdown" aria-label="Account" class="dropdown-toggle arv-header-icon-link border-0">
+                        <i class="fa fa-user-o"/>
+                    </a>
+                    <div class="dropdown-menu js_usermenu arv-account-dropdown dropdown-menu-end" role="menu">
+                        <a href="/web/login" role="menuitem" class="dropdown-item">Inloggen</a>
+                    </div>
+                </li>
+                <li t-else="" class="arv-header-icon-item dropdown">
+                    <a href="#" role="button" data-bs-toggle="dropdown" aria-label="Account" class="dropdown-toggle arv-header-icon-link border-0">
+                        <i class="fa fa-user-o"/>
+                    </a>
+                    <div class="dropdown-menu js_usermenu arv-account-dropdown dropdown-menu-end" role="menu">
+                        <a href="/my" role="menuitem" class="dropdown-item">Mijn account</a>
+                        <a href="/my/orders" role="menuitem" class="dropdown-item">Mijn orders</a>
+                        <a href="/my/order-lists" role="menuitem" class="dropdown-item">Mijn bestellijsten</a>
+                        <div class="dropdown-divider"/>
+                        <a href="/web/session/logout?redirect=/" role="menuitem" class="dropdown-item">Uitloggen</a>
+                    </div>
+                </li>
+                <t t-call="website_sale_wishlist.header_wishlist_link">
+                    <t t-set="_icon" t-value="True"/>
+                    <t t-set="_item_class" t-value="'arv-header-icon-item'"/>
+                    <t t-set="_link_class" t-value="'arv-header-icon-link'"/>
+                    <t t-set="_badge_class" t-value="'position-absolute top-0 end-0 mt-n1 me-n1 rounded-pill'"/>
+                </t>
+                <t t-call="website_sale.header_cart_link">
+                    <t t-set="_icon" t-value="True"/>
+                    <t t-set="_item_class" t-value="'arv-header-icon-item'"/>
+                    <t t-set="_link_class" t-value="'arv-header-icon-link'"/>
+                    <t t-set="_badge_class" t-value="'position-absolute top-0 end-0 mt-n1 me-n1 rounded-pill'"/>
+                </t>
+            </ul>
+        </xpath>
+    </template>
+
+    <template id="homepage_inherit" inherit_id="website.homepage" name="ARV Homepage">
+        <xpath expr="//div[@id='wrap']" position="replace">
+            <div id="wrap" class="oe_structure arv-homepage">
+                <section class="arv-home-usp">
+                    <div class="container">
+                        <div class="row g-3">
+                            <div class="col-lg-4 col-md-6">
+                                <div class="arv-home-usp-item"><i class="fa fa-comments-o"/><span>A-merken voor <b>groothandelsprijzen</b></span></div>
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                <div class="arv-home-usp-item"><i class="fa fa-square-o"/><span>Eenvoudig bestellen met <b>volumevoordeel</b></span></div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="arv-home-usp-item"><i class="fa fa-user-o"/><span><b>persoonlijk</b> contact met jouw accountmanager</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="arv-home-alert">
+                    <div class="container">
+                        <div class="arv-home-alert-box">
+                            Benieuwd naar de prijzen van ons uitgebreide assortiment?
+                            <a href="/web/login">Maak dan een account aan</a> of <a href="/web/login">log in!</a>
+                        </div>
+                    </div>
+                </section>
+
+                <t t-snippet="website.s_carousel_intro"/>
+
+                <section class="arv-home-section">
+                    <div class="container">
+                        <div class="row g-3">
+                            <div class="col-lg-6">
+                                <article class="arv-story-card">
+                                    <img src="/theme_arv_ecommerce/static/src/img/2.png" alt="Voor groothandels"/>
+                                    <div class="arv-story-body">
+                                        <h3>Voor Groothandels</h3>
+                                        <p>
+                                            Als groothandel wil je jouw klanten snel, volledig en betrouwbaar bedienen, zonder
+                                            onnodige kosten of complexiteit. In de praktijk betekent dat vaak samenwerken met
+                                            tientallen leveranciers, talloze bestelprocessen en veel administratie.
+                                        </p>
+                                        <a href="/shop" class="arv-dark-btn">Lees meer over ARV voor groothandels <i class="fa fa-arrow-right"/></a>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="col-lg-6">
+                                <article class="arv-story-card">
+                                    <img src="/theme_arv_ecommerce/static/src/img/3.png" alt="Voor leveranciers"/>
+                                    <div class="arv-story-body">
+                                        <h3>Voor Leveranciers</h3>
+                                        <p>
+                                            De markt verandert sneller dan ooit. Kosten staan onder druk, klanten verwachten
+                                            meer flexibiliteit en duurzaamheid. Als A-merk leverancier wordt je logistiek complexer:
+                                            meerdere kanalen, veranderende volumes en groeiende vraag naar maatwerk.
+                                        </p>
+                                        <a href="/contactus" class="arv-dark-btn">Lees meer over ARV voor leveranciers <i class="fa fa-arrow-right"/></a>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="arv-home-section arv-home-section-tight">
+                    <div class="container">
+                        <t t-set="sales_product_slides"
+                           t-value="request.env['product.template']._get_arv_tagged_product_slides('Sales', 9, 3)"/>
+                        <t t-if="sales_product_slides">
+                            <!-- Desktop: 3 per slide -->
+                            <div id="arvHomeSalesDesktop"
+                                 class="carousel slide d-none d-lg-block"
+                                 data-bs-ride="carousel"
+                                 data-bs-interval="5000">
+                                <div class="carousel-inner">
+                                    <t t-foreach="sales_product_slides" t-as="slide_products">
+                                        <div t-attf-class="carousel-item #{'active' if slide_products_first else ''}">
+                                            <div class="row g-3">
+                                                <t t-foreach="slide_products" t-as="product_card">
+                                                    <div class="col-lg-4">
+                                                        <a t-att-href="product_card['url']" class="arv-mini-product-link">
+                                                            <article class="arv-mini-product arv-home-product-card">
+                                                                <span class="arv-badge arv-badge-sale">Aanbieding</span>
+                                                                <img t-att-src="product_card['image_url']" t-att-alt="product_card['name']" loading="lazy"/>
+                                                                <h4 t-out="product_card['name']"/>
+                                                                <p t-out="product_card['category_name']"/>
+                                                                <div class="arv-home-product-meta">
+                                                                    <span class="arv-home-product-price">
+                                                                        <del t-if="product_card['compare_price_html']" class="arv-home-product-compare-price">
+                                                                            <span t-out="product_card['compare_price_html']"/>
+                                                                        </del>
+                                                                        <span t-out="product_card['price_html']"/>
+                                                                    </span>
+                                                                    <span class="arv-qty" t-out="product_card['uom_name']"/>
+                                                                </div>
+                                                            </article>
+                                                        </a>
+                                                    </div>
+                                                </t>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                                <button t-if="len(sales_product_slides) &gt; 1" class="carousel-control-prev arv-home-products-control" type="button" data-bs-target="#arvHomeSalesDesktop" data-bs-slide="prev" aria-label="Vorige">
+                                    <span class="carousel-control-prev-icon" aria-hidden="true"/>
+                                </button>
+                                <button t-if="len(sales_product_slides) &gt; 1" class="carousel-control-next arv-home-products-control" type="button" data-bs-target="#arvHomeSalesDesktop" data-bs-slide="next" aria-label="Volgende">
+                                    <span class="carousel-control-next-icon" aria-hidden="true"/>
+                                </button>
+                            </div>
+                            <!-- Mobil: 1 per slide -->
+                            <div id="arvHomeSalesMobile"
+                                 class="carousel slide d-lg-none"
+                                 data-bs-ride="carousel"
+                                 data-bs-interval="5000">
+                                <div class="carousel-inner">
+                                    <t t-foreach="sales_product_slides" t-as="slide_products">
+                                        <t t-foreach="slide_products" t-as="product_card">
+                                            <div t-attf-class="carousel-item #{'active' if slide_products_first and product_card_first else ''}">
+                                                <div class="row g-3">
+                                                    <div class="col-12">
+                                                        <a t-att-href="product_card['url']" class="arv-mini-product-link">
+                                                            <article class="arv-mini-product arv-home-product-card">
+                                                                <span class="arv-badge arv-badge-sale">Aanbieding</span>
+                                                                <img t-att-src="product_card['image_url']" t-att-alt="product_card['name']" loading="lazy"/>
+                                                                <h4 t-out="product_card['name']"/>
+                                                                <p t-out="product_card['category_name']"/>
+                                                                <div class="arv-home-product-meta">
+                                                                    <span class="arv-home-product-price">
+                                                                        <del t-if="product_card['compare_price_html']" class="arv-home-product-compare-price">
+                                                                            <span t-out="product_card['compare_price_html']"/>
+                                                                        </del>
+                                                                        <span t-out="product_card['price_html']"/>
+                                                                    </span>
+                                                                    <span class="arv-qty" t-out="product_card['uom_name']"/>
+                                                                </div>
+                                                            </article>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </t>
+                                </div>
+                                <button class="carousel-control-prev arv-home-products-control" type="button" data-bs-target="#arvHomeSalesMobile" data-bs-slide="prev" aria-label="Vorige">
+                                    <span class="carousel-control-prev-icon" aria-hidden="true"/>
+                                </button>
+                                <button class="carousel-control-next arv-home-products-control" type="button" data-bs-target="#arvHomeSalesMobile" data-bs-slide="next" aria-label="Volgende">
+                                    <span class="carousel-control-next-icon" aria-hidden="true"/>
+                                </button>
+                            </div>
+                        </t>
+                        <div class="row g-3" t-else="">
+                            <div class="col-12">
+                                <div class="arv-empty-products">
+                                    Geen gepubliceerd product gevonden met het label 'Sales'.
+                                    Voeg het relevante label toe aan producten.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="arv-home-section arv-home-section-tight">
+                    <div class="container">
+                        <div class="arv-section-title">
+                            <div>Categorieën</div>
+                            <h2>Vind snel wat je nodig hebt</h2>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-6 col-lg-2">
+                                <t t-set="arv_cat_schoonmaak" t-value="request.env['product.public.category'].sudo().search([('name', '=ilike', 'Schoonmaak')], limit=1)"/>
+                                <a class="arv-category-card" t-att-href="'/shop?category=%s' % arv_cat_schoonmaak.id if arv_cat_schoonmaak else '/shop?search=Schoonmaak'">
+                                    <img src="/theme_arv_ecommerce/static/src/img/schoonmaak.png" alt="Schoonmaak"/>
+                                    <span>Schoonmaak</span>
+                                </a>
+                            </div>
+                            <div class="col-6 col-lg-2">
+                                <t t-set="arv_cat_horeca" t-value="request.env['product.public.category'].sudo().search([('name', '=ilike', 'Horeca')], limit=1)"/>
+                                <a class="arv-category-card" t-att-href="'/shop?category=%s' % arv_cat_horeca.id if arv_cat_horeca else '/shop?search=Horeca'">
+                                    <img src="/theme_arv_ecommerce/static/src/img/horeca.png" alt="Horeca"/>
+                                    <span>Horeca</span>
+                                </a>
+                            </div>
+                            <div class="col-6 col-lg-2">
+                                <t t-set="arv_cat_papier" t-value="request.env['product.public.category'].sudo().search([('name', '=ilike', 'Papier')], limit=1)"/>
+                                <a class="arv-category-card" t-att-href="'/shop?category=%s' % arv_cat_papier.id if arv_cat_papier else '/shop?search=Papier'">
+                                    <img src="/theme_arv_ecommerce/static/src/img/papier.png" alt="Papier"/>
+                                    <span>Papier</span>
+                                </a>
+                            </div>
+                            <div class="col-6 col-lg-2">
+                                <t t-set="arv_cat_medische" t-value="request.env['product.public.category'].sudo().search([('name', '=ilike', 'Medische')], limit=1)"/>
+                                <a class="arv-category-card" t-att-href="'/shop?category=%s' % arv_cat_medische.id if arv_cat_medische else '/shop?search=Medische'">
+                                    <img src="/theme_arv_ecommerce/static/src/img/medische.png" alt="Medische"/>
+                                    <span>Medische</span>
+                                </a>
+                            </div>
+                            <div class="col-6 col-lg-2">
+                                <t t-set="arv_cat_veiligheid" t-value="request.env['product.public.category'].sudo().search([('name', '=ilike', 'Veiligheid%Bescherm%')], limit=1)"/>
+                                <a class="arv-category-card" t-att-href="'/shop?category=%s' % arv_cat_veiligheid.id if arv_cat_veiligheid else '/shop?search=Veiligheid en Beschermen'">
+                                    <img src="/theme_arv_ecommerce/static/src/img/veiligheid_beschermen.png" alt="Veiligheid en Beschermen"/>
+                                    <span>Veiligheid &amp; Beschermen</span>
+                                </a>
+                            </div>
+                            <div class="col-6 col-lg-2">
+                                <t t-set="arv_cat_speciale" t-value="request.env['product.public.category'].sudo().search([('name', '=ilike', 'Speciale')], limit=1)"/>
+                                <a class="arv-category-card" t-att-href="'/shop?category=%s' % arv_cat_speciale.id if arv_cat_speciale else '/shop?search=Speciale'">
+                                    <img src="/theme_arv_ecommerce/static/src/img/speciale.png" alt="Speciale"/>
+                                    <span>Speciale</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="arv-home-section arv-home-section-tight">
+                    <div class="container arv-brand-strip">
+                        <div class="row align-items-center text-center g-4">
+                            <div class="col-4 col-md-2"><img src="/theme_arv_ecommerce/static/src/img/ajax.png" alt="AJAX"/></div>
+                            <div class="col-4 col-md-2"><img src="/theme_arv_ecommerce/static/src/img/dettol.png" alt="Dettol"/></div>
+                            <div class="col-4 col-md-2"><img src="/theme_arv_ecommerce/static/src/img/ecolab.png" alt="Ecolab"/></div>
+                            <div class="col-4 col-md-2"><img src="/theme_arv_ecommerce/static/src/img/nivea.png" alt="Nivea"/></div>
+                            <div class="col-4 col-md-2"><img src="/theme_arv_ecommerce/static/src/img/glassex.png" alt="Glassex"/></div>
+                            <div class="col-4 col-md-2"><img src="/theme_arv_ecommerce/static/src/img/ariel.png" alt="Ariel"/></div>
+                        </div>
+                        <div class="arv-brand-link"><a href="/shop">Bekijk al onze merken</a></div>
+                    </div>
+                </section>
+
+                <section class="arv-home-section arv-home-section-tight">
+                    <div class="container">
+                        <div class="row g-3">
+                            <div class="col-lg-6">
+                                <article class="arv-story-card">
+                                    <img src="/theme_arv_ecommerce/static/src/img/banner.png" alt="B corp"/>
+                                    <div class="arv-story-body">
+                                        <h3>Groene Logistiek, Grenzeloze Bereikbaarheid</h3>
+                                        <p>
+                                            Wij combineren duurzaamheid met logistieke kracht. Vanuit ons centrum in Nederland leveren wij door heel Europa en het VK, met een sterke focus op route-optimalisatie en minimale CO2-uitstoot. Professioneel transport dat met de natuur en uw bedrijf meegroeit.
+                                        </p>
+                                        <a href="/contactus" class="arv-dark-btn">Bekijk onze logistieke oplossingen <i class="fa fa-arrow-right"/></a>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="col-lg-6">
+                                <article class="arv-story-card">
+                                    <img src="/theme_arv_ecommerce/static/src/img/4.png" alt="Testimonials"/>
+                                    <div class="arv-story-body">
+                                        <h3>Testimonials</h3>
+                                        <p>
+                                            Bij ARV geloven we dat langdurige samenwerking gebaseerd is op vertrouwen,
+                                            kwaliteit en resultaat.
+                                        </p>
+                                        <a href="/contactus" class="arv-dark-btn">Testimonials van klanten en partners <i class="fa fa-arrow-right"/></a>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="arv-home-section arv-home-products">
+                    <div class="container">
+                        <t t-set="popular_product_slides"
+                           t-value="request.env['product.template']._get_arv_tagged_product_slides('Populaire producten', 9, 3)"/>
+                        <div class="arv-section-title">
+                            <h2>Populaire producten</h2>
+                        </div>
+                        <t t-if="popular_product_slides">
+                            <!-- Desktop: 3 per slide -->
+                            <div id="arvHomePopularDesktop"
+                                 class="carousel slide d-none d-lg-block"
+                                 data-bs-ride="carousel"
+                                 data-bs-interval="5000">
+                                <div class="carousel-inner">
+                                    <t t-foreach="popular_product_slides" t-as="slide_products">
+                                        <div t-attf-class="carousel-item #{'active' if slide_products_first else ''}">
+                                            <div class="row g-3">
+                                                <t t-foreach="slide_products" t-as="product_card">
+                                                    <div class="col-lg-4">
+                                                        <a t-att-href="product_card['url']" class="arv-mini-product-link">
+                                                            <article class="arv-mini-product arv-home-product-card">
+                                                                <span class="arv-badge">Populair</span>
+                                                                <img t-att-src="product_card['image_url']" t-att-alt="product_card['name']" loading="lazy"/>
+                                                                <h4 t-out="product_card['name']"/>
+                                                                <p t-out="product_card['category_name']"/>
+                                                                <div class="arv-home-product-meta">
+                                                                    <span class="arv-home-product-price">
+                                                                        <span t-out="product_card['price_html']"/>
+                                                                    </span>
+                                                                    <span class="arv-qty" t-out="product_card['uom_name']"/>
+                                                                </div>
+                                                            </article>
+                                                        </a>
+                                                    </div>
+                                                </t>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                                <button t-if="len(popular_product_slides) &gt; 1" class="carousel-control-prev arv-home-products-control" type="button" data-bs-target="#arvHomePopularDesktop" data-bs-slide="prev" aria-label="Vorige">
+                                    <span class="carousel-control-prev-icon" aria-hidden="true"/>
+                                </button>
+                                <button t-if="len(popular_product_slides) &gt; 1" class="carousel-control-next arv-home-products-control" type="button" data-bs-target="#arvHomePopularDesktop" data-bs-slide="next" aria-label="Volgende">
+                                    <span class="carousel-control-next-icon" aria-hidden="true"/>
+                                </button>
+                            </div>
+                            <!-- Mobil: 1 per slide -->
+                            <div id="arvHomePopularMobile"
+                                 class="carousel slide d-lg-none"
+                                 data-bs-ride="carousel"
+                                 data-bs-interval="5000">
+                                <div class="carousel-inner">
+                                    <t t-foreach="popular_product_slides" t-as="slide_products">
+                                        <t t-foreach="slide_products" t-as="product_card">
+                                            <div t-attf-class="carousel-item #{'active' if slide_products_first and product_card_first else ''}">
+                                                <div class="row g-3">
+                                                    <div class="col-12">
+                                                        <a t-att-href="product_card['url']" class="arv-mini-product-link">
+                                                            <article class="arv-mini-product arv-home-product-card">
+                                                                <span class="arv-badge">Populair</span>
+                                                                <img t-att-src="product_card['image_url']" t-att-alt="product_card['name']" loading="lazy"/>
+                                                                <h4 t-out="product_card['name']"/>
+                                                                <p t-out="product_card['category_name']"/>
+                                                                <div class="arv-home-product-meta">
+                                                                    <span class="arv-home-product-price">
+                                                                        <span t-out="product_card['price_html']"/>
+                                                                    </span>
+                                                                    <span class="arv-qty" t-out="product_card['uom_name']"/>
+                                                                </div>
+                                                            </article>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </t>
+                                </div>
+                                <button class="carousel-control-prev arv-home-products-control" type="button" data-bs-target="#arvHomePopularMobile" data-bs-slide="prev" aria-label="Vorige">
+                                    <span class="carousel-control-prev-icon" aria-hidden="true"/>
+                                </button>
+                                <button class="carousel-control-next arv-home-products-control" type="button" data-bs-target="#arvHomePopularMobile" data-bs-slide="next" aria-label="Volgende">
+                                    <span class="carousel-control-next-icon" aria-hidden="true"/>
+                                </button>
+                            </div>
+                        </t>
+                        <div class="row g-3" t-else="">
+                            <div class="col-12">
+                                <div class="arv-empty-products">
+                                    Geen gepubliceerd product gevonden met het label 'Populaire producten'.
+                                    Voeg het relevante label toe aan producten.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="products_inherit" inherit_id="website_sale.products" name="ARV Shop">
+        <xpath expr="//div[@id='wrap']" position="attributes">
+            <attribute name="class" add="arv-shop-page" separator=" "/>
+        </xpath>
+        <xpath expr="//div[@id='products_grid']/t[@t-call='website_sale.products_breadcrumb']" position="before">
+            <t t-set="ppr" t-value="3"/>
+        </xpath>
+        <xpath expr="//div[hasclass('products_header')]" position="before">
+            <t t-set="arv_cat_has_desc" t-value="category and category.website_description and category.website_description.strip()"/>
+            <t t-set="arv_cat_has_img" t-value="category and category.image_1920"/>
+            <section class="arv-shop-hero mb-4">
+                <t t-if="arv_cat_has_desc">
+                    <div t-attf-class="row g-4 align-items-center#{' arv-hero-with-image' if arv_cat_has_img else ''}">
+                        <div t-attf-class="#{' col-lg-8' if arv_cat_has_img else 'col-12'}">
+                            <h1 class="mb-2" t-esc="category.name"/>
+                            <div t-field="category.website_description" class="mb-0"/>
+                        </div>
+                        <div t-if="arv_cat_has_img" class="col-lg-4 text-center">
+                            <img t-att-src="'/web/image/product.public.category/%s/image_1920' % category.id"
+                                 t-att-alt="category.name"
+                                 class="img-fluid rounded-3"
+                                 style="max-height:220px;object-fit:contain;"/>
+                        </div>
+                    </div>
+                </t>
+                <t t-else="">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-lg-8">
+                            <span class="arv-kicker">Uw groothandel in schoonmaak &amp; facility</span>
+                            <h1 class="mb-2">Professionele producten voor iedere werkomgeving</h1>
+                            <p class="mb-0">
+                                Bestel eenvoudig uit ons uitgebreide assortiment van A-merken.
+                                Van reinigingsmiddelen tot verpakkingsmaterialen — altijd scherp geprijsd
+                                met volumevoordeel en snelle levering door heel Nederland en Europa.
+                            </p>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="arv-shop-hero-card">
+                                <strong>Staffelprijzen &amp; volumevoordeel</strong>
+                                <span>Hoe meer u bestelt, hoe meer u bespaart. Bekijk de staffelprijzen per product.</span>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </section>
+        </xpath>
+    </template>
+
+    <template id="breadcrumb_no_products_link" inherit_id="website_sale.products_breadcrumb" name="ARV Remove Products Link">
+        <xpath expr="//li[hasclass('breadcrumb-item')][1]" position="replace"/>
+    </template>
+
+    <template id="products_item_inherit" inherit_id="website_sale.products_item" name="ARV Product Card">
+        <xpath expr="//form" position="attributes">
+            <attribute name="class" add="arv-product-card card border-0 shadow-sm rounded-4 overflow-hidden" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('o_wsale_product_information_text')]" position="before">
+            <t t-set="arv_card_sku" t-value="product.product_variant_id.default_code or product.default_code or ''"/>
+            <t t-set="arv_card_stock_qty" t-value="int(product.product_variant_id.sudo().free_qty or 0)"/>
+        </xpath>
+        <xpath expr="//div[hasclass('oe_product_image')]" position="attributes">
+            <attribute name="class" add="arv-product-card-image" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('o_wsale_product_information')]" position="attributes">
+            <attribute name="class" add="arv-product-card-body p-3 gap-2" separator=" "/>
+        </xpath>
+        <xpath expr="//h6[hasclass('o_wsale_products_item_title')]" position="after">
+            <div class="arv-product-meta small text-muted">
+                <t t-out="product.categ_id.name if product.categ_id else 'Professionele lijn'"/>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('product_price')]" position="inside">
+            <span class="arv-vat-note small text-muted ms-2">Excl. btw</span>
+        </xpath>
+        <xpath expr="//div[hasclass('o_wsale_product_sub')]" position="after">
+            <div class="arv-product-card-cta">
+                <a t-att-href="product_href" class="arv-product-card-link text-decoration-none">
+                    Bekijk volumekortingen
+                    <i class="fa fa-arrow-right"/>
+                </a>
+            </div>
+            <div t-if="arv_card_sku" class="arv-product-card-sku">
+                <t t-esc="arv_card_sku"/>
+            </div>
+            <div class="arv-product-card-stock">
+                <i class="fa fa-check-circle"/>
+                <span><t t-esc="arv_card_stock_qty"/> stuks op voorraad.</span>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="product_inherit" inherit_id="website_sale.product" name="ARV Product Detail">
+        <xpath expr="//div[@id='wrap']" position="attributes">
+            <attribute name="class" add="arv-product-page" separator=" "/>
+        </xpath>
+        <xpath expr="//ol[hasclass('o_wsale_breadcrumb')]" position="replace">
+            <ol class="o_wsale_breadcrumb breadcrumb p-0 mb-4 m-lg-0">
+                <li class="o_not_editable breadcrumb-item d-none d-lg-inline-block">
+                    <a t-att-href="keep(category=0, attribute_value=0, tags=0)">
+                        <i class="oi oi-chevron-left d-lg-none me-1" role="presentation"/>All Products
+                    </a>
+                </li>
+                <t t-if="category">
+                    <t t-foreach="category.parents_and_self" t-as="cat">
+                        <li class="breadcrumb-item d-none d-lg-inline-block">
+                            <a t-att-href="keep('/shop/category/%s' % slug(cat), category=0, attribute_value=0, tags=0)"
+                               t-out="cat.name"/>
+                        </li>
+                    </t>
+                    <li class="o_not_editable breadcrumb-item d-lg-none">
+                        <a class="py-2 py-lg-0" t-att-href="keep('/shop/category/%s' % slug(category), category=0, attribute_value=0, tags=0)">
+                            <i class="oi oi-chevron-left me-1" role="presentation"/><t t-out="category.name"/>
+                        </a>
+                    </li>
+                </t>
+                <t t-else="">
+                    <li class="o_not_editable breadcrumb-item d-lg-none">
+                        <a class="py-2 py-lg-0" t-att-href="keep(category=0, attribute_value=0, tags=0)">
+                            <i class="oi oi-chevron-left me-1" role="presentation"/>All Products
+                        </a>
+                    </li>
+                </t>
+                <li class="breadcrumb-item d-none d-lg-inline-block active">
+                    <span t-field="product.name"/>
+                </li>
+            </ol>
+        </xpath>
+        <xpath expr="//section[@id='product_detail']" position="attributes">
+            <attribute name="class" add="arv-product-shell" separator=" "/>
+        </xpath>
+        <xpath expr="//div[@id='product_detail_main']" position="attributes">
+            <attribute name="class" add="arv-product-main-grid" separator=" "/>
+        </xpath>
+        <xpath expr="//div[@id='product_details']" position="attributes">
+            <attribute name="class" add="arv-product-details-panel" separator=" "/>
+        </xpath>
+        <xpath expr="//div[@id='product_details']/h1" position="before">
+            <t t-set="arv_sku" t-value="product_variant.default_code or product.default_code or '-'"/>
+            <t t-set="arv_primary_category" t-value="product.public_categ_ids"/>
+            <t t-set="arv_short_description" t-value="product.description_sale or product.description_ecommerce"/>
+            <t t-set="arv_has_description" t-value="bool(product.description_ecommerce or product.website_description or product.description_sale)"/>
+        </xpath>
+        <xpath expr="//div[@id='product_details']/h1" position="after">
+            <div class="arv-product-reference">
+                Artikelnummer: <span t-esc="arv_sku"/>
+            </div>
+            <div class="arv-product-badges">
+                <span class="is-success">Op voorraad</span>
+                <span t-if="arv_primary_category" t-out="arv_primary_category.name"/>
+                <span>B2B</span>
+                <span class="is-hot">Direct leverbaar</span>
+            </div>
+            <div t-if="arv_short_description" class="arv-product-summary" t-out="arv_short_description"/>
+        </xpath>
+        <xpath expr="//form[@action='/shop/cart/update']//div[hasclass('js_product')]/div" position="after">
+            <div class="arv-product-stock-note">
+                <i class="fa fa-circle"/>
+                <span>Direct leverbaar</span>
+            </div>
+            <section t-if="combination_info.get('arv_bulk_pricing')" class="arv-bulk-pricing" id="arv_bulk_pricing"
+                     t-att-data-uom="product.uom_name">
+                <div t-if="combination_info.get('arv_pricing_segment_label')" class="arv-bulk-pricing-note">
+                    Jouw staffelprijzen als <strong t-esc="combination_info['arv_pricing_segment_label']"/>
+                </div>
+                <t t-foreach="combination_info['arv_bulk_pricing']" t-as="bulk_line">
+                    <div class="arv-bulk-pricing-line">
+                        <span class="arv-bulk-left">
+                            <t t-esc="bulk_line['qty']"/> stuks
+                            <span t-out="bulk_line['unit_price_html']"/>
+                        </span>
+                        <span class="arv-bulk-divider" aria-hidden="true"/>
+                        <span class="arv-bulk-right">
+                            Bespaar <span t-out="bulk_line['savings_per_unit_html']"/> per stuk
+                            en krijg <strong t-esc="bulk_line['discount']"/>% korting
+                        </span>
+                    </div>
+                </t>
+            </section>
+        </xpath>
+        <xpath expr="//div[@id='o_wsale_cta_wrapper']" position="attributes">
+            <attribute name="class" add="arv-product-cta-wrapper" separator=" "/>
+        </xpath>
+        <xpath expr="//div[@id='add_to_cart_wrap']" position="attributes">
+            <attribute name="class" add="arv-add-to-cart-wrap" separator=" "/>
+        </xpath>
+        <xpath expr="//div[@id='product_option_block']" position="attributes">
+            <attribute name="class" add="arv-product-option-block" separator=" "/>
+        </xpath>
+        <xpath expr="//p[@t-else=''][hasclass('alert')]" position="after">
+            <section class="arv-product-info-grid">
+                <div class="arv-info-card">
+                    <span class="arv-info-label">Verpakking</span>
+                    <strong t-esc="product.uom_name or '-'"/>
+                </div>
+                <div class="arv-info-card">
+                    <span class="arv-info-label">Categorie</span>
+                    <strong t-esc="arv_primary_category and arv_primary_category[0].name or '-'"/>
+                </div>
+                <div class="arv-info-card">
+                    <span class="arv-info-label">Levertijd</span>
+                    <strong>1-2 werkdagen</strong>
+                </div>
+                <div t-if="product.barcode" class="arv-info-card">
+                    <span class="arv-info-label">EAN</span>
+                    <strong t-esc="product.barcode"/>
+                </div>
+            </section>
+            <section class="arv-product-tabs">
+                <ul class="nav nav-pills arv-product-tab-nav" role="tablist">
+                    <li t-if="arv_has_description" class="nav-item" role="presentation">
+                        <button class="nav-link active" type="button" data-bs-toggle="pill" t-att-data-bs-target="'#arv-description-%s' % product.id">
+                            Beschrijving
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button t-attf-class="nav-link{{ ' active' if not arv_has_description else '' }}" type="button" data-bs-toggle="pill" t-att-data-bs-target="'#arv-specs-%s' % product.id">
+                            Specificaties
+                        </button>
+                    </li>
+                    <li t-if="product.attribute_line_ids" class="nav-item" role="presentation">
+                        <button class="nav-link" type="button" data-bs-toggle="pill" t-att-data-bs-target="'#arv-functies-%s' % product.id">
+                            Functies
+                        </button>
+                    </li>
+                    <li t-if="product.description_pickingout" class="nav-item" role="presentation">
+                        <button class="nav-link" type="button" data-bs-toggle="pill" t-att-data-bs-target="'#arv-shipping-%s' % product.id">
+                            Verzending
+                        </button>
+                    </li>
+                </ul>
+                <div class="tab-content arv-product-tab-content">
+                    <div t-if="arv_has_description" class="tab-pane fade show active" t-att-id="'arv-description-%s' % product.id">
+                        <h5>Omschrijving</h5>
+                        <div t-if="product.description_ecommerce" t-field="product.description_ecommerce"/>
+                        <div t-elif="product.website_description" t-field="product.website_description"/>
+                        <p t-elif="product.description_sale" t-out="product.description_sale"/>
+                    </div>
+                    <div t-attf-class="tab-pane fade{{ ' show active' if not arv_has_description else '' }}" t-att-id="'arv-specs-%s' % product.id">
+                        <h5>Specificaties</h5>
+                        <div class="arv-spec-list">
+                            <div><span>Artikelnummer</span><strong t-esc="arv_sku"/></div>
+                            <div t-if="product.barcode"><span>EAN</span><strong t-esc="product.barcode"/></div>
+                            <div><span>Verkoopeenheid</span><strong t-esc="product.uom_name or '-'"/></div>
+                        </div>
+                    </div>
+                    <div t-if="product.attribute_line_ids" class="tab-pane fade" t-att-id="'arv-functies-%s' % product.id">
+                        <h5>Functies</h5>
+                        <t t-set="arv_default_val_ids" t-value="{ptav.product_attribute_value_id.id for ptav in product.product_variant_id.product_template_attribute_value_ids}"/>
+                        <div class="d-none arv-functies-variant-data">
+                            <t t-foreach="product.product_variant_ids" t-as="pv">
+                                <span t-att-data-vid="pv.id"
+                                      t-att-data-avs="' '.join('%d:%d' % (ptav.attribute_id.id, ptav.product_attribute_value_id.id) for ptav in pv.product_template_attribute_value_ids)"/>
+                            </t>
+                        </div>
+                        <div class="arv-spec-list arv-functies-spec-list">
+                            <t t-foreach="product.attribute_line_ids" t-as="line">
+                                <t t-if="len(line.value_ids) == 1">
+                                    <div>
+                                        <span t-esc="line.attribute_id.name"/>
+                                        <strong t-esc="line.value_ids[0].name"/>
+                                    </div>
+                                </t>
+                                <t t-else="">
+                                    <div class="arv-functies-attr" t-att-data-attribute-id="line.attribute_id.id">
+                                        <span t-esc="line.attribute_id.name"/>
+                                        <strong>
+                                            <t t-foreach="line.value_ids" t-as="v">
+                                                <span class="arv-functies-val"
+                                                      t-att-data-value-id="v.id"
+                                                      t-att-style="'' if v.id in arv_default_val_ids else 'display:none'"
+                                                      t-esc="v.name"/>
+                                            </t>
+                                        </strong>
+                                    </div>
+                                </t>
+                            </t>
+                        </div>
+                    </div>
+                    <div t-if="product.description_pickingout" class="tab-pane fade" t-att-id="'arv-shipping-%s' % product.id">
+                        <h5>Verzending</h5>
+                        <div t-field="product.description_pickingout"/>
+                    </div>
+                </div>
+            </section>
+        </xpath>
+        <xpath expr="//div[@id='product_attributes_simple']" position="replace"/>
+        <xpath expr="//section[@id='product_detail']" position="inside">
+            <script t-if="product.attribute_line_ids" type="text/javascript">
+                (function() {
+                    function arvSyncFuncties(productId) {
+                        var $span = document.querySelector('.arv-functies-variant-data span[data-vid="' + productId + '"]');
+                        if (!$span) return;
+                        var avs = $span.getAttribute('data-avs') || '';
+                        var attrVals = {};
+                        avs.split(' ').forEach(function(pair) {
+                            if (!pair) return;
+                            var parts = pair.split(':');
+                            if (parts.length === 2) attrVals[parts[0]] = parts[1];
+                        });
+                        document.querySelectorAll('.arv-functies-attr').forEach(function(el) {
+                            var attrId = el.getAttribute('data-attribute-id');
+                            var valId = attrVals[attrId];
+                            el.querySelectorAll('.arv-functies-val').forEach(function(v) {
+                                v.style.display = (!valId || v.getAttribute('data-value-id') === valId) ? '' : 'none';
+                            });
+                        });
+                    }
+                    document.addEventListener('change', function(e) {
+                        if (e.target &amp;&amp; e.target.classList.contains('product_id')) {
+                            arvSyncFuncties(e.target.value);
+                        }
+                    });
+                })();
+            </script>
+        </xpath>
+        <xpath expr="//section[@id='product_detail']" position="after">
+            <t t-set="arv_random_product_slides" t-value="product._get_arv_random_recommended_product_slides(8, 4)"/>
+            <t t-set="arv_has_alternative_products" t-value="bool(product.alternative_product_ids.filtered(lambda p: p.website_published and p.sale_ok))"/>
+            <section t-if="arv_random_product_slides" class="arv-related-products">
+                <div class="container px-0">
+                    <div class="arv-related-header">
+                        <h3 t-if="arv_has_alternative_products">Alternatieve producten</h3>
+                        <h3 t-else="">Interessant voor jou</h3>
+                        <a href="/shop">Bekijk meer <i class="fa fa-arrow-right"/></a>
+                    </div>
+                    <!-- Desktop: 4 per slide -->
+                    <div t-attf-id="arvRelatedDesktop#{product.id}"
+                         class="carousel slide d-none d-lg-block"
+                         data-bs-ride="carousel"
+                         data-bs-interval="6000">
+                        <div class="carousel-inner">
+                            <t t-foreach="arv_random_product_slides" t-as="slide_products">
+                                <div t-attf-class="carousel-item #{'active' if slide_products_first else ''}">
+                                    <div class="row g-3">
+                                        <t t-foreach="slide_products" t-as="related_product">
+                                            <div class="col-lg-3">
+                                                <a t-att-href="related_product['url']" class="arv-related-card text-decoration-none">
+                                                    <span class="arv-related-image">
+                                                        <img t-att-src="related_product['image_url']" t-att-alt="related_product['name']" class="w-100 h-100 object-fit-contain" loading="lazy"/>
+                                                    </span>
+                                                    <span class="arv-related-body">
+                                                        <strong t-out="related_product['name']"/>
+                                                        <span class="arv-related-price">
+                                                            <span t-out="related_product['price_html']"/>
+                                                            <small> excl. btw</small>
+                                                        </span>
+                                                        <span class="arv-related-cta">
+                                                            Bekijk volumekortingen
+                                                            <i class="fa fa-arrow-right"/>
+                                                        </span>
+                                                        <span t-if="related_product['default_code']" class="arv-related-sku" t-out="related_product['default_code']"/>
+                                                        <span class="arv-related-stock">
+                                                            <i class="fa fa-check-circle"/>
+                                                            <span><t t-esc="related_product['stock_qty']"/> stuks op voorraad.</span>
+                                                        </span>
+                                                    </span>
+                                                </a>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                        <button t-if="len(arv_random_product_slides) &gt; 1" class="carousel-control-prev arv-related-control" type="button" t-att-data-bs-target="'#arvRelatedDesktop%s' % product.id" data-bs-slide="prev" aria-label="Vorige">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"/>
+                        </button>
+                        <button t-if="len(arv_random_product_slides) &gt; 1" class="carousel-control-next arv-related-control" type="button" t-att-data-bs-target="'#arvRelatedDesktop%s' % product.id" data-bs-slide="next" aria-label="Volgende">
+                            <span class="carousel-control-next-icon" aria-hidden="true"/>
+                        </button>
+                    </div>
+                    <!-- Mobil: 1 per slide -->
+                    <div t-attf-id="arvRelatedMobile#{product.id}"
+                         class="carousel slide d-lg-none"
+                         data-bs-ride="carousel"
+                         data-bs-interval="6000">
+                        <div class="carousel-inner">
+                            <t t-foreach="arv_random_product_slides" t-as="slide_products">
+                                <t t-foreach="slide_products" t-as="related_product">
+                                    <div t-attf-class="carousel-item #{'active' if slide_products_first and related_product_first else ''}">
+                                        <div class="row g-3">
+                                            <div class="col-12">
+                                                <a t-att-href="related_product['url']" class="arv-related-card text-decoration-none">
+                                                    <span class="arv-related-image">
+                                                        <img t-att-src="related_product['image_url']" t-att-alt="related_product['name']" class="w-100 h-100 object-fit-contain" loading="lazy"/>
+                                                    </span>
+                                                    <span class="arv-related-body">
+                                                        <strong t-out="related_product['name']"/>
+                                                        <span class="arv-related-price">
+                                                            <span t-out="related_product['price_html']"/>
+                                                            <small> excl. btw</small>
+                                                        </span>
+                                                        <span class="arv-related-cta">
+                                                            Bekijk volumekortingen
+                                                            <i class="fa fa-arrow-right"/>
+                                                        </span>
+                                                        <span t-if="related_product['default_code']" class="arv-related-sku" t-out="related_product['default_code']"/>
+                                                        <span class="arv-related-stock">
+                                                            <i class="fa fa-check-circle"/>
+                                                            <span><t t-esc="related_product['stock_qty']"/> stuks op voorraad.</span>
+                                                        </span>
+                                                    </span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                            </t>
+                        </div>
+                        <button class="carousel-control-prev arv-related-control" type="button" t-att-data-bs-target="'#arvRelatedMobile%s' % product.id" data-bs-slide="prev" aria-label="Vorige">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"/>
+                        </button>
+                        <button class="carousel-control-next arv-related-control" type="button" t-att-data-bs-target="'#arvRelatedMobile%s' % product.id" data-bs-slide="next" aria-label="Volgende">
+                            <span class="carousel-control-next-icon" aria-hidden="true"/>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </xpath>
+    </template>
+
+    <template id="product_add_to_wishlist_inherit" inherit_id="website_sale_wishlist.product_add_to_wishlist" name="ARV Wishlist Button">
+        <xpath expr="//button[hasclass('o_add_wishlist_dyn')]" position="replace">
+            <button
+                t-if="product_variant and product.type != 'combo'"
+                type="button"
+                role="button"
+                class="btn o_add_wishlist_dyn arv-product-wishlist-btn"
+                t-att-disabled="in_wish"
+                t-att-data-product-template-id="product.id"
+                t-att-data-product-product-id="product_variant.id"
+                data-action="o_wishlist"
+                title="Toevoegen aan favorieten"
+            >
+                <i class="fa fa-heart-o me-2" role="img" aria-label="Toevoegen aan favorieten"/>
+                <span>Toevoegen aan favorieten</span>
+            </button>
+            </xpath>
+    </template>
+
+    <template id="cart_inherit" inherit_id="website_sale.cart" name="ARV Cart Page">
+        <xpath expr="//h3[hasclass('mb-4')]" position="replace">
+            <h1 class="arv-cart-page-title mb-4">Winkelwagen</h1>
+        </xpath>
+    </template>
+
+    <template id="checkout_layout_short_summary_inherit" inherit_id="website_sale.checkout_layout" name="ARV Cart Summary">
+        <xpath expr="//div[@id='o_cart_summary'][@t-if='show_shorter_cart_summary']" position="replace">
+            <div t-if="show_shorter_cart_summary" class="offset-xl-1 col-lg-5 col-xl-4 order-2" id="o_cart_summary">
+                <div t-if="website_sale_order and website_sale_order.website_order_line" class="arv-cart-summary-stack sticky-lg-top">
+                    <t t-set="arv_free_shipping_amount" t-value="website.arv_free_shipping_threshold_amount or 0.0"/>
+                    <t t-set="arv_cart_amount" t-value="website_sale_order.amount_untaxed or 0.0"/>
+                    <t t-set="arv_remaining_amount" t-value="arv_free_shipping_amount - arv_cart_amount if arv_free_shipping_amount &gt; arv_cart_amount else 0.0"/>
+                    <t t-set="arv_progress_pct" t-value="100 if not arv_free_shipping_amount or arv_cart_amount &gt;= arv_free_shipping_amount else (arv_cart_amount * 100.0 / arv_free_shipping_amount)"/>
+                    <div class="arv-cart-summary-card card border-0">
+                        <div class="card-body">
+                            <div class="arv-cart-summary-header">
+                                <h3>Overzicht</h3>
+                            </div>
+
+                            <div t-if="not hide_promotions" class="arv-cart-summary-section">
+                                <div class="arv-section-head">
+                                    <span>Kortingscode</span>
+                                </div>
+                                <t t-set="force_coupon" t-value="website_sale_order.pricelist_id.code"/>
+                                <div t-if="not force_coupon" class="coupon_form arv-coupon-form">
+                                    <t t-call="website_sale.coupon_form"/>
+                                </div>
+                            </div>
+
+                            <div t-if="website_sale_order._has_deliverable_products()" class="arv-cart-summary-section">
+                                <div class="arv-section-head">
+                                    <span>Verzendkosten</span>
+                                </div>
+                                <div class="arv-cart-summary-line">
+                                    <span>Standaard levering</span>
+                                    <span t-if="website_sale_order.carrier_id"
+                                          t-field="website_sale_order.amount_delivery"
+                                          t-options="{'widget': 'monetary', 'display_currency': website_sale_order.currency_id}"/>
+                                    <span t-else="" class="text-muted">Wordt berekend</span>
+                                </div>
+                            </div>
+
+                            <div t-if="arv_free_shipping_amount" class="arv-cart-progress">
+                                <div class="arv-cart-progress-text" t-if="arv_remaining_amount">
+                                    <strong t-out="arv_remaining_amount"
+                                            t-options="{'widget': 'monetary', 'display_currency': website_sale_order.currency_id}"/> tot gratis verzending
+                                </div>
+                                <div class="arv-cart-progress-text" t-else="">
+                                    Gratis verzending actief
+                                </div>
+                                <div class="arv-cart-progress-bar">
+                                    <div class="arv-cart-progress-bar-value" t-att-style="'width: ' + ('%.2f' % arv_progress_pct) + '%;'"/>
+                                    <div class="arv-cart-progress-icon" t-att-style="'left: calc(' + ('%.2f' % arv_progress_pct) + '% - 1.35rem);'">
+                                        <i class="fa fa-truck" aria-hidden="true"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="cart_total" class="arv-cart-totals">
+                                <div class="arv-cart-summary-line">
+                                    <span>Subtotaal excl. BTW</span>
+                                    <span t-field="website_sale_order.amount_untaxed"
+                                          t-options="{'widget': 'monetary', 'display_currency': website_sale_order.currency_id}"/>
+                                </div>
+                                <div class="arv-cart-summary-line">
+                                    <span>Verzendkosten</span>
+                                    <span t-if="website_sale_order.carrier_id"
+                                          t-field="website_sale_order.amount_delivery"
+                                          t-options="{'widget': 'monetary', 'display_currency': website_sale_order.currency_id}"/>
+                                    <span t-else="">-</span>
+                                </div>
+                                <div class="arv-cart-summary-line">
+                                    <span>BTW</span>
+                                    <span t-field="website_sale_order.amount_tax"
+                                          t-options="{'widget': 'monetary', 'display_currency': website_sale_order.currency_id}"/>
+                                </div>
+                                <div class="arv-cart-summary-total">
+                                    <span>Totaal incl. BTW</span>
+                                    <strong t-field="website_sale_order.amount_total"
+                                            t-options="{'widget': 'monetary', 'display_currency': website_sale_order.currency_id}"/>
+                                </div>
+                            </div>
+
+                            <t t-if="website.account_on_checkout != 'mandatory' or not website.is_public_user()" t-call="payment.express_checkout"/>
+                            <div class="arv-cart-navigation d-flex flex-column mb-0 pt-4">
+                                <a role="button"
+                                   name="website_sale_main_button"
+                                   class="btn w-100"
+                                   style="background-color:black; color:#ffff;"
+                                   href="/shop/confirm_order">
+                                    Bevestigen
+                                    <i class="fa fa-angle-right ms-2 fw-light"/>
+                                </a>
+                                <div class="position-relative d-flex w-100 justify-content-center align-items-center my-2 opacity-75">
+                                    <hr class="w-100"/>
+                                    <span class="px-3">of</span>
+                                    <hr class="w-100"/>
+                                </div>
+                                <a href="/shop" class="text-center">
+                                    <i class="fa fa-angle-left me-2 fw-light"/>
+                                    Verder winkelen
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="arv-cart-guarantees card border-0">
+                        <div class="card-body">
+                            <h3>Onze garanties</h3>
+                            <ul class="list-unstyled mb-0">
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true"/>
+                                    <span t-if="arv_free_shipping_amount">Gratis levering vanaf <t t-out="arv_free_shipping_amount" t-options="{'widget': 'monetary', 'display_currency': website_sale_order.currency_id}"/></span>
+                                    <span t-else="">Snelle levering op voorraadproducten</span>
+                                </li>
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true"/>
+                                    <span>Voor iedere levering planten wij een boom</span>
+                                </li>
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true"/>
+                                    <span>Veilig en gecertificeerd online bestellen</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Product detail: BTW excl. (bold/primary) + BTW incl. (secondary) -->
+    <template id="product_price_btw" inherit_id="website_sale.product_price" name="ARV BTW Price Note">
+        <xpath expr="//div[@itemprop='offers']" position="after">
+            <div class="arv-btw-note">
+                <t t-if="combination_info.get('arv_tax_pct')">
+                    <div class="arv-btw-excl-label">excl. btw</div>
+                    <div class="arv-btw-incl-line">
+                        <span t-out="combination_info.get('arv_incl_unit_price_html', '')"/>
+                        <span> incl. btw</span>
+                    </div>
+                </t>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Product detail: Terms and Conditions block → Dutch -->
+    <template id="product_custom_text_nl" inherit_id="website_sale.product_custom_text" name="ARV Product Custom Text Dutch">
+        <xpath expr="//p[hasclass('text-muted')]" position="replace">
+            <p class="text-muted mb-0">
+                <a href="/terms" class="text-muted"><u>Algemene voorwaarden</u></a><br/>
+                30 dagen niet-goed-geld-teruggarantie
+            </p>
+        </xpath>
+    </template>
+
+    <!-- Remove social share buttons from product page -->
+    <template id="product_share_buttons_disable" inherit_id="website_sale.product_share_buttons" active="False" name="ARV Disable Share Buttons"/>
+
+    <!-- Disable default bottom-of-page spec placement (we render specs below the product image instead) -->
+    <template id="product_attrs_body_disable" inherit_id="website_sale_comparison.product_attributes_body" name="ARV Disable Default Spec Placement" active="False"/>
+
+    <!-- Sidebar filter: Dutch text replacements - inactive on Turkish website -->
+    <template id="filter_tags_nl" inherit_id="website_sale.filter_products_tags" name="ARV Filter Tags Dutch" active="False">
+        <xpath expr="//button[hasclass('accordion-button')]/b" position="replace">
+            <b>Labels</b>
+        </xpath>
+    </template>
+
+    <template id="filter_price_nl" inherit_id="website_sale.filter_products_price" name="ARV Filter Price Dutch" active="False">
+        <xpath expr="//button[hasclass('accordion-button')]/b" position="replace">
+            <b>Prijsbereik</b>
+        </xpath>
+        <xpath expr="//label/b" position="replace">
+            <b>Prijsbereik</b>
+        </xpath>
+    </template>
+
+    <!-- Filter sidebar attribute values to only those used in current category's products -->
+    <template id="products_attributes_show_single" inherit_id="website_sale.products_attributes" name="ARV Show Single-Value Attributes">
+        <!-- Compute filtered values before the cached block, inside the attribute loop -->
+        <xpath expr="//t[@t-foreach='attributes']/t[@t-cache]" position="before">
+            <t t-set="arv_attr_vals" t-value="arv_attr_avail_values.get(a.id)"/>
+            <t t-set="arv_filtered_vals" t-value="a.value_ids.filtered(lambda v: v.id in arv_attr_vals) if arv_attr_vals is not None else a.value_ids"/>
+        </xpath>
+        <!-- Include filtered values in cache key so different categories don't share cached HTML -->
+        <xpath expr="//t[@t-foreach='attributes']/t[@t-cache]" position="attributes">
+            <attribute name="t-cache">a, attrib_set, arv_filtered_vals</attribute>
+        </xpath>
+        <!-- Show block only when filtered values exist (also removes the len > 1 requirement) -->
+        <xpath expr="//div[contains(@t-if,'value_ids') and contains(@class,'accordion-item') and contains(@class,'nav-item')]" position="attributes">
+            <attribute name="t-if">arv_filtered_vals</attribute>
+        </xpath>
+        <!-- Use filtered values in select loop -->
+        <xpath expr="//select[@name='attribute_value']/t[@t-foreach='a.value_ids']" position="attributes">
+            <attribute name="t-foreach">arv_filtered_vals</attribute>
+        </xpath>
+        <!-- Use filtered values in radio/pills/multi loop -->
+        <xpath expr="//div[contains(@t-elif,'radio')]/t[@t-foreach='a.value_ids']" position="attributes">
+            <attribute name="t-foreach">arv_filtered_vals</attribute>
+        </xpath>
+    </template>
+
+    <!-- Sort By dropdown: "Sort By:" → "Sorteren op:" -->
+    <template id="sort_nl" inherit_id="website_sale.sort" name="ARV Sort Dutch">
+        <xpath expr="//small[hasclass('text-muted')]" position="replace">
+            <small class="d-none d-lg-inline text-muted">Sorteren op:</small>
+        </xpath>
+    </template>
+
+    <!-- Grid/List toggle: "Grid" → "Raster", "List" → "Lijst" -->
+    <template id="grid_list_nl" inherit_id="website_sale.add_grid_or_list_option" name="ARV Grid List Dutch">
+        <xpath expr="//label[@for='o_wsale_apply_grid']" position="attributes">
+            <attribute name="title">Raster</attribute>
+        </xpath>
+        <xpath expr="//label[@for='o_wsale_apply_list']" position="attributes">
+            <attribute name="title">Lijst</attribute>
+        </xpath>
+    </template>
+
+    <!-- Offcanvas: "Pricelist" → "Prijslijst", "Sort By" → "Sorteren op" -->
+    <template id="offcanvas_nl" inherit_id="website_sale.o_wsale_offcanvas" name="ARV Offcanvas Dutch">
+        <xpath expr="//button[@aria-controls='o_wsale_offcanvas_pricelist']/b" position="replace">
+            <b>Prijslijst</b>
+        </xpath>
+        <xpath expr="//button[@aria-controls='o_wsale_offcanvas_orderby']/b" position="replace">
+            <b>Sorteren op</b>
+        </xpath>
+    </template>
+
+    <!-- Search box: "Search..." → "Zoeken...", "Search" labels → "Zoeken" -->
+    <template id="website_search_box_nl" inherit_id="website.website_search_box" name="ARV Search Box Dutch">
+        <xpath expr="//t[@t-set='search_placeholder']" position="replace">
+            <t t-set="search_placeholder">Zoeken...</t>
+        </xpath>
+        <xpath expr="//button[@type='submit']" position="attributes">
+            <attribute name="aria-label">Zoeken</attribute>
+            <attribute name="title">Zoeken</attribute>
+        </xpath>
+        <xpath expr="//span[hasclass('oe_search_found')]/small" position="replace">
+            <small>(<t t-out="search_count or 0"/> gevonden)</small>
+        </xpath>
+    </template>
+
+    <record id="product_template_form_view_arv_shipping_description" model="ir.ui.view">
+        <field name="name">product.template.form.arv.shipping.description</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="website_sale.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='ecom_description']" position="after">
+                <group string="Verzendingsbeschrijving" name="arv_shipping_description_group">
+                    <field
+                        colspan="2"
+                        name="arv_shipping_description"
+                        nolabel="1"
+                        placeholder="Omschrijving weergegeven op het tabblad Verzending van de productpagina."
+                    />
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <template id="report_invoice_arv_document">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="o">
+        <t t-set="company" t-value="o.company_id"/>
+        <t t-call="web.external_layout">
+          <div class="arv-header">
+            <div class="arv-brand">
+              <div class="arv-brand-name">
+                <span t-esc="company.name"/>
+              </div>
+              <div class="arv-brand-ids">
+                <t t-if="company.company_registry">
+                  <div>KVK : <span t-esc="company.company_registry"/></div>
+                </t>
+                <t t-if="company.vat">
+                  <div>BTW : <span t-esc="company.vat"/></div>
+                </t>
+              </div>
+              <t t-if="company.phone">
+                <div class="arv-phone">Telefoon <span t-esc="company.phone"/></div>
+              </t>
+              <t t-if="company.website">
+                <div class="arv-urls">
+                  <span t-esc="company.website"/>
+                </div>
+              </t>
+              <t t-if="company.email">
+                <div class="arv-email">
+                  <span t-esc="company.email"/>
+                </div>
+              </t>
+            </div>
+            <div class="arv-title">
+              <div class="arv-label">Factuur</div>
+              <div class="arv-meta">
+                <div><strong>Factuurnummer</strong> <span t-esc="o.name"/></div>
+                <div><strong>Ordernummer</strong> <span t-esc="o.invoice_origin or ''"/></div>
+                <div><strong>Factuurdatum</strong> <span t-esc="o.invoice_date"/></div>
+                <div><strong>Vervaldatum</strong> <span t-esc="o.invoice_date_due"/></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="arv-addresses">
+            <div class="addr-block">
+              <div class="addr-title">Factuuradres</div>
+              <div class="addr-body">
+                <span t-esc="o.partner_id.name"/><br/>
+                <span t-esc="o.partner_id._display_address(without_company=True)"/>
+              </div>
+            </div>
+            <div class="addr-block">
+              <div class="addr-title">Afleveradres</div>
+              <div class="addr-body">
+                <span t-esc="o.partner_shipping_id and o.partner_shipping_id.name or o.partner_id.name"/><br/>
+                <span t-esc="(o.partner_shipping_id or o.partner_id)._display_address(without_company=True)"/>
+              </div>
+            </div>
+          </div>
+
+          <table class="table table-sm arv-lines">
+            <thead>
+              <tr>
+                <th>Artikelcode</th>
+                <th>Omschrijving</th>
+                <th class="text-right">Aantal</th>
+                <th>Eenheid</th>
+                <th class="text-right">Prijs/stuk</th>
+                <th class="text-right">BTW %</th>
+                <th class="text-right">Factuurprijs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <t t-foreach="o.invoice_line_ids" t-as="l">
+                <tr>
+                  <td><t t-if="l.product_id and l.product_id.default_code"><span t-esc="l.product_id.default_code"/></t></td>
+                  <td><div class="line-name"><span t-esc="l.name"/></div></td>
+                  <td class="text-right"><span t-esc="l.quantity"/></td>
+                  <td><span t-esc="l.product_uom_id and l.product_uom_id.name or ''"/></td>
+                  <td class="text-right"><span t-esc="format_amount(l.price_unit, o.currency_id)"/></td>
+                  <td class="text-right">
+                    <span t-esc="', '.join([('%s' % (tax.amount if tax.amount_type == 'percent' else 0)) for tax in l.tax_ids_after_fiscal_position])"/>
+                  </td>
+                  <td class="text-right"><span t-esc="format_amount(l.price_subtotal, o.currency_id)"/></td>
+                </tr>
+              </t>
+            </tbody>
+          </table>
+
+          <div class="arv-totals">
+            <div class="totals-box">
+              <table class="no-border">
+                <tbody>
+                  <tr>
+                    <td class="label">Subtotaal excl. BTW</td>
+                    <td class="value" t-esc="format_amount(o.amount_untaxed, o.currency_id)"/>
+                  </tr>
+                  <tr>
+                    <td class="label">BTW</td>
+                    <td class="value" t-esc="format_amount(o.amount_tax, o.currency_id)"/>
+                  </tr>
+                  <tr class="grand">
+                    <td class="label">Totaal incl. BTW</td>
+                    <td class="value" t-esc="format_amount(o.amount_total, o.currency_id)"/>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="arv-legal">
+            <div class="bank">
+              <t t-if="company.bank_ids">
+                <t t-set="bank" t-value="company.bank_ids[0]"/>
+                <div><strong>Bankgegevens</strong></div>
+                <div><span t-esc="bank.acc_number"/> <t t-if="bank.bank_bic">/ <span t-esc="bank.bank_bic"/></t></div>
+              </t>
+            </div>
+            <div class="legal-text">
+              Op al onze leveringen zijn naast de voorwaarden vermeld op deze factuur, te allen tijde tevens van toepassing onze algemene voorwaarden en leveringsvoorwaarden.
+            </div>
+          </div>
+
+          <t t-if="company.comment">
+            <div class="arv-comment" t-esc="company.comment"/>
+          </t>
+        </t>
+        <div class="page"/>
+      </t>
+    </t>
+  </template>
+</odoo>

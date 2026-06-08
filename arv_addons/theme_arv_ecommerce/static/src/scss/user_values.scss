@@ -1,0 +1,13 @@
+$o-user-website-values: map-merge($o-user-website-values, o-map-omit((
+    'header-links-style': default,
+    'menu-gradient': 'NULL',
+    'font': 'DM Sans',
+    'google-fonts': ('DM Sans', 'Plus Jakarta Sans'),
+    'google-local-fonts': null,
+    'uploaded-local-fonts': null,
+    'headings-font': 'Plus Jakarta Sans',
+    'footer-gradient': 'NULL',
+    'logo-height': 4.5rem,
+    // -- hook --
+)));
+

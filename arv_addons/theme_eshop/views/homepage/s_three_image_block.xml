@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="s_three_image_block" name="Three Image Block">
+        <section class="s_three_image_block pt48 pb48 custom_padding_top custom_padding_bottom">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 col-md-4 mb-3">
+                        <div class="block-hover-effect">
+                            <img src="/theme_eshop/static/src/img/Banner1.png" class="img img-fluid w-100 rounded-4" />
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 mb-3">
+                        <div class="block-hover-effect">
+                            <img src="/theme_eshop/static/src/img/Banner2.png" class="img img-fluid w-100 rounded-4" />
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 mb-3">
+                        <div class="block-hover-effect">
+                            <img src="/theme_eshop/static/src/img/Banner3.png" class="img img-fluid w-100 rounded-4" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+</odoo>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- ─────────────────────────────────────────────────────────────
+         Varsayılan Follow-up Seviyeleri
+         noupdate="1": Kurulumdan sonra yöneticinin değiştirmesi korunur
+         ───────────────────────────────────────────────────────────── -->
+
+    <!-- Seviye 1: 7 gün — Nazik Hatırlatma -->
+    <record id="followup_level_7_days" model="coflow.statement.followup.level">
+        <field name="name">1. Uyarı — Nazik Hatırlatma</field>
+        <field name="delay_days">7</field>
+        <field name="sequence">10</field>
+        <field name="active">True</field>
+        <field name="auto_send">True</field>
+        <field name="color">3</field>
+        <field name="email_subject">Bakiye Hatırlatması — [[company_name]]</field>
+        <field name="description">7 gün vadesi geçmiş müşterilere gönderilir. Nazik, hatırlatma tonunda.</field>
+        <field name="body_html"><![CDATA[
+<div style="font-family:Arial,sans-serif;max-width:700px;margin:0 auto;">
+  <div style="background:#2c3e50;color:white;padding:20px;text-align:center;">
+    <h2 style="margin:0;">[[company_name]]</h2>
+    <p style="margin:5px 0 0 0;font-size:14px;">Bakiye Hatırlatması</p>
+  </div>
+  <div style="padding:25px;">
+    <p>Sayın <strong>[[partner_name]]</strong>,</p>
+    <p>Hesabınızda vadesi geçmiş bakiye bulunmaktadır. Detaylar aşağıda yer almaktadır.</p>
+    <div style="background:#fff3cd;border:1px solid #ffc107;border-radius:4px;padding:15px;margin:15px 0;">
+      <strong>Toplam Vadesi Geçmiş: [[overdue_amount]] [[currency]]</strong><br/>
+      <span>Maksimum Gecikme: [[overdue_days]] gün</span>
+    </div>
+    [[overdue_table]]
+    <p style="margin-top:20px;">Lütfen en kısa sürede ödemenizi gerçekleştiriniz.</p>
+    <p>Herhangi bir sorunuz için bizimle iletişime geçebilirsiniz.</p>
+    <p>Saygılarımızla,<br/><strong>[[company_name]]</strong></p>
+  </div>
+</div>
+        ]]></field>
+    </record>
+
+    <!-- Seviye 2: 14 gün — Uyarı -->
+    <record id="followup_level_14_days" model="coflow.statement.followup.level">
+        <field name="name">2. Uyarı — Önemli</field>
+        <field name="delay_days">14</field>
+        <field name="sequence">20</field>
+        <field name="active">True</field>
+        <field name="auto_send">True</field>
+        <field name="color">2</field>
+        <field name="email_subject">Önemli: Vadesi Geçmiş Bakiye — [[company_name]]</field>
+        <field name="description">14 gün vadesi geçmiş müşterilere gönderilir. Daha ciddi ton.</field>
+        <field name="body_html"><![CDATA[
+<div style="font-family:Arial,sans-serif;max-width:700px;margin:0 auto;">
+  <div style="background:#e67e22;color:white;padding:20px;text-align:center;">
+    <h2 style="margin:0;">[[company_name]]</h2>
+    <p style="margin:5px 0 0 0;font-size:14px;">Vadesi Geçmiş Bakiye — 2. Uyarı</p>
+  </div>
+  <div style="padding:25px;">
+    <p>Sayın <strong>[[partner_name]]</strong>,</p>
+    <p>Daha önce gönderdiğimiz hatırlatmaya rağmen hesabınızda hâlâ vadesi geçmiş bakiye bulunmaktadır.</p>
+    <div style="background:#fff3cd;border:1px solid #ffc107;border-radius:4px;padding:15px;margin:15px 0;">
+      <strong>Toplam Vadesi Geçmiş: [[overdue_amount]] [[currency]]</strong><br/>
+      <span>Maksimum Gecikme: [[overdue_days]] gün</span>
+    </div>
+    [[overdue_table]]
+    <p style="margin-top:20px;">Bu konuyu acilen ele almanızı talep ederiz.</p>
+    <p>Ödeme yapmamanız durumunda hesabınız kısıtlanabilir.</p>
+    <p>Saygılarımızla,<br/><strong>[[company_name]]</strong></p>
+  </div>
+</div>
+        ]]></field>
+    </record>
+
+    <!-- Seviye 3: 30 gün — Kritik Uyarı -->
+    <record id="followup_level_30_days" model="coflow.statement.followup.level">
+        <field name="name">3. Uyarı — Kritik / Acil</field>
+        <field name="delay_days">30</field>
+        <field name="sequence">30</field>
+        <field name="active">True</field>
+        <field name="auto_send">True</field>
+        <field name="color">1</field>
+        <field name="email_subject">KRİTİK: Acil Ödeme Talebi — [[company_name]]</field>
+        <field name="description">30 gün vadesi geçmiş müşterilere gönderilir. Sert, hukuki uyarı içerikli.</field>
+        <field name="body_html"><![CDATA[
+<div style="font-family:Arial,sans-serif;max-width:700px;margin:0 auto;">
+  <div style="background:#c0392b;color:white;padding:20px;text-align:center;">
+    <h2 style="margin:0;">[[company_name]]</h2>
+    <p style="margin:5px 0 0 0;font-size:14px;">ACİL ÖDEME TALEBİ — 3. Uyarı</p>
+  </div>
+  <div style="padding:25px;">
+    <p>Sayın <strong>[[partner_name]]</strong>,</p>
+    <p><strong>Hesabınızda 30 günü aşkın vadesi geçmiş bakiye bulunmaktadır.</strong></p>
+    <div style="background:#f8d7da;border:1px solid #f5c6cb;border-radius:4px;padding:15px;margin:15px 0;">
+      <strong>Toplam Vadesi Geçmiş: [[overdue_amount]] [[currency]]</strong><br/>
+      <span>Maksimum Gecikme: [[overdue_days]] gün</span>
+    </div>
+    [[overdue_table]]
+    <p style="margin-top:20px;">Birden fazla hatırlatmaya rağmen ödeme yapılmamıştır.</p>
+    <p>Bu durum devam ettiği takdirde <strong>yasal süreç başlatılacaktır</strong>.</p>
+    <p>Lütfen derhal iletişime geçiniz ve ödemenizi gerçekleştiriniz.</p>
+    <p>Saygılarımızla,<br/><strong>[[company_name]]</strong></p>
+  </div>
+</div>
+        ]]></field>
+    </record>
+</odoo>
